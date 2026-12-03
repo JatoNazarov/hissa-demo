@@ -42,7 +42,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .tnum{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
-.page{max-width:var(--col);margin:0 auto;background:var(--surface);min-height:100vh;overflow:hidden}
+.page{max-width:var(--col);margin:0 auto;background:var(--surface);min-height:100vh;overflow:hidden;overflow:clip}
 @media (min-width:520px){.page{box-shadow:0 0 0 1px var(--border),0 30px 60px rgba(12,17,29,.06)}}
 .sec{padding:40px max(20px,env(safe-area-inset-right,0px)) 40px max(20px,env(safe-area-inset-left,0px))}
 .sec.base{background:var(--base)}
@@ -239,6 +239,11 @@ p{margin:0}
   .foot{padding-top:32px;padding-bottom:40px}
   .foot p{font-weight:500}
 }
+/* sticky mobile CTA: appears after the hero button leaves the screen, hides at the download block */
+.sticky-cta{position:fixed;left:50%;bottom:0;width:100%;max-width:var(--col);transform:translate(-50%,120%);padding:12px max(20px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));z-index:40;transition:transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.sticky-cta.show{transform:translate(-50%,0);pointer-events:auto}
+.sticky-cta .btn{box-shadow:0 8px 24px rgba(240,100,80,.3)}
+.sticky-cta.show ~ .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 /* toast */
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px);opacity:0;visibility:hidden;max-width:calc(100% - 32px);width:max-content;padding:12px 16px;border-radius:16px;background:var(--inverse);color:#fff;font-weight:600;font-size:14px;line-height:20px;text-align:center;z-index:50;transition:transform .25s,opacity .2s,visibility .25s;pointer-events:none}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
@@ -429,6 +434,7 @@ p{margin:0}
     </nav>
   </footer>
 </div>
+<div class="sticky-cta m-only" id="stickyCta" aria-hidden="true"><button class="btn primary" type="button" data-act="download" tabindex="-1" data-i18n="cta.download">Скачать Hissa</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/qrcode.js"></script>
@@ -625,6 +631,19 @@ function qrSvg(text) {
 }
 const pageUrl = location.href.split('#')[0].split('?')[0];
 document.querySelectorAll('[data-qr]').forEach(el => { el.innerHTML = qrSvg(pageUrl); });
+
+/* ---------- sticky CTA (mobile) ---------- */
+(() => {
+  const bar = $('#stickyCta'), heroBtn = $('.hero .cta-row .btn'), dl = $('#download .cta-row');
+  if (!bar || !heroBtn || !dl || !('IntersectionObserver' in window)) return;
+  let heroVisible = true, dlVisible = false;
+  const upd = () => {
+    const on = !heroVisible && !dlVisible && heroBtn.getBoundingClientRect().top < 0;
+    bar.classList.toggle('show', on); bar.setAttribute('aria-hidden', !on); bar.firstElementChild.tabIndex = on ? 0 : -1;
+  };
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; upd(); }).observe(heroBtn);
+  new IntersectionObserver(([e]) => { dlVisible = e.isIntersecting || e.boundingClientRect.top < 0; upd(); }, { rootMargin: '0px 0px -40px 0px' }).observe(dl);
+})();
 
 applyLang();
 })();
