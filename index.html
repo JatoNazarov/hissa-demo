@@ -319,12 +319,12 @@ p{margin:0}
           <p class="eyebrow" data-i18n="ben.3e">Кешбэк</p>
           <h3 class="h4" data-i18n="ben.3t">До 2% с каждой покупки</h3>
           <div class="demo stores">
-            <div class="store"><span class="lg"><img src="assets/korzinka.svg" alt="" width="32" height="27"></span><span class="t"><b class="b16b">Korzinka</b><span class="b14 cs" data-i18n="ben.3c">2% кешбэка</span></span></div>
-            <div class="store d-only"><span class="lg"><img src="assets/partners/store-texnomart.svg" alt="" style="width:40px;height:40px"></span><span class="t"><b class="b16b">Texnomart</b><span class="b14 cs" data-i18n="ben.3c">2% кешбэка</span></span></div>
-            <div class="store d-only"><span class="lg"><img src="assets/partners/macbro.png" alt="" style="width:40px;height:auto"></span><span class="t"><b class="b16b">MacBro</b><span class="b14 cs" data-i18n="ben.3c">2% кешбэка</span></span></div>
-            <div class="store d-only"><span class="lg"><img src="assets/partners/castore.png" alt="" style="width:42px;height:auto"></span><span class="t"><b class="b16b">CA.store</b><span class="b14 cs" data-i18n="ben.3c">2% кешбэка</span></span></div>
-            <div class="store d-only"><span class="lg"><img src="assets/partners/store-lg.svg" alt="" style="width:40px;height:40px"></span><span class="t"><b class="b16b">LG Electronics</b><span class="b14 cs" data-i18n="ben.3c">2% кешбэка</span></span></div>
-            <div class="store d-only"><span class="lg"><span style="display:flex;align-items:center;gap:2px"><img src="assets/partners/bosch-symbol.svg" alt="" style="width:auto;height:12px"><img src="assets/partners/bosch-logotype.svg" alt="" style="width:auto;height:8px"></span></span><span class="t"><b class="b16b">Bosch</b><span class="b14 cs" data-i18n="ben.3c">2% кешбэка</span></span></div>
+            <div class="store"><span class="lg"><img src="assets/korzinka.svg" alt="" width="32" height="27"></span><span class="t"><b class="b16b">Korzinka</b><span class="b14 cs" data-i18n="ben.3c" data-cb="2">2% кешбэка</span></span></div>
+            <div class="store d-only"><span class="lg"><img src="assets/partners/store-texnomart.svg" alt="" style="width:40px;height:40px"></span><span class="t"><b class="b16b">Texnomart</b><span class="b14 cs" data-i18n="ben.3c" data-cb="1.5">1,5% кешбэка</span></span></div>
+            <div class="store d-only"><span class="lg"><img src="assets/partners/macbro.png" alt="" style="width:40px;height:auto"></span><span class="t"><b class="b16b">MacBro</b><span class="b14 cs" data-i18n="ben.3c" data-cb="1">1% кешбэка</span></span></div>
+            <div class="store d-only"><span class="lg"><img src="assets/partners/castore.png" alt="" style="width:42px;height:auto"></span><span class="t"><b class="b16b">CA.store</b><span class="b14 cs" data-i18n="ben.3c" data-cb="1">1% кешбэка</span></span></div>
+            <div class="store d-only"><span class="lg"><img src="assets/partners/store-lg.svg" alt="" style="width:40px;height:40px"></span><span class="t"><b class="b16b">LG Electronics</b><span class="b14 cs" data-i18n="ben.3c" data-cb="0.5">0,5% кешбэка</span></span></div>
+            <div class="store d-only"><span class="lg"><span style="display:flex;align-items:center;gap:2px"><img src="assets/partners/bosch-symbol.svg" alt="" style="width:auto;height:12px"><img src="assets/partners/bosch-logotype.svg" alt="" style="width:auto;height:8px"></span></span><span class="t"><b class="b16b">Bosch</b><span class="b14 cs" data-i18n="ben.3c" data-cb="1.5">1,5% кешбэка</span></span></div>
           </div>
         </article>
         <article class="bcard">
@@ -469,7 +469,7 @@ const T = {
   'term': ['Muddat', 'Срок', 'Term'],
   'ben.3e': ['Keshbek', 'Кешбэк', 'Cashback'],
   'ben.3t': ['Har bir xariddan 2% gacha', 'До 2% с каждой покупки', 'Up to 2% on every purchase'],
-  'ben.3c': ['2% keshbek', '2% кешбэка', '2% cashback'],
+  'ben.3c': ['{p}% keshbek', '{p}% кешбэка', '{p}% cashback'],
   'ben.4e': ['Nazorat ostida', 'Под контролем', 'In control'],
   'ben.4t': ['Barcha to‘lovlar — bitta ilovada', 'Все платежи — в одном приложении', 'All payments in one app'],
   'ben.4d': ['12-sentabrdagi xarid', 'Покупка 12 сентября', 'Purchase on September 12'],
@@ -588,6 +588,7 @@ segment($('#flexSeg'));
 function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n).replace(/ — /g, NB + '— '); });
+  document.querySelectorAll('[data-cb]').forEach(el => { const v = lang === 'en' ? el.dataset.cb : el.dataset.cb.replace('.', ','); el.textContent = el.textContent.replace('{p}', v); });
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
   document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
