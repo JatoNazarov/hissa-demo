@@ -117,6 +117,7 @@ body.view-list .listpane{display:block}
 .leaflet-marker-icon.dim .pin{opacity:.55}
 .me{width:18px;height:18px;border-radius:9999px;background:#2e90fa;border:3px solid #fff;box-shadow:0 0 0 6px rgba(46,144,250,.2),0 1px 4px rgba(12,17,29,.3)}
 .leaflet-container{font-family:var(--font)}
+.leaflet-tile-pane{filter:saturate(.55) contrast(.95) brightness(1.03)}
 .leaflet-control-attribution{font-size:10px;font-weight:500}
 .leaflet-bar a{width:36px!important;height:36px!important;line-height:36px!important;font-size:18px!important}
 .locate{position:absolute;right:12px;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:1050;width:44px;height:44px;border-radius:9999px;background:#fff;box-shadow:var(--shadow-lg);display:grid;place-items:center;color:var(--text2)}
@@ -389,9 +390,9 @@ function termTags(p) {
 
 /* ---------- map ---------- */
 const map = L.map('map', { zoomControl: false, attributionControl: true, minZoom: 10, maxZoom: 18, zoomSnap: 0.25 }).setView([41.305, 69.262], 12);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-  subdomains: 'abcd', maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 }).addTo(map);
 L.control.zoom({ position: 'topleft' }).addTo(map);
 map.attributionControl.setPrefix(false);
