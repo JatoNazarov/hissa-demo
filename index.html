@@ -167,6 +167,78 @@ p{margin:0}
 .foot nav a{color:var(--text3);text-decoration:none}
 .foot nav a:hover{color:var(--text2)}
 
+
+/* ---------- desktop (Landing v5 / Desktop, 1440 grid, 120px side padding) ---------- */
+.d-only{display:none!important}
+@media (min-width:1024px){
+  .d-only{display:revert!important}
+  span.d-only{display:inline-block!important}
+  .m-only{display:none!important}
+  .page{max-width:none;box-shadow:none}
+  .sec,.hdr,.foot{padding-left:max(40px,calc((100% - 1200px) / 2));padding-right:max(40px,calc((100% - 1200px) / 2))}
+  .sec{padding-top:88px;padding-bottom:88px}
+  .h3{font-weight:800;font-size:28px;line-height:36px;letter-spacing:-.56px}
+  .hdr{height:auto;padding-top:16px;padding-bottom:16px}
+  .hnav{display:flex;align-items:center;gap:24px}
+  .btn.sm{width:auto;padding:12px 20px;font-size:14px;line-height:20px;letter-spacing:-.28px}
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-top:40px}
+  .hero-text{gap:16px}
+  .hero-text .b16{font-size:18px;letter-spacing:-.36px}
+  .hero .visual{margin:0;height:540px}
+  .hero .visual img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+  .cta-row{display:flex;align-items:center;gap:20px;margin:8px 0 4px}
+  .cta-row .btn{width:auto}
+  .qr{width:64px;height:64px;border-radius:16px;background:var(--base);padding:6px}
+  .qr.big{width:96px;height:96px;background:var(--surface);padding:8px}
+  .qr svg{display:block;width:100%;height:100%}
+  .qr-cap{width:120px}
+  .how .steps{flex-direction:row;gap:20px;margin-top:24px}
+  .how .step{flex:1;flex-direction:column;align-items:flex-start;gap:6px;padding:28px;border-radius:24px;box-shadow:none}
+  .how .step .n{width:auto;margin-bottom:8px}
+  .how .step .t{gap:6px}
+  .how .step .t b{font-size:20px;line-height:28px;letter-spacing:-.4px}
+  .how .step .t span{font-weight:500}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .bcard{padding:32px}
+  .bcard .h4{font-weight:800;font-size:28px;line-height:36px;letter-spacing:-.56px}
+  .bcard .demo{margin-top:16px}
+  .seg.big{flex:1;align-items:stretch}
+  .seg.big button{font-weight:800;font-size:20px;line-height:28px;letter-spacing:-.4px}
+  .stores .store{display:flex!important}
+  .hero .h1{text-wrap:wrap;max-width:none}
+  .stores{display:grid;grid-template-columns:1fr 1fr;gap:24px 8px;margin-top:8px!important}
+  .inst{padding:16px}
+  .calc-sec{display:grid;grid-template-columns:1fr 560px;grid-template-rows:auto 1fr;column-gap:64px;row-gap:12px;align-items:start}
+  .calc-sec .h3{grid-column:1;grid-row:1}
+  .calc-sec .calc{grid-column:2;grid-row:1/3;padding:32px;gap:20px}
+  .calc-sec .calc-note{grid-column:1;grid-row:2;font-size:16px;line-height:24px;letter-spacing:-.32px;color:var(--text2)}
+  .result .sum{font-size:32px}
+  .partners{gap:32px}
+  .par-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .par-head .btn{width:auto;flex:none}
+  .par-head .b14{font-size:16px;line-height:24px;letter-spacing:-.32px}
+  .logos{grid-template-columns:repeat(6,1fr);gap:12px;margin:0}
+  .tile{height:96px}
+  .dark{gap:16px}
+  .dark .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:16px}
+  .dark .item{gap:6px}
+  .dark .item .b16b{font-size:20px;line-height:28px;letter-spacing:-.4px}
+  .dark .item .b14{font-weight:500}
+  .faq-sec{display:grid;grid-template-columns:360px 1fr;gap:64px;align-items:start}
+  .dl{display:grid;grid-template-columns:1fr 474px;gap:64px;align-items:end;padding-bottom:0}
+  .dl-text{align-items:flex-start;text-align:left;gap:12px;padding-bottom:88px;display:contents}
+  .dl .dl-text > :not(.phone){grid-column:1}
+  .dl .h3,.dl .b14,.dl .cta-row{text-align:left}
+  .dl .h3{grid-row:1;align-self:end}
+  .dl .b14{grid-row:2}
+  .dl .cta-row{grid-row:3;margin:12px 0 88px;align-self:start}
+  .dl .b14.c2{font-size:16px;line-height:24px;letter-spacing:-.32px}
+  .dl .phone{grid-column:2;grid-row:1/4;width:474px;height:423px;margin:0;overflow:hidden}
+  .dl .phone img{width:474px;height:423px}
+  .dl{grid-template-rows:1fr auto auto;row-gap:12px}
+  .foot{padding-top:32px;padding-bottom:40px}
+  .foot p{font-weight:500}
+}
 /* toast */
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px);opacity:0;visibility:hidden;max-width:calc(100% - 32px);width:max-content;padding:12px 16px;border-radius:16px;background:var(--inverse);color:#fff;font-weight:600;font-size:14px;line-height:20px;text-align:center;z-index:50;transition:transform .25s,opacity .2s,visibility .25s;pointer-events:none}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
@@ -176,29 +248,38 @@ p{margin:0}
 <div class="page">
   <header class="hdr" id="hdr">
     <a href="#top" aria-label="Hissa"><img class="logo" src="assets/logo-hissa.svg" alt="hissa" width="132" height="32"></a>
+    <div class="hnav">
     <div class="seg-sm" role="group" aria-label="Язык" data-i18n-aria="lang">
       <button type="button" data-lang="uz" aria-pressed="false">O'ZB</button>
       <button type="button" data-lang="ru" aria-pressed="true">РУС</button>
       <button type="button" data-lang="en" aria-pressed="false">ENG</button>
     </div>
+    <button class="btn primary sm d-only" type="button" data-act="download" data-i18n="cta.download">Скачать Hissa</button>
+    </div>
   </header>
 
   <main id="top">
     <!-- 1 · Hero -->
-    <section class="sec stack hero" style="padding-bottom:40px">
+    <section class="sec hero">
+      <div class="hero-text stack">
       <h1 class="h1" data-i18n="hero.title">Покупайте сейчас&nbsp;— платите частями</h1>
       <p class="b16 c2" data-i18n="hero.sub">3 месяца без переплаты у партнёров. Один платёж в день зарплаты.</p>
-      <a class="btn primary" href="#download" data-act="download" style="margin-top:12px" data-i18n="cta.download">Скачать Hissa</a>
+      <div class="cta-row">
+        <a class="btn primary" href="#download" data-act="download" data-i18n="cta.download">Скачать Hissa</a>
+        <span class="qr d-only" data-qr></span>
+        <span class="b14 c2 d-only qr-cap" data-i18n="hero.qr">Наведите камеру телефона</span>
+      </div>
       <div class="pills b14">
         <span class="pill" data-i18n="pill.0">0% на 3 месяца</span>
         <span class="pill" data-i18n="pill.fines">Без штрафов</span>
         <span class="pill" data-i18n="pill.early">Досрочно без комиссии</span>
       </div>
-      <div class="visual"><img src="assets/hero-visual.webp" alt="Приложение Hissa и карта рассрочки" data-i18n-alt="hero.alt" width="362" height="400"></div>
+      </div>
+      <div class="visual"><picture><source media="(min-width:1024px)" srcset="assets/hero-visual-desktop.webp"><img src="assets/hero-visual.webp" alt="Приложение Hissa и карта рассрочки" data-i18n-alt="hero.alt" width="362" height="400"></picture></div>
     </section>
 
     <!-- 2 · Как работает -->
-    <section class="sec base stack">
+    <section class="sec base stack how">
       <h2 class="h3" data-i18n="how.title">Три шага</h2>
       <p class="b14 c2" style="margin-top:8px" data-i18n="how.sub">Например, покупка на 3 000 000 сум</p>
       <ol class="steps" style="list-style:none;padding:0;margin-bottom:0">
@@ -218,17 +299,17 @@ p{margin:0}
           <div class="demo panel np">
             <div class="hd"><p class="b14b c2" data-i18n="ben.next">Следующие платежи</p><img src="assets/chev-right-grey.svg" alt="" width="24" height="24"></div>
             <div class="cols">
-              <div class="col"><span class="bar"></span><div><span class="b12 c3" data-i18n="m.dec">декабрь</span><b class="b14b tnum">500 000</b></div></div>
-              <div class="col"><span class="bar"></span><div><span class="b12 c3" data-i18n="m.jan">январь</span><b class="b14b tnum">500 000</b></div></div>
-              <div class="col"><span class="bar"></span><div><span class="b12 c3" data-i18n="m.feb">февраль</span><b class="b14b tnum">500 000</b></div></div>
+              <div class="col"><span class="bar"></span><div><span class="b12 c3" data-i18n="m.dec">декабрь</span><b class="b14b tnum"><span class="m-only">500 000</span><span class="d-only">1 000 000</span></b></div></div>
+              <div class="col"><span class="bar"></span><div><span class="b12 c3" data-i18n="m.jan">январь</span><b class="b14b tnum"><span class="m-only">500 000</span><span class="d-only">1 000 000</span></b></div></div>
+              <div class="col"><span class="bar"></span><div><span class="b12 c3" data-i18n="m.feb">февраль</span><b class="b14b tnum"><span class="m-only">500 000</span><span class="d-only">1 000 000</span></b></div></div>
             </div>
-            <p class="b14 c3" data-i18n="ben.total">Всего 1 500 000 сум · без переплаты</p>
+            <p class="b14 c3 m-only" data-i18n="ben.total">Всего 1 500 000 сум · без переплаты</p><p class="b14 c3 d-only" data-i18n="ben.totalD">Всего 3 000 000 сум · без переплаты</p>
           </div>
         </article>
         <article class="bcard">
           <p class="eyebrow" data-i18n="ben.2e">Гибко</p>
           <h3 class="h4" data-i18n="ben.2t">6 и 12 месяцев — в Hissa</h3>
-          <div class="demo seg" role="group" aria-label="Срок" data-i18n-aria="term" id="flexSeg">
+          <div class="demo seg big" role="group" aria-label="Срок" data-i18n-aria="term" id="flexSeg">
             <button type="button" data-v="3" aria-pressed="false" data-i18n="t3">3 мес</button>
             <button type="button" data-v="6" aria-pressed="false" data-i18n="t6">6 мес</button>
             <button type="button" data-v="12" aria-pressed="true" data-i18n="t12">12 мес</button>
@@ -237,9 +318,13 @@ p{margin:0}
         <article class="bcard">
           <p class="eyebrow" data-i18n="ben.3e">Кешбэк</p>
           <h3 class="h4" data-i18n="ben.3t">До 2% с каждой покупки</h3>
-          <div class="demo store">
-            <span class="lg"><img src="assets/korzinka.svg" alt="Korzinka" width="32" height="27"></span>
-            <span class="t"><b class="b16b">Korzinka</b><span class="b14 cs" data-i18n="ben.3c">2% кешбэка</span></span>
+          <div class="demo stores">
+            <div class="store"><span class="lg"><img src="assets/korzinka.svg" alt="" width="32" height="27"></span><span class="t"><b class="b16b">Korzinka</b><span class="b14 cs" data-i18n="ben.3c">2% кешбэка</span></span></div>
+            <div class="store d-only"><span class="lg"><img src="assets/partners/store-texnomart.svg" alt="" style="width:40px;height:40px"></span><span class="t"><b class="b16b">Texnomart</b><span class="b14 cs" data-i18n="ben.3c">2% кешбэка</span></span></div>
+            <div class="store d-only"><span class="lg"><img src="assets/partners/macbro.png" alt="" style="width:40px;height:auto"></span><span class="t"><b class="b16b">MacBro</b><span class="b14 cs" data-i18n="ben.3c">2% кешбэка</span></span></div>
+            <div class="store d-only"><span class="lg"><img src="assets/partners/castore.png" alt="" style="width:42px;height:auto"></span><span class="t"><b class="b16b">CA.store</b><span class="b14 cs" data-i18n="ben.3c">2% кешбэка</span></span></div>
+            <div class="store d-only"><span class="lg"><img src="assets/partners/store-lg.svg" alt="" style="width:40px;height:40px"></span><span class="t"><b class="b16b">LG Electronics</b><span class="b14 cs" data-i18n="ben.3c">2% кешбэка</span></span></div>
+            <div class="store d-only"><span class="lg"><span style="display:flex;align-items:center;gap:2px"><img src="assets/partners/bosch-symbol.svg" alt="" style="width:auto;height:12px"><img src="assets/partners/bosch-logotype.svg" alt="" style="width:auto;height:8px"></span></span><span class="t"><b class="b16b">Bosch</b><span class="b14 cs" data-i18n="ben.3c">2% кешбэка</span></span></div>
           </div>
         </article>
         <article class="bcard">
@@ -265,7 +350,7 @@ p{margin:0}
     </section>
 
     <!-- 4 · Калькулятор -->
-    <section class="sec base stack" style="gap:20px" id="calc">
+    <section class="sec base stack calc-sec" id="calc">
       <h2 class="h3" data-i18n="calc.title">Сколько платить в месяц</h2>
       <div class="calc">
         <div class="kv">
@@ -283,13 +368,15 @@ p{margin:0}
           <p class="b14 c2 tnum" id="calcNote">Без переплаты • итого 3 000 000 сум</p>
         </div>
       </div>
-      <p class="b12 c3" data-i18n="calc.note">У партнёров. Наценку всегда видно до оплаты.</p>
+      <p class="b12 c3 calc-note" data-i18n="calc.note">У партнёров. Наценку всегда видно до оплаты.</p>
     </section>
 
     <!-- 5 · Партнёры -->
-    <section class="sec stack" style="gap:8px">
+    <section class="sec stack partners">
+      <div class="par-head"><div class="stack" style="gap:8px">
       <h2 class="h3" data-i18n="par.title">Где платить картой</h2>
-      <p class="b14 c2" data-i18n="par.sub">Электроника, одежда и товары для дома — у партнёров рядом с вами</p>
+      <p class="b14 c2" data-i18n="par.sub">Электроника, одежда и товары для дома — у партнёров рядом с вами</p></div>
+      <button class="btn soft d-only" type="button" data-act="map" data-i18n="par.cta">Все партнёры на карте</button></div>
       <div class="logos">
         <div class="tile"><img src="assets/partners/korzinka.svg" alt="Korzinka" style="height:32px"></div>
         <div class="tile"><img src="assets/partners/store-texnomart.svg" alt="Texnomart" style="height:40px"></div>
@@ -298,30 +385,37 @@ p{margin:0}
         <div class="tile"><img src="assets/partners/store-lg.svg" alt="LG Electronics" style="height:40px"></div>
         <div class="tile"><span style="display:flex;align-items:center;gap:4px"><img src="assets/partners/bosch-symbol.svg" alt="" style="height:18px"><img src="assets/partners/bosch-logotype.svg" alt="Bosch" style="height:12px"></span></div>
       </div>
-      <button class="btn soft" type="button" data-act="map" data-i18n="par.cta">Все партнёры на карте</button>
+      <button class="btn soft m-only" type="button" data-act="map" data-i18n="par.cta">Все партнёры на карте</button>
     </section>
 
     <!-- 6 · Без сюрпризов -->
     <section class="sec stack dark">
       <h2 class="h3" data-i18n="ns.title">Без скрытых условий</h2>
+      <div class="rules">
       <div class="item"><p class="b16b" data-i18n="ns.1">Нет процентов и штрафов</p><p class="b14" data-i18n="ns.1d">Наценку на 6 и 12 мес. видно до оплаты</p></div>
       <div class="item"><p class="b16b" data-i18n="ns.2">Погасить раньше — без комиссии</p><p class="b14" data-i18n="ns.2d">Часть или всё сразу, когда удобно</p></div>
       <div class="item"><p class="b16b" data-i18n="ns.3">Не прошёл платёж?</p><p class="b14" data-i18n="ns.3d">Новые покупки встанут на паузу до оплаты</p></div>
+      </div>
     </section>
 
     <!-- 7 · Вопросы -->
-    <section class="sec stack" style="gap:16px" id="faq">
+    <section class="sec stack faq-sec" id="faq">
       <h2 class="h3" data-i18n="faq.title">Вопросы</h2>
       <div class="faq" id="faqList"></div>
     </section>
 
     <!-- 8 · Скачать -->
-    <section class="sec base stack dl" id="download">
+    <section class="sec base dl" id="download">
+      <div class="dl-text stack">
       <h2 class="h3" data-i18n="dl.title">Вся рассрочка — в телефоне</h2>
       <p class="b14 c2" data-i18n="dl.sub">График, досрочное погашение и акции партнёров</p>
-      <div class="phone"><img src="assets/phone-front.webp" alt="Главный экран приложения Hissa" data-i18n-alt="dl.alt" width="402" height="300"></div>
-      <button class="btn primary" type="button" data-act="download" data-i18n="cta.download">Скачать Hissa</button>
-      <p class="b12 c3" data-i18n="dl.note">Откроет App Store, Google Play или AppGallery</p>
+      <div class="phone"><picture><source media="(min-width:1024px)" srcset="assets/phone-front-desktop.webp"><img src="assets/phone-front.webp" alt="Главный экран приложения Hissa" data-i18n-alt="dl.alt" width="402" height="300"></picture></div>
+      <div class="cta-row">
+        <button class="btn primary" type="button" data-act="download" data-i18n="cta.download">Скачать Hissa</button>
+        <span class="qr big d-only" data-qr></span>
+      </div>
+      <p class="b12 c3 m-only" data-i18n="dl.note">Откроет App Store, Google Play или AppGallery</p>
+      </div>
     </section>
   </main>
 
@@ -331,11 +425,13 @@ p{margin:0}
       <a href="#" data-act="doc" data-i18n="foot.offer">Оферта</a>
       <a href="#" data-act="doc" data-i18n="foot.cb">Условия кешбэка</a>
       <a href="#" data-act="doc" data-i18n="foot.priv">Конфиденциальность</a>
+      <a href="#" data-act="doc" class="d-only" data-i18n="foot.cookies">Cookies</a>
     </nav>
   </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/qrcode.js"></script>
 <script>
 (() => {
 'use strict';
@@ -407,6 +503,9 @@ const T = {
   'foot.offer': ['Oferta', 'Оферта', 'Offer'],
   'foot.cb': ['Keshbek shartlari', 'Условия кешбэка', 'Cashback terms'],
   'foot.priv': ['Maxfiylik', 'Конфиденциальность', 'Privacy'],
+  'foot.cookies': ['Cookies', 'Cookies', 'Cookies'],
+  'hero.qr': ['Telefon kamerasini qarating', 'Наведите камеру телефона', 'Point your phone camera'],
+  'ben.totalD': ['Jami 3 000 000 so‘m · ortiqcha to‘lovsiz', 'Всего 3 000 000 сум · без переплаты', 'Total 3,000,000 UZS · no overpayment'],
   'toast.download': ['Ilova tez orada App Store, Google Play va AppGallery’da paydo bo‘ladi', 'Приложение скоро появится в App Store, Google Play и AppGallery', 'The app is coming soon to App Store, Google Play and AppGallery'],
   'toast.map': ['Hamkorlar xaritasi tez orada', 'Карта партнёров появится совсем скоро', 'The partner map is coming soon'],
   'toast.doc': ['Hujjat tez orada joylanadi', 'Документ скоро опубликуем', 'This document will be published soon'],
@@ -514,6 +613,17 @@ document.addEventListener('click', e => {
 });
 const hdr = $('#hdr');
 addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 4), { passive: true });
+
+/* ---------- QR to this page (desktop) ---------- */
+function qrSvg(text) {
+  if (!window.qrcode) return '';
+  const q = qrcode(0, 'M'); q.addData(text); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+  return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR"><path d="${d}" fill="#0c111d"/></svg>`;
+}
+const pageUrl = location.href.split('#')[0].split('?')[0];
+document.querySelectorAll('[data-qr]').forEach(el => { el.innerHTML = qrSvg(pageUrl); });
 
 applyLang();
 })();
