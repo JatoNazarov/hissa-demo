@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Партнёры Hissa — карта</title>
-<meta name="description" content="Где платить картой Hissa частями: партнёры на карте Ташкента, сроки рассрочки и акции.">
+<meta name="description" content="Где платить картой Hissa частями: партнёры на карте Ташкента, сроки рассрочки, кешбэк и акции.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
@@ -17,231 +17,281 @@
 @font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 
+/* Tokens from the Hissa design system (Hissa · Reserve → Stores & Map) */
 :root{
   color-scheme:light;
   --surface:#ffffff; --base:#f2f4f7; --sunken:#e4e7ec; --inverse:#0c111d;
   --text:#0c111d; --text2:#344054; --text3:#667085;
-  --brand:#ff655b; --brand-tint:rgba(255,101,91,.12); --success:#10b981; --success-tint:rgba(16,185,129,.12);
-  --neutral-tint:rgba(102,112,133,.12); --border:#e4e7ec;
-  --shadow-sm:0 2px 4px rgba(12,17,29,.06);
+  --brand:#ff655b; --brand-tint-2:#ffe9e7;
+  --success:#10b981; --warning:#f59e0b; --overlay:rgba(0,0,0,.4);
+  --border:#e4e7ec; --border-subtle:#f2f4f7;
+  --shadow-sm:0 2px 8px rgba(12,17,29,.06);
+  --shadow-md:0 1px 3px rgba(12,17,29,.04),0 12px 16px rgba(12,17,29,.02);
   --shadow-lg:0 4px 8px rgba(12,17,29,.04),0 24px 48px rgba(12,17,29,.12);
   --font:'Manrope',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --pad:max(20px,env(safe-area-inset-left,0px));
+  --pad:16px;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box}
 html,body{height:100%}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--surface);color:var(--text);font-family:var(--font);font-weight:600;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+body{margin:0;background:var(--base);color:var(--text);font-family:var(--font);font-weight:600;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;height:100dvh;overflow:hidden;position:relative}
 img{display:block;max-width:100%}
 button,input{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
-a{color:inherit}
+a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 p{margin:0}
-.tnum{font-variant-numeric:tabular-nums}
 .b16b{font-weight:700;font-size:16px;line-height:24px;letter-spacing:-.32px}
 .b14{font-weight:600;font-size:14px;line-height:20px;letter-spacing:-.28px}
 .b14b{font-weight:700;font-size:14px;line-height:20px;letter-spacing:-.28px}
-.b12{font-weight:600;font-size:12px;line-height:16px;letter-spacing:-.24px}
-.c2{color:var(--text2)} .c3{color:var(--text3)}
-.d-only{display:none!important}
+.b12b{font-weight:700;font-size:12px;line-height:16px;letter-spacing:-.24px}
+.c3{color:var(--text3)} .cs{color:var(--success)} .cw{color:var(--warning)}
+.ico{width:20px;height:20px;flex:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* header */
-.hdr{flex:none;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) var(--pad) 10px;background:var(--surface);z-index:30}
-.back{display:flex;align-items:center;gap:2px;margin-left:-6px;padding:8px 6px;border-radius:12px;text-decoration:none;color:var(--text2)}
-.back svg{width:20px;height:20px}
-.hdr .title{flex:1;min-width:0;font-weight:800;font-size:18px;line-height:24px;letter-spacing:-.36px}
-.seg-sm{display:flex;padding:2px;border-radius:9999px;background:var(--sunken)}
-.seg-sm button{min-width:48px;padding:6px 14px;border-radius:9999px;font-weight:700;font-size:14px;line-height:20px;letter-spacing:-.28px;color:var(--text2);transition:background .2s,color .2s}
-.seg-sm button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:9999px;font-weight:700;font-size:16px;line-height:24px;letter-spacing:-.32px;text-decoration:none;white-space:nowrap;transition:transform .15s,filter .15s,background .15s}
-.btn:active{transform:scale(.98)}
-.btn.primary{background:var(--brand);color:#fff}
-.btn.primary:hover{filter:brightness(.96)}
-.btn.soft{background:var(--base);color:var(--text)}
-.btn.soft:hover{background:var(--sunken)}
-.btn.sm{padding:10px 16px;font-size:14px;line-height:20px;letter-spacing:-.28px}
-.btn svg{width:18px;height:18px;flex:none}
+/* ---------- map ---------- */
+#map{position:absolute;inset:0;background:#eceef1;isolation:isolate;z-index:0}
+.map-fail{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--text3)}
 
-/* filters */
-.filters{flex:none;display:flex;flex-direction:column;gap:12px;padding:4px var(--pad) 12px;background:var(--surface);z-index:20}
-.search{position:relative}
+/* Map Marker (956:1826): category icon + name + term; inactive (closed now) = grey overlay */
+.mk{position:absolute;left:-18px;top:-18px;display:flex;align-items:center;isolation:isolate;cursor:pointer;white-space:nowrap;transition:transform .15s}
+.mk:hover{transform:translateY(-1px)}
+.mk .ic{position:relative;z-index:2;margin-right:-4px;width:36px;height:36px;padding:8px;border-radius:9999px;border:2px solid var(--border-subtle);background:var(--brand);color:#fff;display:grid;place-items:center}
+.mk .ic svg{width:16px;height:16px}
+.mk .lb{position:relative;z-index:1;display:flex;align-items:center;gap:6px;height:36px;padding:6px 6px 6px 12px;border-radius:9999px;border:2px solid var(--border-subtle);background:var(--brand);color:#fff;font-weight:600;font-size:14px;line-height:20px;letter-spacing:-.28px}
+.mk .tm{padding:2px 6px;border-radius:9999px;background:#fff;color:var(--brand);font-weight:700;font-size:12px;line-height:16px;letter-spacing:-.24px}
+.mk.off .ic,.mk.off .lb{background:var(--overlay);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px)}
+.mk.off .tm{color:var(--text3)}
+/* Map Cluster (956:1817): Small 40 up to 9, Large 56 for 10+ */
+.cl{position:absolute;left:-20px;top:-20px;width:40px;height:40px;border-radius:20px;border:3px solid #fff;background:var(--brand);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow-sm);font-weight:700;font-size:16px;line-height:24px;letter-spacing:-.32px;cursor:pointer}
+.cl.lg{left:-28px;top:-28px;width:56px;height:56px;border-radius:28px;font-size:18px;letter-spacing:-.36px}
+/* Map Pin (956:1820): the selected store */
+.mpin{position:absolute;left:-24px;top:-60px;width:48px;height:60px;filter:drop-shadow(0 8px 12px rgba(255,101,91,.24));animation:drop .3s cubic-bezier(.2,.8,.2,1)}
+.mpin .u{position:absolute;left:-2px;top:-2px;width:52px;height:62px;max-width:none}
+.mpin .l{position:absolute;left:8px;top:16px;width:32px;height:17px}
+@keyframes drop{from{transform:translateY(-12px);opacity:0}}
+/* User Location (952:2160) */
+.me{position:absolute;left:-12px;top:-12px;width:24px;height:24px}
+.me img{position:absolute;left:-4px;top:-9.27px;width:32px;height:37.27px;max-width:none}
+
+/* ---------- floating chrome ---------- */
+.top{position:absolute;left:0;right:0;top:0;z-index:20;padding:calc(8px + var(--safe-t)) 0 0;pointer-events:none}
+.top > *{pointer-events:auto}
+.bar{display:flex;align-items:center;gap:8px;padding:0 var(--pad)}
+.round{flex:none;width:44px;height:44px;border-radius:9999px;background:#fff;box-shadow:var(--shadow-md);display:grid;place-items:center;color:var(--text)}
+.round svg{width:24px;height:24px}
+.title{margin:0 auto;padding:10px 16px;border-radius:9999px;background:#fff;box-shadow:var(--shadow-md);font-weight:700;font-size:16px;line-height:24px;letter-spacing:-.32px;white-space:nowrap}
+.bar .spacer{width:44px;flex:none}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px var(--pad) 8px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;border-radius:9999px;background:#fff;border:1.5px solid #fff;box-shadow:var(--shadow-md);font-weight:600;font-size:14px;line-height:20px;letter-spacing:-.28px;color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--brand-tint-2);border-color:var(--brand);color:var(--brand)}
+
+/* notes: geo prompt + "no partners here" */
+.note{margin:4px var(--pad) 0;padding:16px;border-radius:24px;background:#fff;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;gap:12px}
+.note[hidden]{display:none}
+.note .h{display:flex;gap:10px;align-items:flex-start}
+.note .h > .ico{width:24px;height:24px}
+.note .h .t{flex:1;display:flex;flex-direction:column;gap:2px}
+.note .x{width:24px;height:24px;color:var(--text3);flex:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 24px;border-radius:9999px;font-weight:700;font-size:16px;line-height:24px;letter-spacing:-.32px;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.btn:hover{filter:brightness(.97)}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.tint{background:var(--brand-tint-2);color:var(--brand)}
+.btn.sm{height:40px;font-size:14px;line-height:20px;letter-spacing:-.28px;padding:0 16px}
+.empty-card{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(88px + var(--safe-b));z-index:15;margin:0}
+
+/* Store View Button (956:1823) */
+.viewbtn{position:absolute;left:50%;bottom:calc(16px + var(--safe-b));transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:8px;height:56px;padding:8px 16px 8px 8px;border-radius:9999px;background:#fff;box-shadow:var(--shadow-md),0 8px 24px rgba(12,17,29,.08);white-space:nowrap}
+.viewbtn .th{width:32px;height:32px;border-radius:9999px;overflow:hidden;flex:none;position:relative}
+.viewbtn .th.list{background:var(--base)}
+.viewbtn .th.list img{position:absolute;left:5.6px;width:20.8px;height:8px}
+.viewbtn .th.map img{width:100%;height:100%;object-fit:cover}
+.viewbtn .lbl{display:flex;align-items:center;gap:2px}
+.locate{position:absolute;right:var(--pad);bottom:calc(88px + var(--safe-b));z-index:15}
+.locate.on{color:#2e90fa}
+body.has-empty .locate{bottom:calc(240px + var(--safe-b))}
+
+/* ---------- store sheet ---------- */
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:30;background:var(--base);border-radius:32px 32px 0 0;box-shadow:0 -8px 32px rgba(12,17,29,.12);padding:20px var(--pad) calc(16px + var(--safe-b));display:flex;flex-direction:column;gap:8px;max-height:calc(100% - 64px - var(--safe-t));transform:translateY(105%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility .32s}
+.sheet.open{transform:none;visibility:visible}
+.sheet .grab{position:absolute;left:50%;top:6px;width:40px;height:4px;margin-left:-20px;border-radius:9999px;background:var(--sunken)}
+.sheet .scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;margin:0 calc(-1 * var(--pad));padding:0 var(--pad)}
+.sh-head{display:flex;align-items:flex-start;gap:12px;padding-bottom:8px;touch-action:none}
+.sh-head .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding-top:6px}
+.sh-head .x{width:24px;height:24px;flex:none;margin-top:4px;color:var(--text3)}
+.blk{padding:12px 16px;border-radius:20px;background:#fff;display:flex;flex-direction:column;gap:2px}
+.blk .k{color:var(--text3)}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.term{padding:8px;border-radius:14px;background:var(--base);text-align:center;display:flex;flex-direction:column}
+.term.off{opacity:.45}
+.sheet .acts{display:flex;gap:8px;padding-top:8px}
+.sheet .acts .btn{flex:1}
+.more{display:none!important}
+.sheet.expanded .more{display:flex!important}
+.sheet.expanded .about{display:none}
+div.more{flex-direction:column;gap:8px}
+.linkrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.demo-badge{padding:2px 8px;border-radius:9999px;background:rgba(102,112,133,.12);color:var(--text3)}
+
+/* Store Row (957:1867) */
+.logo{position:relative;flex:none;display:flex;flex-direction:column;align-items:center}
+.logo .c{width:56px;height:56px;border-radius:9999px;background:#fff;box-shadow:var(--shadow-md);display:grid;place-items:center;overflow:hidden}
+.logo .c > *{transform:translateY(-6px)}
+.logo .c img{width:auto;height:auto;max-width:28px;max-height:28px}
+.logo .c img.wide{max-width:42px;max-height:13px}
+.logo .bd{margin-top:-16px;padding:4px 8px;border-radius:9999px;background:var(--success);color:#fff;font-weight:700;font-size:12px;line-height:16px;letter-spacing:-.24px;white-space:nowrap;position:relative}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;text-align:left}
+.row .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.row .sub{display:flex;gap:4px;white-space:nowrap;overflow:hidden;font-weight:600;font-size:14px;line-height:20px;letter-spacing:-.28px}
+.row .sub span:last-child{overflow:hidden;text-overflow:ellipsis}
+.row .chev{width:24px;height:24px;flex:none}
+.row[aria-current="true"] .t > .b16b{color:var(--brand)}
+
+/* ---------- list view ---------- */
+.listview{position:absolute;inset:0;z-index:25;background:#fff;display:none;flex-direction:column}
+body.view-list .listview{display:flex}
+.listview .head{flex:none;padding:calc(8px + var(--safe-t)) 0 0;background:#fff}
+.listview .head .title,.listview .head .round{box-shadow:none;background:var(--base)}
+.listview .chip{box-shadow:none;background:var(--base);border-color:var(--base)}
+.listview .chip[aria-pressed="true"]{background:var(--brand-tint-2);border-color:var(--brand)}
+.search{position:relative;display:block;margin:12px var(--pad) 0}
 .search svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--text3);pointer-events:none}
-.search input{width:100%;height:48px;padding:0 40px 0 44px;border:0;border-radius:16px;background:var(--base);font-weight:600;font-size:16px;letter-spacing:-.32px;outline:none}
+.search input{width:100%;height:48px;padding:0 40px 0 44px;border:0;border-radius:16px;background:var(--base);font-weight:600;font-size:16px;letter-spacing:-.32px;outline:none;-webkit-appearance:none;appearance:none}
 .search input::placeholder{color:var(--text3)}
 .search input:focus-visible{box-shadow:0 0 0 2px var(--brand)}
-.search .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:9999px;display:none;place-items:center;color:var(--text3)}
-.search.has .clear{display:grid}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--pad));padding:0 var(--pad)}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:flex;align-items:center;gap:4px;padding:8px 14px;border-radius:9999px;background:var(--base);font-weight:700;font-size:14px;line-height:20px;letter-spacing:-.28px;color:var(--text2);transition:background .15s,color .15s}
-.chip[aria-pressed="true"]{background:var(--inverse);color:#fff}
-.chip.city{background:var(--inverse);color:#fff}
-.chip.city svg{width:16px;height:16px}
-
-/* main area */
-.main{flex:1;min-height:0;position:relative;display:flex}
-.mapwrap{flex:1;position:relative;min-width:0}
-#map{position:absolute;inset:0;background:#eef0f3;isolation:isolate}
-.listpane{flex:1;min-height:0;overflow-y:auto;background:var(--surface);display:none;padding:0 var(--pad) calc(24px + env(safe-area-inset-bottom,0px))}
-body.view-list .listpane{display:block}
-@media (max-width:1023.98px){body.view-list .main{display:none}}
-
-/* list rows */
-.rows{list-style:none;margin:0;padding:0}
-.row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid var(--border);text-align:left}
-.row:last-child{border-bottom:0}
-.row .lg{flex:none;width:52px;height:52px;border-radius:16px;background:var(--base);display:grid;place-items:center;overflow:hidden}
-.row .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-.row .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.row[aria-current="true"]{background:linear-gradient(90deg,var(--brand-tint),transparent 70%);margin:0 calc(-1 * var(--pad));padding-left:var(--pad);padding-right:var(--pad);border-radius:0}
-.row .chev{flex:none;width:20px;height:20px;color:var(--text3)}
-.tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;background:var(--base);font-weight:700;font-size:12px;line-height:16px;letter-spacing:-.24px;color:var(--text2);white-space:nowrap}
-.tag.app{background:var(--brand-tint);color:#d9443a}
-.tag.ok{background:var(--success-tint);color:#047857}
-.empty{padding:48px 0;text-align:center;color:var(--text3)}
-.demo-note{padding:16px 0 0;color:var(--text3)}
-
-/* logo sizing inside circles/tiles */
-.logo-img{width:auto;height:auto;max-width:70%;max-height:60%}
-.logo-img.wide{max-width:80%;max-height:30%}
-
-/* map pins */
-.pin{width:40px;height:40px;border-radius:9999px;background:#fff;border:2px solid #fff;box-shadow:0 2px 8px rgba(12,17,29,.25);display:grid;place-items:center;overflow:hidden;transition:transform .15s}
-.pin{position:absolute;left:-20px;top:-20px}
-.pin img{width:auto;height:auto;max-width:70%;max-height:56%}
-.pin.wide img{max-width:80%;max-height:30%}
-.pin.on{border-color:var(--brand);transform:scale(1.2);box-shadow:0 0 0 4px var(--brand-tint),0 4px 12px rgba(12,17,29,.3)}
-.pin.dim{opacity:.55}
-.me{position:absolute;left:-9px;top:-9px}
-.map-fail{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--text3);background:var(--base)}
-[class*="ymaps-2"][class*="-copyright"]{font-family:var(--font)}
-.locate{position:absolute;right:12px;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:1050;width:44px;height:44px;border-radius:9999px;background:#fff;box-shadow:var(--shadow-lg);display:grid;place-items:center;color:var(--text2)}
-.locate svg{width:22px;height:22px}
-.locate.on{color:#2e90fa}
-body.sheet-open .locate{opacity:0;pointer-events:none}
-
-/* partner card (bottom sheet on mobile, overlay on desktop) */
-.card{position:absolute;left:0;right:0;bottom:0;z-index:1100;background:var(--surface);border-radius:24px 24px 0 0;box-shadow:0 -8px 32px rgba(12,17,29,.14);max-height:64%;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden}
-.card.open{transform:translateY(0);visibility:visible}
-.card .grab{flex:none;padding:10px 0 4px;display:grid;place-items:center;cursor:grab;touch-action:none}
-.card .grab span{width:40px;height:4px;border-radius:9999px;background:var(--sunken)}
-.card .x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:9999px;background:var(--base);display:grid;place-items:center;color:var(--text2);z-index:2}
-.card .x svg{width:18px;height:18px}
-.card .body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px var(--pad) 16px;display:flex;flex-direction:column;gap:16px}
-.card .foot{flex:none;display:flex;gap:8px;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border)}
-.card .foot .primary{flex:1}
-.ph{display:flex;align-items:center;gap:12px;padding-right:44px}
-.ph .lg{flex:none;width:56px;height:56px;border-radius:16px;background:var(--base);display:grid;place-items:center;overflow:hidden}
-.ph .name{font-weight:800;font-size:20px;line-height:28px;letter-spacing:-.4px}
-.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.term{padding:10px 8px;border-radius:16px;background:var(--base);text-align:center;display:flex;flex-direction:column;gap:2px}
-.term b{font-weight:800;font-size:16px;line-height:24px;letter-spacing:-.32px}
-.term.zero b + span{color:#047857}
-.term.off{background:transparent;border:1px dashed var(--border);color:var(--text3)}
-.term.off b{color:var(--text3)}
-.promo{padding:12px 14px;border-radius:16px;border:1.5px dashed var(--brand);background:linear-gradient(var(--brand-tint),var(--brand-tint)),#fff}
-.promo b{color:#d9443a}
-.pts{display:flex;flex-direction:column}
-.pt{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px solid var(--border);border-radius:0;transition:background .2s}
-.pt:first-child{border-top:0;padding-top:4px}
-.pt.hl .addr{color:#d9443a}
-.pt .addr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-.pt .tags{display:flex;flex-wrap:wrap;gap:6px}
-.pt .act{display:flex;gap:8px;margin-top:4px}
-.demo-badge{align-self:flex-start;padding:2px 8px;border-radius:9999px;background:var(--neutral-tint);color:var(--text3)}
+.search .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:9999px;display:none;place-items:center;color:var(--text3)}
+.search .clr svg{position:static;transform:none}
+.search.has .clr{display:grid}
+.rows{flex:1;min-height:0;overflow-y:auto;list-style:none;margin:0;padding:4px var(--pad) calc(96px + var(--safe-b))}
+.empty{padding:40px 0;text-align:center;color:var(--text3)}
+.demo-note{padding:12px 0;color:var(--text3)}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px);opacity:0;visibility:hidden;max-width:calc(100% - 32px);width:max-content;padding:12px 16px;border-radius:16px;background:var(--inverse);color:#fff;font-weight:600;font-size:14px;line-height:20px;text-align:center;z-index:2000;transition:transform .25s,opacity .2s,visibility .25s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(88px + var(--safe-b));transform:translate(-50%,24px);opacity:0;visibility:hidden;max-width:calc(100% - 32px);width:max-content;padding:12px 16px;border-radius:16px;background:var(--inverse);color:#fff;font-weight:600;font-size:14px;line-height:20px;text-align:center;z-index:100;transition:transform .25s,opacity .2s,visibility .25s;pointer-events:none}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 
 /* ---------- desktop ---------- */
+.dhdr{display:none}
+.stage{position:absolute;inset:0}
 @media (min-width:1024px){
   :root{--pad:24px}
-  .d-only{display:revert!important}
   .m-only{display:none!important}
-  .hdr{padding:14px 32px;gap:24px;border-bottom:1px solid var(--border)}
-  .hdr .logo{width:120px;height:29px}
-  .hdr .title{font-size:16px;line-height:24px;font-weight:700;color:var(--text2)}
-  .hdr .back{margin-left:0}
-  .layout{flex:1;min-height:0;display:grid;grid-template-columns:440px 1fr}
-  .side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--border)}
-  .filters{padding:20px var(--pad) 12px}
-  .side .listpane{position:static;display:block;flex:1;min-height:0}
-  .main{min-height:0}
-  .card{left:auto;right:16px;top:16px;bottom:auto;width:400px;max-height:calc(100% - 32px);border-radius:24px;box-shadow:var(--shadow-lg);transform:translateX(24px);opacity:0;transition:transform .25s,opacity .2s,visibility .25s}
-  .card.open{transform:none;opacity:1}
-  .card .grab{display:none}
-  .card .body{padding-top:20px}
-  .card .foot{padding-bottom:16px}
-  .locate{bottom:24px;right:16px}
-  body.sheet-open .locate{opacity:1;pointer-events:auto}
-  .row{padding:14px 0}
-}
-@media (max-width:1023.98px){
-  .layout,.side{display:contents}
+  body{display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:440px minmax(0,1fr)}
+  .dhdr{grid-column:1/-1;display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid var(--border);z-index:40}
+  .dhdr .back{display:flex;align-items:center;gap:4px;color:var(--text2)}
+  .dhdr .back svg{width:20px;height:20px}
+  .dhdr .logo-h{width:120px;height:29px}
+  .dhdr .ttl{flex:1;font-weight:700;font-size:16px;color:var(--text2)}
+  .seg-sm{display:flex;padding:2px;border-radius:9999px;background:var(--sunken)}
+  .seg-sm button{min-width:48px;padding:6px 14px;border-radius:9999px;font-weight:700;font-size:14px;line-height:20px;letter-spacing:-.28px;color:var(--text2)}
+  .seg-sm button[aria-pressed="true"]{background:#fff;color:var(--text);box-shadow:0 2px 4px rgba(12,17,29,.06)}
+  .listview{position:relative;inset:auto;display:flex;grid-column:1;grid-row:2;border-right:1px solid var(--border);z-index:5;min-height:0}
+  .listview .head{padding-top:8px}
+  .listview .bar{display:none}
+  .listview .chips{flex-wrap:wrap}
+  .rows{padding-bottom:24px}
+  .stage{position:relative;inset:auto;grid-column:2;grid-row:2;overflow:hidden}
+  .top .bar,.top .chips{display:none}
+  .locate{bottom:24px;right:24px}
+  body.has-empty .locate{bottom:24px}
+  .empty-card{bottom:24px;left:24px;right:auto;width:400px}
+  .top{padding-top:16px}
+  .note.geo{width:380px;margin:0 24px 0 auto}
+  .sheet{left:auto;right:24px;top:24px;bottom:auto;width:400px;max-height:calc(100% - 48px);border-radius:32px;padding-bottom:20px;box-shadow:var(--shadow-lg);transform:translateX(24px);opacity:0;transition:transform .25s,opacity .2s,visibility .25s}
+  .sheet.open{transform:none;opacity:1}
+  .toast{bottom:32px}
 }
 </style>
 </head>
 <body class="view-map">
 
-<header class="hdr">
-  <a class="back" href="index.html" aria-label="Назад" data-i18n-aria="back">
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 15 7.5 10l5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span class="b14 m-only" data-i18n="back">Назад</span>
-    <img class="logo d-only" src="assets/logo-hissa.svg" alt="Hissa" width="120" height="29">
-  </a>
-  <h1 class="title" data-i18n="title">Партнёры</h1>
-  <div class="seg-sm m-only" role="group" aria-label="Вид" data-i18n-aria="view" id="viewSeg">
-    <button type="button" data-view="map" aria-pressed="true" data-i18n="v.map">Карта</button>
-    <button type="button" data-view="list" aria-pressed="false" data-i18n="v.list">Список</button>
-  </div>
-  <div class="seg-sm d-only" role="group" aria-label="Язык" id="langSeg">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-all" viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="1.8" fill="currentColor"/><rect x="11" y="3" width="6" height="6" rx="1.8" fill="currentColor"/><rect x="3" y="11" width="6" height="6" rx="1.8" fill="currentColor"/><rect x="11" y="11" width="6" height="6" rx="1.8" fill="currentColor"/></symbol>
+  <symbol id="i-elec" viewBox="0 0 20 20"><path d="M7.7 2h4.6c1.2 0 2.2 1 2.2 2.2v11.6c0 1.2-1 2.2-2.2 2.2H7.7c-1.2 0-2.2-1-2.2-2.2V4.2C5.5 3 6.5 2 7.7 2Zm1.1 12.6a.6.6 0 0 0 0 1.2h2.4a.6.6 0 0 0 0-1.2H8.8Z" fill="currentColor" fill-rule="evenodd"/></symbol>
+  <symbol id="i-food" viewBox="0 0 20 20"><path d="M2.5 4h2l1.8 8.2a1.5 1.5 0 0 0 1.5 1.2h6.6a1.5 1.5 0 0 0 1.5-1.1L17.5 7H5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="8" cy="16.5" r="1.4" fill="currentColor"/><circle cx="14.5" cy="16.5" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-home" viewBox="0 0 20 20"><path d="M6 2h8a2.5 2.5 0 0 1 2.5 2.5v11A2.5 2.5 0 0 1 14 18H6a2.5 2.5 0 0 1-2.5-2.5v-11A2.5 2.5 0 0 1 6 2Zm4 5.6a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2ZM6.3 3.9a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8Zm2.5 0a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8Z" fill="currentColor" fill-rule="evenodd"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-loc" viewBox="0 0 24 24"><path d="M20 4 4 10.5l7 2.5 2.5 7L20 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m8.8 8.8 6.4 6.4m0-6.4-6.4 6.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="dhdr">
+  <a class="back" href="index.html" aria-label="Назад" data-i18n-aria="back"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 15 7.5 10l5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><img class="logo-h" src="assets/logo-hissa.svg" alt="Hissa" width="120" height="29"></a>
+  <span class="ttl" data-i18n="title">Магазины на карте</span>
+  <div class="seg-sm" role="group" aria-label="Язык" id="langSeg">
     <button type="button" data-lang="uz" aria-pressed="false">O‘ZB</button>
     <button type="button" data-lang="ru" aria-pressed="true">РУС</button>
     <button type="button" data-lang="en" aria-pressed="false">ENG</button>
   </div>
-  <button class="btn primary sm d-only" type="button" data-act="download" data-i18n="dl">Скачать Hissa</button>
+  <button class="btn primary sm" type="button" data-act="download" data-i18n="dl">Скачать Hissa</button>
 </header>
 
-<div class="layout">
-  <div class="side">
-    <div class="filters">
-      <label class="search" id="searchBox">
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/><path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <input id="q" type="search" placeholder="Магазин или категория" data-i18n-ph="search" autocomplete="off" enterkeyhint="search">
-        <button class="clear" type="button" aria-label="Очистить" data-i18n-aria="clear"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-      </label>
-      <div class="chips" id="chips" role="group" aria-label="Категории" data-i18n-aria="cats">
-        <button class="chip city" type="button" data-act="city"><span data-i18n="city">Ташкент</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
+<section class="listview" id="listView" aria-label="Список магазинов" data-i18n-aria="listAria">
+  <div class="head">
+    <div class="bar">
+      <a class="round" href="index.html" aria-label="Назад" data-i18n-aria="back"><svg><use href="#i-back"/></svg></a>
+      <p class="title" data-i18n="titleList">Магазины списком</p>
+      <span class="spacer"></span>
     </div>
-    <div class="listpane" id="listPane">
-      <ul class="rows" id="rows"></ul>
-      <p class="empty b14" id="empty" hidden data-i18n="empty">Ничего не нашли. Попробуйте другой запрос.</p>
-      <p class="demo-note b12" data-i18n="demo">Демо-данные: точки и условия показаны для примера.</p>
+    <label class="search" id="searchBox">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/><path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Магазин или категория" data-i18n-ph="search" autocomplete="off" enterkeyhint="search">
+      <button class="clr" type="button" aria-label="Очистить" data-i18n-aria="clear"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </label>
+    <div class="chips" data-chips></div>
+  </div>
+  <ul class="rows" id="rows"></ul>
+  <button class="viewbtn m-only" type="button" data-view="map">
+    <span class="th map"><img src="assets/map/view-map.webp" alt=""></span>
+    <span class="lbl b14"><span data-i18n="toMap">Магазины на карте</span><img src="assets/map/expand-right.svg" alt="" width="20" height="20"></span>
+  </button>
+</section>
+
+<main class="stage">
+  <div id="map" role="region" aria-label="Карта партнёров" data-i18n-aria="mapAria"></div>
+
+  <div class="top">
+    <div class="bar">
+      <a class="round" href="index.html" aria-label="Назад" data-i18n-aria="back"><svg><use href="#i-back"/></svg></a>
+      <p class="title" data-i18n="title">Магазины на карте</p>
+      <span class="spacer"></span>
+    </div>
+    <div class="chips" data-chips></div>
+    <div class="note geo" id="geoNote" hidden>
+      <div class="h"><svg class="ico"><use href="#i-pin"/></svg>
+        <div class="t"><p class="b16b" data-i18n="geo.t">Покажем ближайшие магазины</p><p class="b14 c3" data-i18n="geo.s">Разрешите доступ к геолокации</p></div>
+        <button class="x" type="button" id="geoClose" aria-label="Закрыть" data-i18n-aria="close"><svg width="24" height="24"><use href="#i-x"/></svg></button></div>
+      <button class="btn tint sm" type="button" id="geoAllow" data-i18n="geo.b">Разрешить</button>
     </div>
   </div>
 
-  <main class="main">
-    <div class="mapwrap">
-      <div id="map" role="region" aria-label="Карта партнёров" data-i18n-aria="mapAria"></div>
-      <button class="locate" type="button" id="locate" aria-label="Показать, где я" data-i18n-aria="locate">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 4 4 10.5l7 2.5 2.5 7L20 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      </button>
-      <section class="card" id="card" aria-live="polite" aria-hidden="true">
-        <div class="grab m-only" id="grab"><span></span></div>
-        <button class="x" type="button" id="closeCard" aria-label="Закрыть" data-i18n-aria="close"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-        <div class="body" id="cardBody"></div>
-        <div class="foot">
-          <button class="btn primary" type="button" data-act="download" data-i18n="dlApp">Скачать приложение</button>
-          <button class="btn soft" type="button" id="share" data-i18n="share">Поделиться</button>
-        </div>
-      </section>
+  <div class="note empty-card" id="emptyCard" hidden>
+    <div class="h"><svg class="ico"><use href="#i-pin"/></svg>
+      <div class="t"><p class="b16b" data-i18n="none.t">Здесь нет партнёров</p><p class="b14 c3" id="noneSub"></p></div></div>
+    <button class="btn tint sm" type="button" id="showNearest" data-i18n="none.b">Показать ближайший</button>
+  </div>
+
+  <button class="round locate" type="button" id="locate" aria-label="Показать, где я" data-i18n-aria="locate"><svg><use href="#i-loc"/></svg></button>
+
+  <button class="viewbtn m-only" type="button" data-view="list">
+    <span class="th list"><img src="assets/map/view-list-1.svg" alt="" style="top:.8px"><img src="assets/map/view-list-2.svg" alt="" style="top:12px"><img src="assets/map/view-list-3.svg" alt="" style="top:23.2px"></span>
+    <span class="lbl b14"><span data-i18n="toList">Магазины списком</span><img src="assets/map/expand-right.svg" alt="" width="20" height="20"></span>
+  </button>
+
+  <section class="sheet" id="sheet" aria-hidden="true" aria-live="polite">
+    <span class="grab m-only" id="grab"></span>
+    <div class="scroll" id="sheetBody"></div>
+    <div class="acts">
+      <a class="btn tint" id="routeBtn" href="#" target="_blank" rel="noopener" data-i18n="route">Маршрут</a>
+      <button class="btn primary about" type="button" id="aboutBtn" data-i18n="about">О магазине</button>
+      <button class="btn primary more" type="button" data-act="download" data-i18n="dlApp">Скачать приложение</button>
     </div>
-  </main>
-</div>
+  </section>
+</main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -250,48 +300,53 @@ body.sheet-open .locate{opacity:0;pointer-events:none}
 const NB = ' ';
 const T = {
   back: ['Orqaga', 'Назад', 'Back'],
-  title: ['Hamkorlar', 'Партнёры', 'Partners'],
-  view: ['Ko‘rinish', 'Вид', 'View'],
-  'v.map': ['Xarita', 'Карта', 'Map'],
-  'v.list': ['Ro‘yxat', 'Список', 'List'],
+  title: ['Xaritadagi do‘konlar', 'Магазины на карте', 'Stores on the map'],
+  titleList: ['Do‘konlar ro‘yxati', 'Магазины списком', 'Stores list'],
+  toList: ['Do‘konlar ro‘yxati', 'Магазины списком', 'Stores as a list'],
+  toMap: ['Xaritadagi do‘konlar', 'Магазины на карте', 'Stores on the map'],
+  listAria: ['Do‘konlar ro‘yxati', 'Список магазинов', 'Stores list'],
   dl: ['Hissa’ni yuklab olish', 'Скачать Hissa', 'Get Hissa'],
   dlApp: ['Ilovani yuklab olish', 'Скачать приложение', 'Get the app'],
   share: ['Ulashish', 'Поделиться', 'Share'],
   route: ['Yo‘nalish', 'Маршрут', 'Directions'],
+  about: ['Do‘kon haqida', 'О магазине', 'About the store'],
   search: ['Do‘kon yoki toifa', 'Магазин или категория', 'Store or category'],
   clear: ['Tozalash', 'Очистить', 'Clear'],
-  cats: ['Toifalar', 'Категории', 'Categories'],
-  city: ['Toshkent', 'Ташкент', 'Tashkent'],
   close: ['Yopish', 'Закрыть', 'Close'],
   locate: ['Men qayerdaman', 'Показать, где я', 'Show my location'],
   mapAria: ['Hamkorlar xaritasi', 'Карта партнёров', 'Partner map'],
+  mapFail: ['Xarita yuklanmadi. Ro‘yxatdan foydalaning yoki sahifani yangilang.', 'Карта не загрузилась. Пользуйтесь списком или обновите страницу.', 'The map didn’t load. Use the list or reload the page.'],
   empty: ['Hech narsa topilmadi. Boshqa so‘rovni sinab ko‘ring.', 'Ничего не нашли. Попробуйте другой запрос.', 'Nothing found. Try another search.'],
   demo: ['Demo ma’lumotlar: nuqtalar va shartlar namuna sifatida ko‘rsatilgan.', 'Демо-данные: точки и условия показаны для примера.', 'Demo data: locations and terms are examples.'],
   demoBadge: ['Namuna', 'Пример', 'Example'],
   all: ['Hammasi', 'Все', 'All'],
   'cat.food': ['Oziq-ovqat', 'Продукты', 'Groceries'],
   'cat.elec': ['Elektronika', 'Электроника', 'Electronics'],
-  'cat.home': ['Maishiy texnika', 'Бытовая техника', 'Home appliances'],
-  pts: [['nuqta', 'nuqta', 'nuqta'], ['точка', 'точки', 'точек'], ['location', 'locations', 'locations']],
+  'cat.home': ['Maishiy texnika', 'Бытовая техника', 'Appliances'],
   mo: ['oy', 'мес', 'mo'],
-  moLong: ['oy', 'мес.', 'mo'],
-  canon: ['+5%', '+5%', '+5%'],
+  cb: ['keshbek', 'кешбэка', 'cashback'],
+  promo: ['Aksiya', 'Акция', 'Promo'],
+  addr: ['Manzil', 'Адрес', 'Address'],
+  terms: ['Bo‘lib to‘lash', 'Рассрочка', 'Installments'],
   noTerm: ['yo‘q', 'нет', 'n/a'],
-  onlyApp: ['Faqat ilovada', 'Только в приложении', 'App only'],
-  until: ['gacha', 'до', 'until'],
-  atTill: ['kassada', 'на кассе', 'at checkout'],
-  inApp: ['ilovada', 'в приложении', 'in the app'],
-  promos: ['aksiyalar', 'акции', 'promos'],
-  promoTag: ['aksiya', 'акция', 'promo'],
-  daily: ['Du–Ya', 'Пн–Вс', 'Mon–Sun'],
-  monSat: ['Du–Sha', 'Пн–Сб', 'Mon–Sat'],
-  m: ['m', 'м', 'm'],
-  km: ['km', 'км', 'km'],
+  other: ['Boshqa manzillar', 'Другие адреса', 'Other locations'],
+  hours: ['Ish vaqti', 'Часы работы', 'Hours'],
+  openTill: ['{t} gacha ochiq', 'открыто до {t}', 'open until {t}'],
+  closedTill: ['yopiq · {t} da ochiladi', 'закрыто · откроется в {t}', 'closed · opens at {t}'],
+  until: ['{d} gacha', 'до {d}', 'until {d}'],
+  atTill: ['Kassada — 0-0-3, ilovada — {m}', 'На кассе — 0-0-3, в приложении — {m}', 'At checkout 0-0-3, in the app {m}'],
+  tillOnly: ['Kassada — 0-0-3', 'На кассе — 0-0-3', 'At checkout 0-0-3'],
+  'geo.t': ['Yaqin do‘konlarni ko‘rsatamiz', 'Покажем ближайшие магазины', 'We’ll show the nearest stores'],
+  'geo.s': ['Geolokatsiyaga ruxsat bering', 'Разрешите доступ к геолокации', 'Allow location access'],
+  'geo.b': ['Ruxsat berish', 'Разрешить', 'Allow'],
+  'none.t': ['Bu yerda hamkorlar yo‘q', 'Здесь нет партнёров', 'No partners here'],
+  'none.s': ['Eng yaqini — {n}, xarita markazidan {d}', 'Ближайший — {n}, {d} от центра карты', 'Nearest: {n}, {d} from the map center'],
+  'none.b': ['Eng yaqinini ko‘rsatish', 'Показать ближайший', 'Show the nearest'],
+  m: ['m', 'м', 'm'], km: ['km', 'км', 'km'],
   'toast.dl': ['Ilova tez orada do‘konlarda paydo bo‘ladi', 'Приложение скоро появится в сторах', 'The app is coming to stores soon'],
-  'toast.city': ['Hozircha faqat Toshkent', 'Пока только Ташкент — другие города скоро', 'Tashkent only for now — more cities soon'],
   'toast.copied': ['Havola nusxalandi', 'Ссылка скопирована', 'Link copied'],
   'toast.geo': ['Joylashuvni aniqlab bo‘lmadi', 'Не удалось определить местоположение', 'Couldn’t get your location'],
-  mapFail: ['Xarita yuklanmadi. Ro‘yxatdan foydalaning yoki sahifani yangilang.', 'Карта не загрузилась. Пользуйтесь списком или обновите страницу.', 'The map didn’t load. Use the list or reload the page.'],
+  'toast.far': ['Siz Toshkentdan tashqaridasiz — xarita Toshkentni ko‘rsatadi', 'Вы не в Ташкенте — карта покажет Ташкент', 'You’re outside Tashkent — the map shows Tashkent'],
   pageTitle: ['Hissa hamkorlari — xarita', 'Партнёры Hissa — карта', 'Hissa partners — map'],
 };
 const LANGS = ['uz', 'ru', 'en'];
@@ -299,125 +354,170 @@ let lang = new URLSearchParams(location.search).get('lang');
 if (!LANGS.includes(lang)) { try { lang = localStorage.getItem('hissa-lang'); } catch (e) {} }
 if (!LANGS.includes(lang)) lang = 'ru';
 const li = () => LANGS.indexOf(lang);
-const t = k => (T[k] ? T[k][li()] : k);
+const t = (k, v) => { let s = T[k] ? T[k][li()] : k; if (v) for (const x in v) s = s.replace('{' + x + '}', v[x]); return s; };
 const L3 = o => (o && typeof o === 'object' ? (o[lang] ?? o.ru) : o);
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-function plural(n) {
-  const f = T.pts[li()];
-  if (lang !== 'ru') return n === 1 ? f[0] : f[1];
-  const m10 = n % 10, m100 = n % 100;
-  return m10 === 1 && m100 !== 11 ? f[0] : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? f[1] : f[2];
-}
+const num = v => (lang === 'en' ? String(v) : String(v).replace('.', ','));
 
 /* ---------- demo data (replace with the real partner feed) ---------- */
-const CATS = ['food', 'elec', 'home'];
-const H1 = { d: 'daily', h: '09:00–22:00' }, H2 = { d: 'daily', h: '10:00–21:00' }, H3 = { d: 'monSat', h: '10:00–20:00' }, H4 = { d: 'daily', h: '08:00–23:00' };
+const CATS = ['elec', 'food', 'home'];
+const H = { a: ['09:00', '22:00'], b: ['10:00', '21:00'], c: ['10:00', '20:00'], d: ['08:00', '23:00'] };
 const P = [
-  { id: 'korzinka', name: 'Korzinka', cat: 'food', logo: 'assets/partners/korzinka.svg', terms: [3], promo: { until: { uz: '31 dekabr', ru: '31 декабря', en: 'Dec 31' }, text: { uz: 'TezQR orqali to‘lovda ikki barobar keshbek', ru: 'двойной кешбэк при оплате по TezQR', en: 'double cashback when paying via TezQR' } },
+  { id: 'texnomart', name: 'Texnomart', cat: 'elec', logo: 'assets/partners/store-texnomart.svg', cb: 1.5, terms: [3, 6, 12], promo: { until: '31.12', text: { uz: 'TezQR orqali to‘lovda 6 oy ortiqcha to‘lovsiz', ru: '6 мес без переплаты при оплате по TezQR', en: '6 months with no markup via TezQR' } },
     pts: [
-      { a: { uz: 'Chilonzor, Bunyodkor shoh ko‘chasi', ru: 'Чиланзар, пр. Бунёдкор', en: 'Chilanzar, Bunyodkor Ave' }, ll: [41.2866, 69.2075], hr: H4, app: true },
-      { a: { uz: 'Yunusobod, Amir Temur ko‘chasi', ru: 'Юнусабад, ул. Амира Темура', en: 'Yunusabad, Amir Temur St' }, ll: [41.3570, 69.2865], hr: H4, app: true },
-      { a: { uz: 'Mirzo Ulug‘bek, Buyuk Ipak yo‘li', ru: 'Мирзо-Улугбек, ул. Буюк Ипак Йули', en: 'Mirzo Ulugbek, Buyuk Ipak Yuli St' }, ll: [41.3268, 69.3346], hr: H4, app: false },
-      { a: { uz: 'Sergeli, Yangi Sergeli ko‘chasi', ru: 'Сергели, ул. Янги Сергели', en: 'Sergeli, Yangi Sergeli St' }, ll: [41.2265, 69.2210], hr: H1, app: false },
+      { a: { uz: 'Shayxontohur, Navoiy ko‘chasi', ru: 'Шайхантахур, ул. Навои', en: 'Shaykhantakhur, Navoi St' }, ll: [41.3215, 69.2420], hr: H.a },
+      { a: { uz: 'Yakkasaroy, Shota Rustaveli ko‘chasi', ru: 'Яккасарай, ул. Шота Руставели', en: 'Yakkasaray, Shota Rustaveli St' }, ll: [41.2868, 69.2615], hr: H.a },
+      { a: { uz: 'Olmazor, Qorasaroy ko‘chasi', ru: 'Алмазар, ул. Карасарай', en: 'Almazar, Karasaray St' }, ll: [41.3440, 69.2160], hr: H.b },
     ] },
-  { id: 'texnomart', name: 'Texnomart', cat: 'elec', logo: 'assets/partners/store-texnomart.svg', terms: [3, 6, 12], promo: { until: { uz: '31 dekabr', ru: '31 декабря', en: 'Dec 31' }, text: { uz: 'TezQR orqali to‘lovda 6 oy ortiqcha to‘lovsiz', ru: '6 мес. без переплаты при оплате по TezQR', en: '6 months with no markup when paying via TezQR' } },
+  { id: 'korzinka', name: 'Korzinka', cat: 'food', logo: 'assets/partners/korzinka.svg', cb: 2, terms: [3], promo: { until: '31.12', text: { uz: 'TezQR orqali to‘lovda ikki barobar keshbek', ru: 'двойной кешбэк при оплате по TezQR', en: 'double cashback via TezQR' } },
     pts: [
-      { a: { uz: 'Shayxontohur, Navoiy ko‘chasi', ru: 'Шайхантахур, ул. Навои', en: 'Shaykhantakhur, Navoi St' }, ll: [41.3215, 69.2420], hr: H1, app: true },
-      { a: { uz: 'Yakkasaroy, Shota Rustaveli ko‘chasi', ru: 'Яккасарай, ул. Шота Руставели', en: 'Yakkasaray, Shota Rustaveli St' }, ll: [41.2868, 69.2615], hr: H1, app: true },
-      { a: { uz: 'Olmazor, Qorasaroy ko‘chasi', ru: 'Алмазар, ул. Карасарай', en: 'Almazar, Karasaray St' }, ll: [41.3440, 69.2160], hr: H2, app: false },
+      { a: { uz: 'Chilonzor, Bunyodkor shoh ko‘chasi', ru: 'Чиланзар, пр. Бунёдкор', en: 'Chilanzar, Bunyodkor Ave' }, ll: [41.2866, 69.2075], hr: H.d },
+      { a: { uz: 'Yunusobod, Amir Temur ko‘chasi', ru: 'Юнусабад, ул. Амира Темура', en: 'Yunusabad, Amir Temur St' }, ll: [41.3570, 69.2865], hr: H.d },
+      { a: { uz: 'Mirzo Ulug‘bek, Buyuk Ipak yo‘li', ru: 'Мирзо-Улугбек, ул. Буюк Ипак Йули', en: 'Mirzo Ulugbek, Buyuk Ipak Yuli St' }, ll: [41.3268, 69.3346], hr: H.d },
+      { a: { uz: 'Sergeli, Yangi Sergeli ko‘chasi', ru: 'Сергели, ул. Янги Сергели', en: 'Sergeli, Yangi Sergeli St' }, ll: [41.2265, 69.2210], hr: H.a },
     ] },
-  { id: 'macbro', name: 'MacBro', cat: 'elec', logo: 'assets/partners/macbro.png', wide: true, terms: [3, 6, 12],
+  { id: 'macbro', name: 'MacBro', cat: 'elec', logo: 'assets/partners/macbro.png', wide: true, cb: 1, terms: [3, 6, 12],
     pts: [
-      { a: { uz: 'Mirobod, Afrosiyob ko‘chasi', ru: 'Мирабад, ул. Афросиаб', en: 'Mirabad, Afrosiyob St' }, ll: [41.2980, 69.2790], hr: H2, app: true },
-      { a: { uz: 'Yunusobod, 4-mavze', ru: 'Юнусабад, 4-й квартал', en: 'Yunusabad, block 4' }, ll: [41.3640, 69.2930], hr: H2, app: true },
+      { a: { uz: 'Mirobod, Afrosiyob ko‘chasi', ru: 'Мирабад, ул. Афросиаб', en: 'Mirabad, Afrosiyob St' }, ll: [41.2980, 69.2790], hr: H.b },
+      { a: { uz: 'Yunusobod, 4-mavze', ru: 'Юнусабад, 4-й квартал', en: 'Yunusabad, block 4' }, ll: [41.3640, 69.2930], hr: H.b },
     ] },
-  { id: 'castore', name: 'CA.store', cat: 'elec', logo: 'assets/partners/castore.png', wide: true, terms: [3, 6],
+  { id: 'castore', name: 'CA.store', cat: 'elec', logo: 'assets/partners/castore.png', wide: true, cb: 1, terms: [3, 6],
     pts: [
-      { a: { uz: 'Mirobod, Taras Shevchenko ko‘chasi', ru: 'Мирабад, ул. Тараса Шевченко', en: 'Mirabad, Taras Shevchenko St' }, ll: [41.3045, 69.2710], hr: H3, app: true },
-      { a: { uz: 'Chilonzor, Qatortol ko‘chasi', ru: 'Чиланзар, ул. Катартал', en: 'Chilanzar, Katartal St' }, ll: [41.2930, 69.1930], hr: H3, app: false },
+      { a: { uz: 'Mirobod, Taras Shevchenko ko‘chasi', ru: 'Мирабад, ул. Тараса Шевченко', en: 'Mirabad, Taras Shevchenko St' }, ll: [41.3045, 69.2710], hr: H.c },
+      { a: { uz: 'Chilonzor, Qatortol ko‘chasi', ru: 'Чиланзар, ул. Катартал', en: 'Chilanzar, Katartal St' }, ll: [41.2930, 69.1930], hr: H.c },
     ] },
-  { id: 'lg', name: 'LG Electronics', cat: 'home', logo: 'assets/partners/store-lg.svg', terms: [3, 6, 12],
+  { id: 'lg', name: 'LG Electronics', short: 'LG', cat: 'home', logo: 'assets/partners/store-lg.svg', cb: 0.5, terms: [3, 6, 12],
     pts: [
-      { a: { uz: 'Yashnobod, Maxtumquli ko‘chasi', ru: 'Яшнабад, ул. Махтумкули', en: 'Yashnabad, Makhtumkuli St' }, ll: [41.2905, 69.3330], hr: H2, app: true },
-      { a: { uz: 'Uchtepa, Lutfiy ko‘chasi', ru: 'Учтепа, ул. Лутфий', en: 'Uchtepa, Lutfiy St' }, ll: [41.2990, 69.1720], hr: H2, app: false },
+      { a: { uz: 'Yashnobod, Maxtumquli ko‘chasi', ru: 'Яшнабад, ул. Махтумкули', en: 'Yashnabad, Makhtumkuli St' }, ll: [41.2905, 69.3330], hr: H.b },
+      { a: { uz: 'Uchtepa, Lutfiy ko‘chasi', ru: 'Учтепа, ул. Лутфий', en: 'Uchtepa, Lutfiy St' }, ll: [41.2990, 69.1720], hr: H.b },
     ] },
-  { id: 'bosch', name: 'Bosch', cat: 'home', logo: 'assets/partners/bosch-symbol.svg', logoFull: true, terms: [3, 12],
+  { id: 'bosch', name: 'Bosch', cat: 'home', logo: 'assets/partners/bosch-symbol.svg', bosch: true, cb: 1.5, terms: [3, 12],
     pts: [
-      { a: { uz: 'Mirzo Ulug‘bek, Mustaqillik shoh ko‘chasi', ru: 'Мирзо-Улугбек, пр. Мустакиллик', en: 'Mirzo Ulugbek, Mustakillik Ave' }, ll: [41.3200, 69.3000], hr: H3, app: true },
+      { a: { uz: 'Mirzo Ulug‘bek, Mustaqillik shoh ko‘chasi', ru: 'Мирзо-Улугбек, пр. Мустакиллик', en: 'Mirzo Ulugbek, Mustakillik Ave' }, ll: [41.3200, 69.3000], hr: H.c },
     ] },
 ];
 const MARKUP = { 3: 0, 6: 5, 12: 15 };
+const CENTER = [41.305, 69.262];
 
-/* ---------- state ---------- */
+/* ---------- helpers ---------- */
 let cat = 'all', query = '', sel = null, selPt = 0, me = null;
 const isDesk = () => matchMedia('(min-width:1024px)').matches;
-
-function logoHtml(p, big) {
-  if (p.logoFull) return `<span style="display:flex;align-items:center;gap:2px"><img src="assets/partners/bosch-symbol.svg" alt="" style="height:${big ? 14 : 12}px;width:auto"><img src="assets/partners/bosch-logotype.svg" alt="" style="height:${big ? 9 : 8}px;width:auto"></span>`;
-  return `<img class="logo-img${p.wide ? ' wide' : ''}" src="${p.logo}" alt="">`;
-}
+const maxTerm = p => Math.max(...p.terms);
+const termLbl = m => `${m}${NB}${t('mo')}`;
 function dist(a, b) {
   const R = 6371e3, r = x => x * Math.PI / 180;
-  const dLa = r(b[0] - a[0]), dLo = r(b[1] - a[1]);
-  const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(dLo / 2) ** 2;
+  const h = Math.sin(r(b[0] - a[0]) / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(r(b[1] - a[1]) / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 function fmtDist(m) {
   if (m < 1000) return `${Math.round(m / 10) * 10}${NB}${t('m')}`;
-  const k = (m / 1000).toFixed(m < 10000 ? 1 : 0);
-  return `${lang === 'en' ? k : k.replace('.', ',')}${NB}${t('km')}`;
+  return `${num((m / 1000).toFixed(m < 10000 ? 1 : 0))}${NB}${t('km')}`;
 }
-const nearest = p => (me ? Math.min(...p.pts.map(x => dist(me, x.ll))) : null);
+/* opening hours in Tashkent time (UTC+5) */
+function tashMinutes() { const d = new Date(); return ((d.getUTCHours() + 5) % 24) * 60 + d.getUTCMinutes(); }
+const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const isOpen = pt => { const n = tashMinutes(); return n >= toMin(pt.hr[0]) && n < toMin(pt.hr[1]); };
+const openLbl = pt => (isOpen(pt) ? t('openTill', { t: pt.hr[1] }) : t('closedTill', { t: pt.hr[0] }));
+function logoImg(p) {
+  if (p.bosch) return `<span style="display:flex;align-items:center;gap:2px"><img src="assets/partners/bosch-symbol.svg" alt="" style="height:13px;width:auto"><img src="assets/partners/bosch-logotype.svg" alt="" style="height:8px;width:auto"></span>`;
+  return `<img class="${p.wide ? 'wide' : ''}" src="${p.logo}" alt="">`;
+}
+const logoBlock = p => `<span class="logo"><span class="c">${logoImg(p)}</span><span class="bd">${termLbl(maxTerm(p))}</span></span>`;
+const icon = c => `<svg class="ico" viewBox="0 0 20 20"><use href="#i-${c}"/></svg>`;
 function matches(p) {
   if (cat !== 'all' && p.cat !== cat) return false;
   if (!query) return true;
   const q = query.toLowerCase();
-  const hay = [p.name, ...['uz', 'ru', 'en'].map(l => T['cat.' + p.cat][LANGS.indexOf(l)]), ...p.pts.flatMap(x => Object.values(x.a))].join(' ').toLowerCase();
-  return hay.includes(q);
+  return [p.name, ...LANGS.map((l, i) => T['cat.' + p.cat][i]), ...p.pts.flatMap(x => Object.values(x.a))].join(' ').toLowerCase().includes(q);
 }
+const nearestPt = (p, from) => p.pts.map((x, i) => [dist(from, x.ll), i]).sort((a, b) => a[0] - b[0])[0];
 const visible = () => {
   const v = P.filter(matches);
-  if (me) v.sort((a, b) => nearest(a) - nearest(b));
+  if (me) v.sort((a, b) => nearestPt(a, me)[0] - nearestPt(b, me)[0]);
   return v;
 };
-function termTags(p) {
-  return p.terms.map(m => `<span class="tag${m === 3 ? ' ok' : ''}">${m === 3 ? '0-0-3' : m}</span>`).join('');
-}
 
-/* ---------- map ---------- */
-/* Yandex Maps JS API 2.1. Put the key from developer.tech.yandex.ru here (restrict it to jatonazarov.github.io). */
+/* ---------- chips ---------- */
+function renderChips() {
+  document.querySelectorAll('[data-chips]').forEach(box => {
+    box.innerHTML = ['all', ...CATS].map(c => `<button class="chip" type="button" data-cat="${c}" aria-pressed="${c === cat}">${icon(c)}<span>${c === 'all' ? t('all') : t('cat.' + c)}</span></button>`).join('');
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]'); if (!b) return;
+  cat = b.dataset.cat;
+  document.querySelectorAll('[data-cat]').forEach(x => x.setAttribute('aria-pressed', x.dataset.cat === cat));
+  if (sel && !matches(P.find(p => p.id === sel))) closeSheet();
+  update(true);
+});
+
+/* ---------- list (Store Row) ---------- */
+function renderList() {
+  const v = visible();
+  $('#rows').innerHTML = v.map(p => {
+    const near = me ? nearestPt(p, me) : null;
+    const note = p.promo ? `<span class="cw">${t('until', { d: p.promo.until })}</span>` : `<span class="c3">${near ? fmtDist(near[0]) : esc(L3(p.pts[0].a))}</span>`;
+    return `<li><button class="row" type="button" data-id="${p.id}"${sel === p.id ? ' aria-current="true"' : ''}>
+      ${logoBlock(p)}
+      <span class="t"><span class="b16b">${esc(p.name)}</span>
+        <span class="sub"><span class="cs">${num(p.cb)}% ${t('cb')}</span><span class="c3">•</span>${note}</span>
+        ${p.promo && near ? `<span class="b14 c3">${fmtDist(near[0])}</span>` : ''}</span>
+      <img class="chev" src="assets/map/chevron.svg" alt="">
+    </button></li>`;
+  }).join('') + (v.length ? '' : `<li class="empty b14">${t('empty')}</li>`) + `<li class="demo-note b12b">${t('demo')}</li>`;
+}
+$('#rows').addEventListener('click', e => {
+  const b = e.target.closest('[data-id]'); if (!b) return;
+  if (!isDesk()) setView('map');
+  select(b.dataset.id, null);
+});
+const q = $('#q');
+q.addEventListener('input', () => {
+  query = q.value.trim(); $('#searchBox').classList.toggle('has', !!q.value);
+  if (sel && !matches(P.find(p => p.id === sel))) closeSheet();
+  update(true);
+});
+$('#searchBox .clr').addEventListener('click', e => { e.preventDefault(); q.value = ''; q.dispatchEvent(new Event('input')); q.focus(); });
+
+/* ---------- Yandex map ---------- */
+/* Put the key from developer.tech.yandex.ru here (restrict it to jatonazarov.github.io). */
 const YMAPS_KEY = '';
-let map = null, ym = null;
-const markers = [];
-let meMarker = null;
-const layoutCache = {};
-function pinLayout(p, state) {
-  const k = p.id + state; if (layoutCache[k]) return layoutCache[k];
-  const img = p.logoFull ? `<img src="assets/partners/bosch-symbol.svg" alt="" style="max-height:52%">` : `<img src="${p.logo}" alt="">`;
-  return (layoutCache[k] = ym.templateLayoutFactory.createClass(`<div class="pin${p.wide ? ' wide' : ''}${state ? ' ' + state : ''}">${img}</div>`));
+let map = null, ym = null, clusterer = null, pinMark = null, meMark = null;
+const marks = [];
+const layouts = {};
+function markerLayout(p, off) {
+  const k = p.id + (off ? 0 : 1); if (layouts[k]) return layouts[k];
+  const html = `<div class="mk${off ? ' off' : ''}"><span class="ic"><svg viewBox="0 0 20 20"><use href="#i-${p.cat}"/></svg></span><span class="lb">${esc(p.short || p.name)}<span class="tm">${termLbl(maxTerm(p))}</span></span></div>`;
+  return (layouts[k] = ym.templateLayoutFactory.createClass(html));
+}
+function markerShape(p) {
+  const w = 36 + 12 + (p.short || p.name).length * 8 + 52;
+  return { type: 'Rectangle', coordinates: [[-18, -18], [w - 18, 18]] };
 }
 function initMap() {
   ym = window.ymaps;
-  map = new ym.Map('map', { center: [41.305, 69.262], zoom: 12, controls: [] }, { suppressMapOpenBlock: true, yandexMapDisablePoiInteractivity: true, minZoom: 10, maxZoom: 18 });
-  map.controls.add('zoomControl', { size: 'small', position: { left: 12, top: 12 } });
+  map = new ym.Map('map', { center: CENTER, zoom: 12, controls: [] }, { suppressMapOpenBlock: true, yandexMapDisablePoiInteractivity: true, minZoom: 9, maxZoom: 18 });
+  if (isDesk()) map.controls.add('zoomControl', { size: 'small', position: { left: 16, top: 16 } });
+  const clusterLayout = ym.templateLayoutFactory.createClass('<div class="cl{% if properties.geoObjects.length > 9 %} lg{% endif %}">{{ properties.geoObjects.length }}</div>');
+  clusterer = new ym.Clusterer({ clusterIconLayout: clusterLayout, clusterIconShape: { type: 'Circle', coordinates: [0, 0], radius: 28 }, gridSize: 128, groupByCoordinates: false, clusterDisableClickZoom: false, clusterOpenBalloonOnClick: false, hasBalloon: false, zoomMargin: 80 });
   P.forEach(p => p.pts.forEach((pt, i) => {
-    const mk = new ym.Placemark(pt.ll, { hintContent: p.name }, { iconLayout: pinLayout(p, ''), iconShape: { type: 'Circle', coordinates: [0, 0], radius: 22 }, hideIconOnBalloonOpen: false, openBalloonOnClick: false });
-    mk.events.add('click', () => select(p.id, i, false));
-    markers.push({ p, i, mk, on: false });
+    const off = !isOpen(pt);
+    const mk = new ym.Placemark(pt.ll, { hintContent: p.name }, { iconLayout: markerLayout(p, off), iconShape: markerShape(p), openBalloonOnClick: false, zIndex: off ? 400 : 500 });
+    mk.events.add('click', () => select(p.id, i));
+    marks.push({ p, i, mk });
   }));
-  map.events.add('click', () => { if (sel) closeCard(); });
+  map.geoObjects.add(clusterer);
+  map.events.add('click', () => { if (sel) closeSheet(); });
+  map.events.add('boundschange', checkEmpty);
   refreshMarkers();
-  if (sel) fitTo([P.find(x => x.id === sel)]); else fitTo(visible());
+  if (sel) focusSelected(); else fitTo(visible());
+  if (me) placeMe();
 }
-function mapFail() {
-  if (map) return;
-  $('#map').innerHTML = `<p class="map-fail b14">${t('mapFail')}</p>`;
-}
+function mapFail() { if (!map) $('#map').innerHTML = `<p class="map-fail b14">${t('mapFail')}</p>`; }
 (() => {
   const sc = document.createElement('script');
-  const ylang = { uz: 'uz_UZ', ru: 'ru_RU', en: 'en_US' }[lang];
-  sc.src = `https://api-maps.yandex.ru/2.1/?lang=${ylang}${YMAPS_KEY ? '&apikey=' + YMAPS_KEY : ''}`;
+  sc.src = `https://api-maps.yandex.ru/2.1/?lang=${{ uz: 'uz_UZ', ru: 'ru_RU', en: 'en_US' }[lang]}${YMAPS_KEY ? '&apikey=' + YMAPS_KEY : ''}`;
   sc.onload = () => { if (window.ymaps) ymaps.ready(initMap, mapFail); else mapFail(); };
   sc.onerror = mapFail;
   document.head.appendChild(sc);
@@ -427,199 +527,168 @@ function mapFail() {
 function refreshMarkers() {
   if (!map) return;
   const vis = new Set(visible().map(p => p.id));
-  markers.forEach(m => {
-    const show = vis.has(m.p.id);
-    const inMap = map.geoObjects.indexOf(m.mk) !== -1;
-    if (show && !inMap) map.geoObjects.add(m.mk);
-    if (!show && inMap) map.geoObjects.remove(m.mk);
-    const state = sel === m.p.id ? 'on' : sel ? 'dim' : '';
-    if (m.state !== state) {
-      m.state = state;
-      m.mk.options.set({ iconLayout: pinLayout(m.p, state), zIndex: state === 'on' ? 1000 : state === 'dim' ? 100 : 500 });
-    }
-  });
+  clusterer.removeAll();
+  clusterer.add(marks.filter(m => vis.has(m.p.id) && !(m.p.id === sel && m.i === selPt)).map(m => m.mk));
+  if (pinMark) { map.geoObjects.remove(pinMark); pinMark = null; }
+  if (sel) {
+    const p = P.find(x => x.id === sel);
+    pinMark = new ym.Placemark(p.pts[selPt].ll, { hintContent: p.name }, {
+      iconLayout: ym.templateLayoutFactory.createClass('<div class="mpin"><img class="u" src="assets/map/pin-active.svg" alt=""><img class="l" src="assets/map/pin-logo.svg" alt=""></div>'),
+      iconShape: { type: 'Rectangle', coordinates: [[-24, -60], [24, 0]] }, zIndex: 2000, openBalloonOnClick: false,
+    });
+    map.geoObjects.add(pinMark);
+  }
+  checkEmpty();
 }
-/* center a point, shifted up by `dy` px so it stays visible above the bottom sheet */
-function centerOn(ll, z, dy = 0) {
+function placeMe() {
+  if (!map || !me) return;
+  if (!meMark) { meMark = new ym.Placemark(me, {}, { iconLayout: ym.templateLayoutFactory.createClass('<div class="me"><img src="assets/map/user-location.svg" alt=""></div>'), zIndex: 3000, cursor: 'default', hasHint: false }); map.geoObjects.add(meMark); }
+  else meMark.geometry.setCoordinates(me);
+}
+function centerOn(ll, z, dy = 0, dx = 0) {
   if (!map) return;
   const proj = map.options.get('projection');
-  const px = proj.toGlobalPixels(ll, z); px[1] += dy;
+  const px = proj.toGlobalPixels(ll, z); px[1] += dy; px[0] += dx;
   map.setCenter(proj.fromGlobalPixels(px, z), z, { duration: 300 });
 }
-function fitTo(list, opts = {}) {
+function fitTo(list) {
   if (!map) return;
   const pts = list.flatMap(p => p.pts.map(x => x.ll));
-  if (me && opts.withMe) pts.push(me);
   if (!pts.length) return;
-  const desk = isDesk();
-  const margin = desk ? [48, sel ? card.offsetWidth + 64 : 48, 48, 64] : [40, 40, sel ? card.offsetHeight + 40 : 72, 48];
-  if (pts.length === 1) { centerOn(pts[0], 15, desk ? 0 : (sel ? card.offsetHeight / 2 : 0)); if (desk && sel) map.panTo; return; }
+  if (pts.length === 1) return centerOn(pts[0], 15);
+  const margin = isDesk() ? [64, 64, 64, 64] : [150, 32, 110, 32];
   map.setBounds(ym.util.bounds.fromPoints(pts), { checkZoomRange: true, zoomMargin: margin, duration: 300 }).then(() => { if (map.getZoom() > 15) map.setZoom(15, { duration: 200 }); });
 }
-
-/* ---------- list ---------- */
-function renderList() {
-  const v = visible();
-  $('#rows').innerHTML = v.map(p => {
-    const n = p.pts.length, d = nearest(p);
-    return `<li><button class="row" type="button" data-id="${p.id}"${sel === p.id ? ' aria-current="true"' : ''}>
-      <span class="lg">${logoHtml(p)}</span>
-      <span class="t"><span class="b16b">${esc(p.name)}</span>
-        <span class="meta">${termTags(p)}${p.promo ? `<span class="tag app">${t('promoTag')}</span>` : ''}<span class="b12 c3">${d != null ? fmtDist(d) + ' · ' : ''}${n}${NB}${plural(n)}</span></span></span>
-      <svg class="chev" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7.5 5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button></li>`;
-  }).join('');
-  $('#empty').hidden = v.length > 0;
+function focusSelected() {
+  const p = P.find(x => x.id === sel); if (!p || !map) return;
+  const s = $('#sheet');
+  const dy = isDesk() ? 0 : s.offsetHeight / 2 - 30;
+  const dx = isDesk() ? (s.offsetWidth + 24) / 2 : 0;
+  centerOn(p.pts[selPt].ll, Math.max(map.getZoom(), 14), dy, dx);
 }
-$('#rows').addEventListener('click', e => {
-  const b = e.target.closest('[data-id]'); if (!b) return;
-  if (!isDesk()) setView('map');
-  select(b.dataset.id, null, true);
-});
 
-/* ---------- chips ---------- */
-function renderChips() {
-  const city = $('#chips .city');
-  $('#chips').querySelectorAll('[data-cat]').forEach(b => b.remove());
-  ['all', ...CATS].forEach(c => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.dataset.cat = c;
-    b.textContent = c === 'all' ? t('all') : t('cat.' + c);
-    b.setAttribute('aria-pressed', c === cat);
-    $('#chips').appendChild(b);
-  });
-  city.querySelector('span').textContent = t('city');
+/* "no partners here" */
+let emptyTimer;
+function checkEmpty() {
+  clearTimeout(emptyTimer);
+  emptyTimer = setTimeout(() => {
+    const card = $('#emptyCard');
+    const hide = () => { card.hidden = true; document.body.classList.remove('has-empty'); };
+    if (!map || sel) return hide();
+    const v = visible();
+    const b = map.getBounds();
+    const inView = v.some(p => p.pts.some(x => x.ll[0] > b[0][0] && x.ll[0] < b[1][0] && x.ll[1] > b[0][1] && x.ll[1] < b[1][1]));
+    if (inView || !v.length) return hide();
+    const c = map.getCenter();
+    let best = null;
+    v.forEach(p => { const [d, i] = nearestPt(p, c); if (!best || d < best.d) best = { p, i, d }; });
+    $('#noneSub').textContent = t('none.s', { n: best.p.name, d: fmtDist(best.d) });
+    card.dataset.id = best.p.id; card.dataset.i = best.i;
+    card.hidden = false; document.body.classList.add('has-empty');
+  }, 250);
 }
-$('#chips').addEventListener('click', e => {
-  const b = e.target.closest('[data-cat]'); if (!b) return;
-  cat = b.dataset.cat;
-  $('#chips').querySelectorAll('[data-cat]').forEach(x => x.setAttribute('aria-pressed', x === b));
-  if (sel && !matches(P.find(p => p.id === sel))) closeCard();
-  update(true);
-});
+$('#showNearest').addEventListener('click', () => { const c = $('#emptyCard'); select(c.dataset.id, +c.dataset.i); });
 
-/* ---------- search ---------- */
-const q = $('#q');
-q.addEventListener('input', () => {
-  query = q.value.trim();
-  $('#searchBox').classList.toggle('has', !!q.value);
-  if (sel && !matches(P.find(p => p.id === sel))) closeCard();
-  update(true);
-});
-$('#searchBox .clear').addEventListener('click', e => { e.preventDefault(); q.value = ''; q.dispatchEvent(new Event('input')); q.focus(); });
-q.addEventListener('keydown', e => { if (e.key === 'Enter') { q.blur(); const v = visible(); if (v.length === 1) { if (!isDesk()) setView('map'); select(v[0].id, null, true); } } });
-
-/* ---------- card ---------- */
-const card = $('#card');
-function renderCard() {
+/* ---------- sheet ---------- */
+const sheet = $('#sheet');
+function renderSheet() {
   const p = P.find(x => x.id === sel); if (!p) return;
-  const n = p.pts.length;
-  const order = p.pts.map((x, i) => i);
-  if (me) order.sort((a, b) => dist(me, p.pts[a].ll) - dist(me, p.pts[b].ll));
+  const pt = p.pts[selPt];
   const appTerms = p.terms.filter(m => m !== 3);
-  $('#cardBody').innerHTML = `
-    <div class="ph"><span class="lg">${logoHtml(p, true)}</span>
-      <div><p class="name">${esc(p.name)}</p><p class="b14 c3">${t('cat.' + p.cat)} · ${n}${NB}${plural(n)}</p></div></div>
-    <div class="terms">${[3, 6, 12].map(m => {
-      const on = p.terms.includes(m);
-      return `<div class="term${m === 3 ? ' zero' : ''}${on ? '' : ' off'}"><b>${m}${NB}${t('mo')}</b><span class="b12 ${on ? 'c2' : ''}">${on ? (MARKUP[m] ? '+' + MARKUP[m] + '%' : '0%') : t('noTerm')}</span></div>`;
-    }).join('')}</div>
-    ${p.promo ? `<div class="promo b14"><b>${t('onlyApp')} · ${lang === 'uz' ? `${L3(p.promo.until)} ${t('until')}` : `${t('until')} ${L3(p.promo.until)}`}:</b> ${esc(L3(p.promo.text))}</div>` : ''}
-    <div class="pts">${order.map(i => {
-      const x = p.pts[i];
-      const tags = [`<span class="tag ok">${t('atTill')} — 0-0-3</span>`];
-      if (x.app && (appTerms.length || p.promo)) tags.push(`<span class="tag app">${t('inApp')} — ${[appTerms.length ? appTerms.join(', ') + ' ' + t('moLong') : '', p.promo ? t('promos') : ''].filter(Boolean).join(', ')}</span>`);
-      return `<div class="pt${i === selPt ? ' hl' : ''}" data-i="${i}">
-        <p class="addr b16b">${esc(L3(x.a))}${me ? `<span class="b14 c3">· ${fmtDist(dist(me, x.ll))}</span>` : ''}</p>
-        <p class="b14 c2">${t(x.hr.d)} ${x.hr.h}</p>
-        <div class="tags">${tags.join('')}</div>
-        <div class="act"><a class="btn soft sm" href="https://yandex.uz/maps/?rtext=${me ? me.join(',') : ''}~${x.ll.join(',')}&rtt=auto" target="_blank" rel="noopener">
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 3 3 8.5l6 2.5 2.5 6L17 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>${t('route')}</a>
-          <button class="btn soft sm" type="button" data-show="${i}">
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17s5.5-4.8 5.5-9a5.5 5.5 0 1 0-11 0c0 4.2 5.5 9 5.5 9Z" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="8" r="2" stroke="currentColor" stroke-width="1.7"/></svg>${lang === 'ru' ? 'На карте' : lang === 'uz' ? 'Xaritada' : 'On map'}</button></div>
-      </div>`;
-    }).join('')}</div>
-    <span class="demo-badge b12">${t('demoBadge')}</span>`;
+  const others = p.pts.map((x, i) => i).filter(i => i !== selPt);
+  if (me) others.sort((a, b) => dist(me, p.pts[a].ll) - dist(me, p.pts[b].ll));
+  $('#sheetBody').innerHTML = `
+    <div class="sh-head">${logoBlock(p)}
+      <div class="t"><p class="b16b">${esc(p.name)}</p><p class="b14 c3">${t('cat.' + p.cat)} • ${openLbl(pt)}</p></div>
+      <button class="x" type="button" id="closeSheet" aria-label="${t('close')}"><svg width="24" height="24"><use href="#i-x"/></svg></button></div>
+    ${p.promo ? `<div class="blk"><p class="b14 k">${t('promo')}</p><p class="b16b">${esc(L3(p.promo.text))} • ${t('until', { d: p.promo.until })}</p></div>` : ''}
+    <div class="blk"><p class="b14 k">${t('addr')}</p><p class="b16b">${esc(L3(pt.a))}${me ? `<span class="b14 c3"> · ${fmtDist(dist(me, pt.ll))}</span>` : ''}</p></div>
+    <div class="more">
+      <div class="blk"><p class="b14 k">${t('terms')}</p>
+        <div class="terms">${[3, 6, 12].map(m => { const on = p.terms.includes(m); return `<div class="term${on ? '' : ' off'}"><span class="b16b">${termLbl(m)}</span><span class="b12b ${on && !MARKUP[m] ? 'cs' : 'c3'}">${on ? (MARKUP[m] ? '+' + MARKUP[m] + '%' : '0%') : t('noTerm')}</span></div>`; }).join('')}</div>
+        <p class="b14 c3" style="margin-top:8px">${appTerms.length ? t('atTill', { m: appTerms.join(', ') + NB + t('mo') }) : t('tillOnly')} · ${num(p.cb)}% ${t('cb')}</p></div>
+      <div class="blk"><p class="b14 k">${t('hours')}</p><p class="b16b">${pt.hr[0]}–${pt.hr[1]}</p></div>
+      ${others.length ? `<div class="blk"><p class="b14 k">${t('other')}</p>${others.map(i => { const x = p.pts[i]; return `<button class="row" type="button" data-pt="${i}" style="padding:8px 0"><span class="t"><span class="b14b">${esc(L3(x.a))}</span><span class="b14 c3">${openLbl(x)}${me ? ' · ' + fmtDist(dist(me, x.ll)) : ''}</span></span><img class="chev" src="assets/map/chevron.svg" alt=""></button>`; }).join('')}</div>` : ''}
+      <div class="linkrow"><span class="demo-badge b12b">${t('demoBadge')}</span><button class="btn tint sm" type="button" id="shareBtn">${t('share')}</button></div>
+    </div>`;
+  $('#routeBtn').href = `https://yandex.uz/maps/?rtext=${me ? me.join(',') : ''}~${pt.ll.join(',')}&rtt=auto`;
 }
-$('#cardBody').addEventListener('click', e => {
-  const b = e.target.closest('[data-show]'); if (!b) return;
-  selPt = +b.dataset.show;
-  const p = P.find(x => x.id === sel);
-  centerOn(p.pts[selPt].ll, 16, isDesk() ? 0 : Math.round(card.offsetHeight / 2));
-  $('#cardBody').querySelectorAll('.pt').forEach(el => el.classList.toggle('hl', +el.dataset.i === selPt));
+$('#sheetBody').addEventListener('click', async e => {
+  if (e.target.closest('#closeSheet')) return closeSheet();
+  const r = e.target.closest('[data-pt]');
+  if (r) { selPt = +r.dataset.pt; renderSheet(); refreshMarkers(); focusSelected(); $('#sheetBody').scrollTop = 0; return; }
+  if (e.target.closest('#shareBtn')) {
+    const p = P.find(x => x.id === sel);
+    const url = location.href.split('#')[0] + '#' + p.id;
+    if (navigator.share) { try { await navigator.share({ title: `${p.name} — Hissa`, url }); } catch (er) {} return; }
+    try { await navigator.clipboard.writeText(url); toast('toast.copied'); } catch (er) { prompt('', url); }
+  }
 });
-function select(id, ptIndex, fit) {
-  sel = id; selPt = ptIndex ?? 0;
-  const p = P.find(x => x.id === id);
-  if (ptIndex == null && me) selPt = p.pts.map((x, i) => [dist(me, x.ll), i]).sort((a, b) => a[0] - b[0])[0][1];
-  renderCard();
-  card.classList.add('open'); card.setAttribute('aria-hidden', 'false');
-  card.style.transform = '';
-  document.body.classList.add('sheet-open');
-  $('#cardBody').scrollTop = 0;
-  if (ptIndex != null) { const el = $(`#cardBody .pt[data-i="${ptIndex}"]`); if (el && ptIndex !== 0) setTimeout(() => el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 320); }
+$('#aboutBtn').addEventListener('click', () => { sheet.classList.add('expanded'); setTimeout(focusSelected, 50); });
+function select(id, ptIndex) {
+  const p = P.find(x => x.id === id); if (!p) return;
+  sel = id;
+  selPt = ptIndex ?? (me ? nearestPt(p, me)[1] : 0);
+  sheet.classList.remove('expanded');
+  renderSheet();
+  sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false'); sheet.style.transform = '';
+  $('#emptyCard').hidden = true; document.body.classList.remove('has-empty'); $('#geoNote').hidden = true;
   refreshMarkers(); renderList();
-  if (fit) fitTo([p]);
+  setTimeout(focusSelected, 30);
   try { history.replaceState(null, '', '#' + id); } catch (e) {}
 }
-function closeCard() {
-  sel = null; card.classList.remove('open'); card.setAttribute('aria-hidden', 'true'); card.style.transform = '';
-  document.body.classList.remove('sheet-open');
+function closeSheet() {
+  sel = null; sheet.classList.remove('open', 'expanded'); sheet.setAttribute('aria-hidden', 'true'); sheet.style.transform = '';
   refreshMarkers(); renderList();
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
 }
-$('#closeCard').addEventListener('click', closeCard);
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel) closeCard(); });
-
-/* drag the sheet down to close (mobile) */
-(() => {
-  const g = $('#grab'); let y0 = null, dy = 0;
-  g.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; g.setPointerCapture(e.pointerId); card.style.transition = 'none'; });
-  g.addEventListener('pointermove', e => { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); card.style.transform = `translateY(${dy}px)`; });
-  const end = () => { if (y0 == null) return; y0 = null; card.style.transition = ''; if (dy > 80) closeCard(); else card.style.transform = ''; };
-  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel) closeSheet(); });
+(() => { /* swipe the sheet: down closes, up expands (mobile) */
+  let y0 = null, dy = 0;
+  sheet.addEventListener('pointerdown', e => {
+    if (isDesk() || e.target.closest('button,a')) return;
+    if (!(e.target.closest('.sh-head') || e.target.id === 'grab')) return;
+    y0 = e.clientY; dy = 0; sheet.style.transition = 'none'; sheet.setPointerCapture(e.pointerId);
+  });
+  sheet.addEventListener('pointermove', e => { if (y0 == null) return; dy = e.clientY - y0; if (dy > 0) sheet.style.transform = `translateY(${dy}px)`; });
+  const end = () => { if (y0 == null) return; y0 = null; sheet.style.transition = ''; sheet.style.transform = ''; if (dy > 80) closeSheet(); else if (dy < -40) { sheet.classList.add('expanded'); setTimeout(focusSelected, 50); } };
+  sheet.addEventListener('pointerup', end); sheet.addEventListener('pointercancel', end);
 })();
 
-/* ---------- share ---------- */
-$('#share').addEventListener('click', async () => {
-  const p = P.find(x => x.id === sel);
-  const url = location.href.split('#')[0] + (p ? '#' + p.id : '');
-  if (navigator.share) { try { await navigator.share({ title: p ? `${p.name} — Hissa` : 'Hissa', url }); } catch (e) {} return; }
-  try { await navigator.clipboard.writeText(url); toast('toast.copied'); } catch (e) { prompt('', url); }
-});
-
 /* ---------- geolocation ---------- */
-$('#locate').addEventListener('click', () => {
-  if (!navigator.geolocation) return toast('toast.geo');
+function locate(silent) {
+  if (!navigator.geolocation) { if (!silent) toast('toast.geo'); return; }
   navigator.geolocation.getCurrentPosition(pos => {
     me = [pos.coords.latitude, pos.coords.longitude];
-    if (map) {
-      if (!meMarker) { meMarker = new ym.Placemark(me, {}, { iconLayout: ym.templateLayoutFactory.createClass('<div class="me"></div>'), zIndex: 2000, cursor: 'default', hasHint: false }); map.geoObjects.add(meMarker); }
-      else meMarker.geometry.setCoordinates(me);
-    }
-    $('#locate').classList.add('on');
-    if (dist(me, [41.305, 69.262]) < 40000) centerOn(me, 14); else toast('toast.city');
-    update(false); if (sel) renderCard();
-  }, () => toast('toast.geo'), { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
-});
+    $('#locate').classList.add('on'); $('#geoNote').hidden = true;
+    placeMe();
+    if (!silent) { if (dist(me, CENTER) < 40000) centerOn(me, 14); else toast('toast.far'); }
+    renderList(); if (sel) renderSheet();
+  }, () => { if (!silent) toast('toast.geo'); }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+}
+$('#locate').addEventListener('click', () => locate(false));
+$('#geoAllow').addEventListener('click', () => locate(false));
+$('#geoClose').addEventListener('click', () => { $('#geoNote').hidden = true; try { localStorage.setItem('hissa-geo-dismissed', '1'); } catch (e) {} });
+(async () => {
+  let state = 'prompt';
+  try { state = (await navigator.permissions.query({ name: 'geolocation' })).state; } catch (e) {}
+  if (state === 'granted') return locate(true);
+  let dismissed = false; try { dismissed = localStorage.getItem('hissa-geo-dismissed') === '1'; } catch (e) {}
+  if (state !== 'denied' && !dismissed && !sel) $('#geoNote').hidden = false;
+})();
 
-/* ---------- view (mobile) ---------- */
+/* ---------- view switch (mobile) ---------- */
 function setView(v) {
   document.body.classList.toggle('view-list', v === 'list');
   document.body.classList.toggle('view-map', v === 'map');
-  $('#viewSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
   if (v === 'map' && map) setTimeout(() => map.container.fitToViewport(), 0);
 }
-$('#viewSeg').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
 
 /* ---------- misc ---------- */
 let tt;
 function toast(k) { const el = $('#toast'); el.textContent = t(k); el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2600); }
-document.addEventListener('click', e => {
-  const a = e.target.closest('[data-act]'); if (!a) return;
-  if (a.dataset.act === 'download') toast('toast.dl');
-  if (a.dataset.act === 'city') toast('toast.city');
-});
+document.addEventListener('click', e => { if (e.target.closest('[data-act="download"]')) toast('toast.dl'); });
 function applyLang() {
   document.documentElement.lang = lang;
   document.title = t('pageTitle');
@@ -627,23 +696,19 @@ function applyLang() {
   document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-  renderChips(); renderList(); if (sel) renderCard();
+  renderChips(); renderList(); if (sel) renderSheet();
 }
 $('#langSeg').addEventListener('click', e => {
   const b = e.target.closest('[data-lang]'); if (!b) return;
   lang = b.dataset.lang; try { localStorage.setItem('hissa-lang', lang); } catch (er) {}
   applyLang();
 });
-function update(fit) {
-  renderList(); refreshMarkers();
-  if (fit && !sel) fitTo(visible());
-}
+function update(fit) { renderList(); refreshMarkers(); if (fit && !sel) fitTo(visible()); }
 addEventListener('resize', () => { if (map) map.container.fitToViewport(); });
 
 applyLang();
-refreshMarkers();
 const start = location.hash.slice(1);
-if (P.some(p => p.id === start)) setTimeout(() => select(start, null, true), 50);
+if (P.some(p => p.id === start)) select(start, null);
 })();
 </script>
 </body>
