@@ -7,7 +7,6 @@
 <meta name="description" content="Где платить картой Hissa частями: партнёры на карте Ташкента, сроки рассрочки и акции.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/leaflet/leaflet.css">
 <style>
 @font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
@@ -84,7 +83,7 @@ p{margin:0}
 /* main area */
 .main{flex:1;min-height:0;position:relative;display:flex}
 .mapwrap{flex:1;position:relative;min-width:0}
-#map{position:absolute;inset:0;background:#eef0f3}
+#map{position:absolute;inset:0;background:#eef0f3;isolation:isolate}
 .listpane{flex:1;min-height:0;overflow-y:auto;background:var(--surface);display:none;padding:0 var(--pad) calc(24px + env(safe-area-inset-bottom,0px))}
 body.view-list .listpane{display:block}
 @media (max-width:1023.98px){body.view-list .main{display:none}}
@@ -109,17 +108,15 @@ body.view-list .listpane{display:block}
 .logo-img.wide{max-width:80%;max-height:30%}
 
 /* map pins */
-.pin{position:relative;width:40px;height:40px;border-radius:9999px;background:#fff;border:2px solid #fff;box-shadow:0 2px 8px rgba(12,17,29,.25);display:grid;place-items:center;overflow:hidden;transition:transform .15s}
-.leaflet-container .pin img{width:auto!important;height:auto!important;max-width:70%!important;max-height:56%!important}
-.leaflet-container .pin.wide img{max-width:80%!important;max-height:30%!important}
-.leaflet-marker-icon.on{z-index:1000!important}
-.leaflet-marker-icon.on .pin{border-color:var(--brand);transform:scale(1.2);box-shadow:0 0 0 4px var(--brand-tint),0 4px 12px rgba(12,17,29,.3)}
-.leaflet-marker-icon.dim .pin{opacity:.55}
-.me{width:18px;height:18px;border-radius:9999px;background:#2e90fa;border:3px solid #fff;box-shadow:0 0 0 6px rgba(46,144,250,.2),0 1px 4px rgba(12,17,29,.3)}
-.leaflet-container{font-family:var(--font)}
-.leaflet-tile-pane{filter:saturate(.55) contrast(.95) brightness(1.03)}
-.leaflet-control-attribution{font-size:10px;font-weight:500}
-.leaflet-bar a{width:36px!important;height:36px!important;line-height:36px!important;font-size:18px!important}
+.pin{width:40px;height:40px;border-radius:9999px;background:#fff;border:2px solid #fff;box-shadow:0 2px 8px rgba(12,17,29,.25);display:grid;place-items:center;overflow:hidden;transition:transform .15s}
+.pin{position:absolute;left:-20px;top:-20px}
+.pin img{width:auto;height:auto;max-width:70%;max-height:56%}
+.pin.wide img{max-width:80%;max-height:30%}
+.pin.on{border-color:var(--brand);transform:scale(1.2);box-shadow:0 0 0 4px var(--brand-tint),0 4px 12px rgba(12,17,29,.3)}
+.pin.dim{opacity:.55}
+.me{position:absolute;left:-9px;top:-9px}
+.map-fail{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--text3);background:var(--base)}
+[class*="ymaps-2"][class*="-copyright"]{font-family:var(--font)}
 .locate{position:absolute;right:12px;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:1050;width:44px;height:44px;border-radius:9999px;background:#fff;box-shadow:var(--shadow-lg);display:grid;place-items:center;color:var(--text2)}
 .locate svg{width:22px;height:22px}
 .locate.on{color:#2e90fa}
@@ -248,7 +245,6 @@ body.sheet-open .locate{opacity:0;pointer-events:none}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/leaflet/leaflet.js"></script>
 <script>
 (() => {
 const NB = ' ';
@@ -295,6 +291,7 @@ const T = {
   'toast.city': ['Hozircha faqat Toshkent', 'Пока только Ташкент — другие города скоро', 'Tashkent only for now — more cities soon'],
   'toast.copied': ['Havola nusxalandi', 'Ссылка скопирована', 'Link copied'],
   'toast.geo': ['Joylashuvni aniqlab bo‘lmadi', 'Не удалось определить местоположение', 'Couldn’t get your location'],
+  mapFail: ['Xarita yuklanmadi. Ro‘yxatdan foydalaning yoki sahifani yangilang.', 'Карта не загрузилась. Пользуйтесь списком или обновите страницу.', 'The map didn’t load. Use the list or reload the page.'],
   pageTitle: ['Hissa hamkorlari — xarita', 'Партнёры Hissa — карта', 'Hissa partners — map'],
 };
 const LANGS = ['uz', 'ru', 'en'];
@@ -389,41 +386,75 @@ function termTags(p) {
 }
 
 /* ---------- map ---------- */
-const map = L.map('map', { zoomControl: false, attributionControl: true, minZoom: 10, maxZoom: 18, zoomSnap: 0.25 }).setView([41.305, 69.262], 12);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-}).addTo(map);
-L.control.zoom({ position: 'topleft' }).addTo(map);
-map.attributionControl.setPrefix(false);
+/* Yandex Maps JS API 2.1. Put the key from developer.tech.yandex.ru here (restrict it to jatonazarov.github.io). */
+const YMAPS_KEY = '';
+let map = null, ym = null;
 const markers = [];
-P.forEach(p => p.pts.forEach((pt, i) => {
-  const icon = L.divIcon({ className: '', iconSize: [40, 40], iconAnchor: [20, 20], html: `<div class="pin${p.wide ? ' wide' : ''}">${p.logoFull ? `<img src="assets/partners/bosch-symbol.svg" alt="" style="max-height:52%">` : `<img src="${p.logo}" alt="">`}</div>` });
-  const mk = L.marker(pt.ll, { icon, title: p.name, keyboard: true, riseOnHover: true }).addTo(map);
-  mk.on('click', () => select(p.id, i, false));
-  markers.push({ p, i, mk });
-}));
 let meMarker = null;
+const layoutCache = {};
+function pinLayout(p, state) {
+  const k = p.id + state; if (layoutCache[k]) return layoutCache[k];
+  const img = p.logoFull ? `<img src="assets/partners/bosch-symbol.svg" alt="" style="max-height:52%">` : `<img src="${p.logo}" alt="">`;
+  return (layoutCache[k] = ym.templateLayoutFactory.createClass(`<div class="pin${p.wide ? ' wide' : ''}${state ? ' ' + state : ''}">${img}</div>`));
+}
+function initMap() {
+  ym = window.ymaps;
+  map = new ym.Map('map', { center: [41.305, 69.262], zoom: 12, controls: [] }, { suppressMapOpenBlock: true, yandexMapDisablePoiInteractivity: true, minZoom: 10, maxZoom: 18 });
+  map.controls.add('zoomControl', { size: 'small', position: { left: 12, top: 12 } });
+  P.forEach(p => p.pts.forEach((pt, i) => {
+    const mk = new ym.Placemark(pt.ll, { hintContent: p.name }, { iconLayout: pinLayout(p, ''), iconShape: { type: 'Circle', coordinates: [0, 0], radius: 22 }, hideIconOnBalloonOpen: false, openBalloonOnClick: false });
+    mk.events.add('click', () => select(p.id, i, false));
+    markers.push({ p, i, mk, on: false });
+  }));
+  map.events.add('click', () => { if (sel) closeCard(); });
+  refreshMarkers();
+  if (sel) fitTo([P.find(x => x.id === sel)]); else fitTo(visible());
+}
+function mapFail() {
+  if (map) return;
+  $('#map').innerHTML = `<p class="map-fail b14">${t('mapFail')}</p>`;
+}
+(() => {
+  const sc = document.createElement('script');
+  const ylang = { uz: 'uz_UZ', ru: 'ru_RU', en: 'en_US' }[lang];
+  sc.src = `https://api-maps.yandex.ru/2.1/?lang=${ylang}${YMAPS_KEY ? '&apikey=' + YMAPS_KEY : ''}`;
+  sc.onload = () => { if (window.ymaps) ymaps.ready(initMap, mapFail); else mapFail(); };
+  sc.onerror = mapFail;
+  document.head.appendChild(sc);
+  setTimeout(() => { if (!map) mapFail(); }, 15000);
+})();
 
 function refreshMarkers() {
+  if (!map) return;
   const vis = new Set(visible().map(p => p.id));
-  markers.forEach(({ p, i, mk }) => {
-    const show = vis.has(p.id);
-    if (show && !map.hasLayer(mk)) mk.addTo(map);
-    if (!show && map.hasLayer(mk)) map.removeLayer(mk);
-    const el = mk.getElement(); if (!el) return;
-    el.classList.toggle('on', sel === p.id);
-    el.classList.toggle('dim', !!sel && sel !== p.id);
+  markers.forEach(m => {
+    const show = vis.has(m.p.id);
+    const inMap = map.geoObjects.indexOf(m.mk) !== -1;
+    if (show && !inMap) map.geoObjects.add(m.mk);
+    if (!show && inMap) map.geoObjects.remove(m.mk);
+    const state = sel === m.p.id ? 'on' : sel ? 'dim' : '';
+    if (m.state !== state) {
+      m.state = state;
+      m.mk.options.set({ iconLayout: pinLayout(m.p, state), zIndex: state === 'on' ? 1000 : state === 'dim' ? 100 : 500 });
+    }
   });
 }
+/* center a point, shifted up by `dy` px so it stays visible above the bottom sheet */
+function centerOn(ll, z, dy = 0) {
+  if (!map) return;
+  const proj = map.options.get('projection');
+  const px = proj.toGlobalPixels(ll, z); px[1] += dy;
+  map.setCenter(proj.fromGlobalPixels(px, z), z, { duration: 300 });
+}
 function fitTo(list, opts = {}) {
+  if (!map) return;
   const pts = list.flatMap(p => p.pts.map(x => x.ll));
   if (me && opts.withMe) pts.push(me);
   if (!pts.length) return;
   const desk = isDesk();
-  const pad = desk ? { paddingTopLeft: [64, 48], paddingBottomRight: [sel ? card.offsetWidth + 64 : 48, 48] } : { paddingTopLeft: [48, 40], paddingBottomRight: [40, sel ? card.offsetHeight + 40 : 72] };
-  if (pts.length === 1) map.setView(pts[0], 15, { animate: true });
-  else map.fitBounds(L.latLngBounds(pts), { ...pad, maxZoom: 15, animate: true });
+  const margin = desk ? [48, sel ? card.offsetWidth + 64 : 48, 48, 64] : [40, 40, sel ? card.offsetHeight + 40 : 72, 48];
+  if (pts.length === 1) { centerOn(pts[0], 15, desk ? 0 : (sel ? card.offsetHeight / 2 : 0)); if (desk && sel) map.panTo; return; }
+  map.setBounds(ym.util.bounds.fromPoints(pts), { checkZoomRange: true, zoomMargin: margin, duration: 300 }).then(() => { if (map.getZoom() > 15) map.setZoom(15, { duration: 200 }); });
 }
 
 /* ---------- list ---------- */
@@ -514,8 +545,7 @@ $('#cardBody').addEventListener('click', e => {
   const b = e.target.closest('[data-show]'); if (!b) return;
   selPt = +b.dataset.show;
   const p = P.find(x => x.id === sel);
-  map.setView(p.pts[selPt].ll, 16, { animate: true });
-  if (!isDesk()) map.panBy([0, Math.round(innerHeight * .22)], { animate: true });
+  centerOn(p.pts[selPt].ll, 16, isDesk() ? 0 : Math.round(card.offsetHeight / 2));
   $('#cardBody').querySelectorAll('.pt').forEach(el => el.classList.toggle('hl', +el.dataset.i === selPt));
 });
 function select(id, ptIndex, fit) {
@@ -539,7 +569,6 @@ function closeCard() {
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
 }
 $('#closeCard').addEventListener('click', closeCard);
-map.on('click', () => { if (sel) closeCard(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel) closeCard(); });
 
 /* drag the sheet down to close (mobile) */
@@ -564,10 +593,12 @@ $('#locate').addEventListener('click', () => {
   if (!navigator.geolocation) return toast('toast.geo');
   navigator.geolocation.getCurrentPosition(pos => {
     me = [pos.coords.latitude, pos.coords.longitude];
-    if (!meMarker) meMarker = L.marker(me, { icon: L.divIcon({ className: '', iconSize: [18, 18], iconAnchor: [9, 9], html: '<div class="me"></div>' }), interactive: false, zIndexOffset: 2000 }).addTo(map);
-    else meMarker.setLatLng(me);
+    if (map) {
+      if (!meMarker) { meMarker = new ym.Placemark(me, {}, { iconLayout: ym.templateLayoutFactory.createClass('<div class="me"></div>'), zIndex: 2000, cursor: 'default', hasHint: false }); map.geoObjects.add(meMarker); }
+      else meMarker.geometry.setCoordinates(me);
+    }
     $('#locate').classList.add('on');
-    if (dist(me, [41.305, 69.262]) < 40000) map.setView(me, 14, { animate: true }); else toast('toast.city');
+    if (dist(me, [41.305, 69.262]) < 40000) centerOn(me, 14); else toast('toast.city');
     update(false); if (sel) renderCard();
   }, () => toast('toast.geo'), { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
 });
@@ -577,7 +608,7 @@ function setView(v) {
   document.body.classList.toggle('view-list', v === 'list');
   document.body.classList.toggle('view-map', v === 'map');
   $('#viewSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
-  if (v === 'map') setTimeout(() => map.invalidateSize(), 0);
+  if (v === 'map' && map) setTimeout(() => map.container.fitToViewport(), 0);
 }
 $('#viewSeg').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
 
@@ -607,13 +638,12 @@ function update(fit) {
   renderList(); refreshMarkers();
   if (fit && !sel) fitTo(visible());
 }
-addEventListener('resize', () => map.invalidateSize());
+addEventListener('resize', () => { if (map) map.container.fitToViewport(); });
 
 applyLang();
 refreshMarkers();
 const start = location.hash.slice(1);
 if (P.some(p => p.id === start)) setTimeout(() => select(start, null, true), 50);
-else fitTo(P);
 })();
 </script>
 </body>
