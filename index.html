@@ -79,7 +79,9 @@ p{margin:0}
 .pill{padding:6px 12px;border-radius:9999px;background:var(--neutral-tint);color:var(--text2)}
 
 /* hero */
-.hero{padding-top:24px;gap:12px}
+.hero{padding-top:24px;display:flex;flex-direction:column;gap:12px}
+.hero-text{gap:12px}
+.hero .cta-row{margin-top:12px}
 .hero .visual{margin-top:8px;border-radius:24px;overflow:hidden;background:linear-gradient(#ffb0ad,#ffebeb)}
 .hero .visual img{width:100%;height:auto;aspect-ratio:362/400}
 
@@ -158,6 +160,8 @@ p{margin:0}
 
 /* download */
 .dl{align-items:center;text-align:center;gap:8px}
+.dl-text{gap:8px;align-items:center;width:100%}
+.dl .cta-row{width:100%}
 .dl .phone{width:calc(100% + 40px);margin:8px -20px;height:300px;overflow:hidden;display:flex;justify-content:center}
 .dl .phone img{width:402px;max-width:none;height:300px}
 
