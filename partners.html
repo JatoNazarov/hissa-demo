@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Партнёры Hissa — карта</title>
+<meta name="description" content="Где платить картой Hissa частями: партнёры на карте Ташкента, сроки рассрочки и акции.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<style>
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(assets/fonts/manrope-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(assets/fonts/manrope-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:700;font-display:swap;src:url(assets/fonts/manrope-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:700;font-display:swap;src:url(assets/fonts/manrope-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+
+:root{
+  color-scheme:light;
+  --surface:#ffffff; --base:#f2f4f7; --sunken:#e4e7ec; --inverse:#0c111d;
+  --text:#0c111d; --text2:#344054; --text3:#667085;
+  --brand:#ff655b; --brand-tint:rgba(255,101,91,.12); --success:#10b981; --success-tint:rgba(16,185,129,.12);
+  --neutral-tint:rgba(102,112,133,.12); --border:#e4e7ec;
+  --shadow-sm:0 2px 4px rgba(12,17,29,.06);
+  --shadow-lg:0 4px 8px rgba(12,17,29,.04),0 24px 48px rgba(12,17,29,.12);
+  --font:'Manrope',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --pad:max(20px,env(safe-area-inset-left,0px));
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--text);font-family:var(--font);font-weight:600;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+p{margin:0}
+.tnum{font-variant-numeric:tabular-nums}
+.b16b{font-weight:700;font-size:16px;line-height:24px;letter-spacing:-.32px}
+.b14{font-weight:600;font-size:14px;line-height:20px;letter-spacing:-.28px}
+.b14b{font-weight:700;font-size:14px;line-height:20px;letter-spacing:-.28px}
+.b12{font-weight:600;font-size:12px;line-height:16px;letter-spacing:-.24px}
+.c2{color:var(--text2)} .c3{color:var(--text3)}
+.d-only{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* header */
+.hdr{flex:none;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) var(--pad) 10px;background:var(--surface);z-index:30}
+.back{display:flex;align-items:center;gap:2px;margin-left:-6px;padding:8px 6px;border-radius:12px;text-decoration:none;color:var(--text2)}
+.back svg{width:20px;height:20px}
+.hdr .title{flex:1;min-width:0;font-weight:800;font-size:18px;line-height:24px;letter-spacing:-.36px}
+.seg-sm{display:flex;padding:2px;border-radius:9999px;background:var(--sunken)}
+.seg-sm button{min-width:48px;padding:6px 14px;border-radius:9999px;font-weight:700;font-size:14px;line-height:20px;letter-spacing:-.28px;color:var(--text2);transition:background .2s,color .2s}
+.seg-sm button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:9999px;font-weight:700;font-size:16px;line-height:24px;letter-spacing:-.32px;text-decoration:none;white-space:nowrap;transition:transform .15s,filter .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{filter:brightness(.96)}
+.btn.soft{background:var(--base);color:var(--text)}
+.btn.soft:hover{background:var(--sunken)}
+.btn.sm{padding:10px 16px;font-size:14px;line-height:20px;letter-spacing:-.28px}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* filters */
+.filters{flex:none;display:flex;flex-direction:column;gap:12px;padding:4px var(--pad) 12px;background:var(--surface);z-index:20}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--text3);pointer-events:none}
+.search input{width:100%;height:48px;padding:0 40px 0 44px;border:0;border-radius:16px;background:var(--base);font-weight:600;font-size:16px;letter-spacing:-.32px;outline:none}
+.search input::placeholder{color:var(--text3)}
+.search input:focus-visible{box-shadow:0 0 0 2px var(--brand)}
+.search .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:9999px;display:none;place-items:center;color:var(--text3)}
+.search.has .clear{display:grid}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--pad));padding:0 var(--pad)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:4px;padding:8px 14px;border-radius:9999px;background:var(--base);font-weight:700;font-size:14px;line-height:20px;letter-spacing:-.28px;color:var(--text2);transition:background .15s,color .15s}
+.chip[aria-pressed="true"]{background:var(--inverse);color:#fff}
+.chip.city{background:var(--inverse);color:#fff}
+.chip.city svg{width:16px;height:16px}
+
+/* main area */
+.main{flex:1;min-height:0;position:relative;display:flex}
+.mapwrap{flex:1;position:relative;min-width:0}
+#map{position:absolute;inset:0;background:#eef0f3}
+.listpane{flex:1;min-height:0;overflow-y:auto;background:var(--surface);display:none;padding:0 var(--pad) calc(24px + env(safe-area-inset-bottom,0px))}
+body.view-list .listpane{display:block}
+@media (max-width:1023.98px){body.view-list .main{display:none}}
+
+/* list rows */
+.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid var(--border);text-align:left}
+.row:last-child{border-bottom:0}
+.row .lg{flex:none;width:52px;height:52px;border-radius:16px;background:var(--base);display:grid;place-items:center;overflow:hidden}
+.row .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.row .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.row[aria-current="true"]{background:linear-gradient(90deg,var(--brand-tint),transparent 70%);margin:0 calc(-1 * var(--pad));padding-left:var(--pad);padding-right:var(--pad);border-radius:0}
+.row .chev{flex:none;width:20px;height:20px;color:var(--text3)}
+.tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;background:var(--base);font-weight:700;font-size:12px;line-height:16px;letter-spacing:-.24px;color:var(--text2);white-space:nowrap}
+.tag.app{background:var(--brand-tint);color:#d9443a}
+.tag.ok{background:var(--success-tint);color:#047857}
+.empty{padding:48px 0;text-align:center;color:var(--text3)}
+.demo-note{padding:16px 0 0;color:var(--text3)}
+
+/* logo sizing inside circles/tiles */
+.logo-img{width:auto;height:auto;max-width:70%;max-height:60%}
+.logo-img.wide{max-width:80%;max-height:30%}
+
+/* map pins */
+.pin{position:relative;width:40px;height:40px;border-radius:9999px;background:#fff;border:2px solid #fff;box-shadow:0 2px 8px rgba(12,17,29,.25);display:grid;place-items:center;overflow:hidden;transition:transform .15s}
+.leaflet-container .pin img{width:auto!important;height:auto!important;max-width:70%!important;max-height:56%!important}
+.leaflet-container .pin.wide img{max-width:80%!important;max-height:30%!important}
+.leaflet-marker-icon.on{z-index:1000!important}
+.leaflet-marker-icon.on .pin{border-color:var(--brand);transform:scale(1.2);box-shadow:0 0 0 4px var(--brand-tint),0 4px 12px rgba(12,17,29,.3)}
+.leaflet-marker-icon.dim .pin{opacity:.55}
+.me{width:18px;height:18px;border-radius:9999px;background:#2e90fa;border:3px solid #fff;box-shadow:0 0 0 6px rgba(46,144,250,.2),0 1px 4px rgba(12,17,29,.3)}
+.leaflet-container{font-family:var(--font)}
+.leaflet-control-attribution{font-size:10px;font-weight:500}
+.leaflet-bar a{width:36px!important;height:36px!important;line-height:36px!important;font-size:18px!important}
+.locate{position:absolute;right:12px;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:1050;width:44px;height:44px;border-radius:9999px;background:#fff;box-shadow:var(--shadow-lg);display:grid;place-items:center;color:var(--text2)}
+.locate svg{width:22px;height:22px}
+.locate.on{color:#2e90fa}
+body.sheet-open .locate{opacity:0;pointer-events:none}
+
+/* partner card (bottom sheet on mobile, overlay on desktop) */
+.card{position:absolute;left:0;right:0;bottom:0;z-index:1100;background:var(--surface);border-radius:24px 24px 0 0;box-shadow:0 -8px 32px rgba(12,17,29,.14);max-height:64%;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.card.open{transform:translateY(0);visibility:visible}
+.card .grab{flex:none;padding:10px 0 4px;display:grid;place-items:center;cursor:grab;touch-action:none}
+.card .grab span{width:40px;height:4px;border-radius:9999px;background:var(--sunken)}
+.card .x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:9999px;background:var(--base);display:grid;place-items:center;color:var(--text2);z-index:2}
+.card .x svg{width:18px;height:18px}
+.card .body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px var(--pad) 16px;display:flex;flex-direction:column;gap:16px}
+.card .foot{flex:none;display:flex;gap:8px;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border)}
+.card .foot .primary{flex:1}
+.ph{display:flex;align-items:center;gap:12px;padding-right:44px}
+.ph .lg{flex:none;width:56px;height:56px;border-radius:16px;background:var(--base);display:grid;place-items:center;overflow:hidden}
+.ph .name{font-weight:800;font-size:20px;line-height:28px;letter-spacing:-.4px}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.term{padding:10px 8px;border-radius:16px;background:var(--base);text-align:center;display:flex;flex-direction:column;gap:2px}
+.term b{font-weight:800;font-size:16px;line-height:24px;letter-spacing:-.32px}
+.term.zero b + span{color:#047857}
+.term.off{background:transparent;border:1px dashed var(--border);color:var(--text3)}
+.term.off b{color:var(--text3)}
+.promo{padding:12px 14px;border-radius:16px;border:1.5px dashed var(--brand);background:linear-gradient(var(--brand-tint),var(--brand-tint)),#fff}
+.promo b{color:#d9443a}
+.pts{display:flex;flex-direction:column}
+.pt{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px solid var(--border);border-radius:0;transition:background .2s}
+.pt:first-child{border-top:0;padding-top:4px}
+.pt.hl .addr{color:#d9443a}
+.pt .addr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.pt .tags{display:flex;flex-wrap:wrap;gap:6px}
+.pt .act{display:flex;gap:8px;margin-top:4px}
+.demo-badge{align-self:flex-start;padding:2px 8px;border-radius:9999px;background:var(--neutral-tint);color:var(--text3)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px);opacity:0;visibility:hidden;max-width:calc(100% - 32px);width:max-content;padding:12px 16px;border-radius:16px;background:var(--inverse);color:#fff;font-weight:600;font-size:14px;line-height:20px;text-align:center;z-index:2000;transition:transform .25s,opacity .2s,visibility .25s;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+/* ---------- desktop ---------- */
+@media (min-width:1024px){
+  :root{--pad:24px}
+  .d-only{display:revert!important}
+  .m-only{display:none!important}
+  .hdr{padding:14px 32px;gap:24px;border-bottom:1px solid var(--border)}
+  .hdr .logo{width:120px;height:29px}
+  .hdr .title{font-size:16px;line-height:24px;font-weight:700;color:var(--text2)}
+  .hdr .back{margin-left:0}
+  .layout{flex:1;min-height:0;display:grid;grid-template-columns:440px 1fr}
+  .side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--border)}
+  .filters{padding:20px var(--pad) 12px}
+  .side .listpane{position:static;display:block;flex:1;min-height:0}
+  .main{min-height:0}
+  .card{left:auto;right:16px;top:16px;bottom:auto;width:400px;max-height:calc(100% - 32px);border-radius:24px;box-shadow:var(--shadow-lg);transform:translateX(24px);opacity:0;transition:transform .25s,opacity .2s,visibility .25s}
+  .card.open{transform:none;opacity:1}
+  .card .grab{display:none}
+  .card .body{padding-top:20px}
+  .card .foot{padding-bottom:16px}
+  .locate{bottom:24px;right:16px}
+  body.sheet-open .locate{opacity:1;pointer-events:auto}
+  .row{padding:14px 0}
+}
+@media (max-width:1023.98px){
+  .layout,.side{display:contents}
+}
+</style>
+</head>
+<body class="view-map">
+
+<header class="hdr">
+  <a class="back" href="index.html" aria-label="Назад" data-i18n-aria="back">
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 15 7.5 10l5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="b14 m-only" data-i18n="back">Назад</span>
+    <img class="logo d-only" src="assets/logo-hissa.svg" alt="Hissa" width="120" height="29">
+  </a>
+  <h1 class="title" data-i18n="title">Партнёры</h1>
+  <div class="seg-sm m-only" role="group" aria-label="Вид" data-i18n-aria="view" id="viewSeg">
+    <button type="button" data-view="map" aria-pressed="true" data-i18n="v.map">Карта</button>
+    <button type="button" data-view="list" aria-pressed="false" data-i18n="v.list">Список</button>
+  </div>
+  <div class="seg-sm d-only" role="group" aria-label="Язык" id="langSeg">
+    <button type="button" data-lang="uz" aria-pressed="false">O‘ZB</button>
+    <button type="button" data-lang="ru" aria-pressed="true">РУС</button>
+    <button type="button" data-lang="en" aria-pressed="false">ENG</button>
+  </div>
+  <button class="btn primary sm d-only" type="button" data-act="download" data-i18n="dl">Скачать Hissa</button>
+</header>
+
+<div class="layout">
+  <div class="side">
+    <div class="filters">
+      <label class="search" id="searchBox">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/><path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Магазин или категория" data-i18n-ph="search" autocomplete="off" enterkeyhint="search">
+        <button class="clear" type="button" aria-label="Очистить" data-i18n-aria="clear"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </label>
+      <div class="chips" id="chips" role="group" aria-label="Категории" data-i18n-aria="cats">
+        <button class="chip city" type="button" data-act="city"><span data-i18n="city">Ташкент</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="listpane" id="listPane">
+      <ul class="rows" id="rows"></ul>
+      <p class="empty b14" id="empty" hidden data-i18n="empty">Ничего не нашли. Попробуйте другой запрос.</p>
+      <p class="demo-note b12" data-i18n="demo">Демо-данные: точки и условия показаны для примера.</p>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="mapwrap">
+      <div id="map" role="region" aria-label="Карта партнёров" data-i18n-aria="mapAria"></div>
+      <button class="locate" type="button" id="locate" aria-label="Показать, где я" data-i18n-aria="locate">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 4 4 10.5l7 2.5 2.5 7L20 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <section class="card" id="card" aria-live="polite" aria-hidden="true">
+        <div class="grab m-only" id="grab"><span></span></div>
+        <button class="x" type="button" id="closeCard" aria-label="Закрыть" data-i18n-aria="close"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="body" id="cardBody"></div>
+        <div class="foot">
+          <button class="btn primary" type="button" data-act="download" data-i18n="dlApp">Скачать приложение</button>
+          <button class="btn soft" type="button" id="share" data-i18n="share">Поделиться</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/leaflet/leaflet.js"></script>
+<script>
+(() => {
+const NB = ' ';
+const T = {
+  back: ['Orqaga', 'Назад', 'Back'],
+  title: ['Hamkorlar', 'Партнёры', 'Partners'],
+  view: ['Ko‘rinish', 'Вид', 'View'],
+  'v.map': ['Xarita', 'Карта', 'Map'],
+  'v.list': ['Ro‘yxat', 'Список', 'List'],
+  dl: ['Hissa’ni yuklab olish', 'Скачать Hissa', 'Get Hissa'],
+  dlApp: ['Ilovani yuklab olish', 'Скачать приложение', 'Get the app'],
+  share: ['Ulashish', 'Поделиться', 'Share'],
+  route: ['Yo‘nalish', 'Маршрут', 'Directions'],
+  search: ['Do‘kon yoki toifa', 'Магазин или категория', 'Store or category'],
+  clear: ['Tozalash', 'Очистить', 'Clear'],
+  cats: ['Toifalar', 'Категории', 'Categories'],
+  city: ['Toshkent', 'Ташкент', 'Tashkent'],
+  close: ['Yopish', 'Закрыть', 'Close'],
+  locate: ['Men qayerdaman', 'Показать, где я', 'Show my location'],
+  mapAria: ['Hamkorlar xaritasi', 'Карта партнёров', 'Partner map'],
+  empty: ['Hech narsa topilmadi. Boshqa so‘rovni sinab ko‘ring.', 'Ничего не нашли. Попробуйте другой запрос.', 'Nothing found. Try another search.'],
+  demo: ['Demo ma’lumotlar: nuqtalar va shartlar namuna sifatida ko‘rsatilgan.', 'Демо-данные: точки и условия показаны для примера.', 'Demo data: locations and terms are examples.'],
+  demoBadge: ['Namuna', 'Пример', 'Example'],
+  all: ['Hammasi', 'Все', 'All'],
+  'cat.food': ['Oziq-ovqat', 'Продукты', 'Groceries'],
+  'cat.elec': ['Elektronika', 'Электроника', 'Electronics'],
+  'cat.home': ['Maishiy texnika', 'Бытовая техника', 'Home appliances'],
+  pts: [['nuqta', 'nuqta', 'nuqta'], ['точка', 'точки', 'точек'], ['location', 'locations', 'locations']],
+  mo: ['oy', 'мес', 'mo'],
+  moLong: ['oy', 'мес.', 'mo'],
+  canon: ['+5%', '+5%', '+5%'],
+  noTerm: ['yo‘q', 'нет', 'n/a'],
+  onlyApp: ['Faqat ilovada', 'Только в приложении', 'App only'],
+  until: ['gacha', 'до', 'until'],
+  atTill: ['kassada', 'на кассе', 'at checkout'],
+  inApp: ['ilovada', 'в приложении', 'in the app'],
+  promos: ['aksiyalar', 'акции', 'promos'],
+  promoTag: ['aksiya', 'акция', 'promo'],
+  daily: ['Du–Ya', 'Пн–Вс', 'Mon–Sun'],
+  monSat: ['Du–Sha', 'Пн–Сб', 'Mon–Sat'],
+  m: ['m', 'м', 'm'],
+  km: ['km', 'км', 'km'],
+  'toast.dl': ['Ilova tez orada do‘konlarda paydo bo‘ladi', 'Приложение скоро появится в сторах', 'The app is coming to stores soon'],
+  'toast.city': ['Hozircha faqat Toshkent', 'Пока только Ташкент — другие города скоро', 'Tashkent only for now — more cities soon'],
+  'toast.copied': ['Havola nusxalandi', 'Ссылка скопирована', 'Link copied'],
+  'toast.geo': ['Joylashuvni aniqlab bo‘lmadi', 'Не удалось определить местоположение', 'Couldn’t get your location'],
+  pageTitle: ['Hissa hamkorlari — xarita', 'Партнёры Hissa — карта', 'Hissa partners — map'],
+};
+const LANGS = ['uz', 'ru', 'en'];
+let lang = new URLSearchParams(location.search).get('lang');
+if (!LANGS.includes(lang)) { try { lang = localStorage.getItem('hissa-lang'); } catch (e) {} }
+if (!LANGS.includes(lang)) lang = 'ru';
+const li = () => LANGS.indexOf(lang);
+const t = k => (T[k] ? T[k][li()] : k);
+const L3 = o => (o && typeof o === 'object' ? (o[lang] ?? o.ru) : o);
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function plural(n) {
+  const f = T.pts[li()];
+  if (lang !== 'ru') return n === 1 ? f[0] : f[1];
+  const m10 = n % 10, m100 = n % 100;
+  return m10 === 1 && m100 !== 11 ? f[0] : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? f[1] : f[2];
+}
+
+/* ---------- demo data (replace with the real partner feed) ---------- */
+const CATS = ['food', 'elec', 'home'];
+const H1 = { d: 'daily', h: '09:00–22:00' }, H2 = { d: 'daily', h: '10:00–21:00' }, H3 = { d: 'monSat', h: '10:00–20:00' }, H4 = { d: 'daily', h: '08:00–23:00' };
+const P = [
+  { id: 'korzinka', name: 'Korzinka', cat: 'food', logo: 'assets/partners/korzinka.svg', terms: [3], promo: { until: { uz: '31 dekabr', ru: '31 декабря', en: 'Dec 31' }, text: { uz: 'TezQR orqali to‘lovda ikki barobar keshbek', ru: 'двойной кешбэк при оплате по TezQR', en: 'double cashback when paying via TezQR' } },
+    pts: [
+      { a: { uz: 'Chilonzor, Bunyodkor shoh ko‘chasi', ru: 'Чиланзар, пр. Бунёдкор', en: 'Chilanzar, Bunyodkor Ave' }, ll: [41.2866, 69.2075], hr: H4, app: true },
+      { a: { uz: 'Yunusobod, Amir Temur ko‘chasi', ru: 'Юнусабад, ул. Амира Темура', en: 'Yunusabad, Amir Temur St' }, ll: [41.3570, 69.2865], hr: H4, app: true },
+      { a: { uz: 'Mirzo Ulug‘bek, Buyuk Ipak yo‘li', ru: 'Мирзо-Улугбек, ул. Буюк Ипак Йули', en: 'Mirzo Ulugbek, Buyuk Ipak Yuli St' }, ll: [41.3268, 69.3346], hr: H4, app: false },
+      { a: { uz: 'Sergeli, Yangi Sergeli ko‘chasi', ru: 'Сергели, ул. Янги Сергели', en: 'Sergeli, Yangi Sergeli St' }, ll: [41.2265, 69.2210], hr: H1, app: false },
+    ] },
+  { id: 'texnomart', name: 'Texnomart', cat: 'elec', logo: 'assets/partners/store-texnomart.svg', terms: [3, 6, 12], promo: { until: { uz: '31 dekabr', ru: '31 декабря', en: 'Dec 31' }, text: { uz: 'TezQR orqali to‘lovda 6 oy ortiqcha to‘lovsiz', ru: '6 мес. без переплаты при оплате по TezQR', en: '6 months with no markup when paying via TezQR' } },
+    pts: [
+      { a: { uz: 'Shayxontohur, Navoiy ko‘chasi', ru: 'Шайхантахур, ул. Навои', en: 'Shaykhantakhur, Navoi St' }, ll: [41.3215, 69.2420], hr: H1, app: true },
+      { a: { uz: 'Yakkasaroy, Shota Rustaveli ko‘chasi', ru: 'Яккасарай, ул. Шота Руставели', en: 'Yakkasaray, Shota Rustaveli St' }, ll: [41.2868, 69.2615], hr: H1, app: true },
+      { a: { uz: 'Olmazor, Qorasaroy ko‘chasi', ru: 'Алмазар, ул. Карасарай', en: 'Almazar, Karasaray St' }, ll: [41.3440, 69.2160], hr: H2, app: false },
+    ] },
+  { id: 'macbro', name: 'MacBro', cat: 'elec', logo: 'assets/partners/macbro.png', wide: true, terms: [3, 6, 12],
+    pts: [
+      { a: { uz: 'Mirobod, Afrosiyob ko‘chasi', ru: 'Мирабад, ул. Афросиаб', en: 'Mirabad, Afrosiyob St' }, ll: [41.2980, 69.2790], hr: H2, app: true },
+      { a: { uz: 'Yunusobod, 4-mavze', ru: 'Юнусабад, 4-й квартал', en: 'Yunusabad, block 4' }, ll: [41.3640, 69.2930], hr: H2, app: true },
+    ] },
+  { id: 'castore', name: 'CA.store', cat: 'elec', logo: 'assets/partners/castore.png', wide: true, terms: [3, 6],
+    pts: [
+      { a: { uz: 'Mirobod, Taras Shevchenko ko‘chasi', ru: 'Мирабад, ул. Тараса Шевченко', en: 'Mirabad, Taras Shevchenko St' }, ll: [41.3045, 69.2710], hr: H3, app: true },
+      { a: { uz: 'Chilonzor, Qatortol ko‘chasi', ru: 'Чиланзар, ул. Катартал', en: 'Chilanzar, Katartal St' }, ll: [41.2930, 69.1930], hr: H3, app: false },
+    ] },
+  { id: 'lg', name: 'LG Electronics', cat: 'home', logo: 'assets/partners/store-lg.svg', terms: [3, 6, 12],
+    pts: [
+      { a: { uz: 'Yashnobod, Maxtumquli ko‘chasi', ru: 'Яшнабад, ул. Махтумкули', en: 'Yashnabad, Makhtumkuli St' }, ll: [41.2905, 69.3330], hr: H2, app: true },
+      { a: { uz: 'Uchtepa, Lutfiy ko‘chasi', ru: 'Учтепа, ул. Лутфий', en: 'Uchtepa, Lutfiy St' }, ll: [41.2990, 69.1720], hr: H2, app: false },
+    ] },
+  { id: 'bosch', name: 'Bosch', cat: 'home', logo: 'assets/partners/bosch-symbol.svg', logoFull: true, terms: [3, 12],
+    pts: [
+      { a: { uz: 'Mirzo Ulug‘bek, Mustaqillik shoh ko‘chasi', ru: 'Мирзо-Улугбек, пр. Мустакиллик', en: 'Mirzo Ulugbek, Mustakillik Ave' }, ll: [41.3200, 69.3000], hr: H3, app: true },
+    ] },
+];
+const MARKUP = { 3: 0, 6: 5, 12: 15 };
+
+/* ---------- state ---------- */
+let cat = 'all', query = '', sel = null, selPt = 0, me = null;
+const isDesk = () => matchMedia('(min-width:1024px)').matches;
+
+function logoHtml(p, big) {
+  if (p.logoFull) return `<span style="display:flex;align-items:center;gap:2px"><img src="assets/partners/bosch-symbol.svg" alt="" style="height:${big ? 14 : 12}px;width:auto"><img src="assets/partners/bosch-logotype.svg" alt="" style="height:${big ? 9 : 8}px;width:auto"></span>`;
+  return `<img class="logo-img${p.wide ? ' wide' : ''}" src="${p.logo}" alt="">`;
+}
+function dist(a, b) {
+  const R = 6371e3, r = x => x * Math.PI / 180;
+  const dLa = r(b[0] - a[0]), dLo = r(b[1] - a[1]);
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(dLo / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function fmtDist(m) {
+  if (m < 1000) return `${Math.round(m / 10) * 10}${NB}${t('m')}`;
+  const k = (m / 1000).toFixed(m < 10000 ? 1 : 0);
+  return `${lang === 'en' ? k : k.replace('.', ',')}${NB}${t('km')}`;
+}
+const nearest = p => (me ? Math.min(...p.pts.map(x => dist(me, x.ll))) : null);
+function matches(p) {
+  if (cat !== 'all' && p.cat !== cat) return false;
+  if (!query) return true;
+  const q = query.toLowerCase();
+  const hay = [p.name, ...['uz', 'ru', 'en'].map(l => T['cat.' + p.cat][LANGS.indexOf(l)]), ...p.pts.flatMap(x => Object.values(x.a))].join(' ').toLowerCase();
+  return hay.includes(q);
+}
+const visible = () => {
+  const v = P.filter(matches);
+  if (me) v.sort((a, b) => nearest(a) - nearest(b));
+  return v;
+};
+function termTags(p) {
+  return p.terms.map(m => `<span class="tag${m === 3 ? ' ok' : ''}">${m === 3 ? '0-0-3' : m}</span>`).join('');
+}
+
+/* ---------- map ---------- */
+const map = L.map('map', { zoomControl: false, attributionControl: true, minZoom: 10, maxZoom: 18, zoomSnap: 0.25 }).setView([41.305, 69.262], 12);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+  subdomains: 'abcd', maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+}).addTo(map);
+L.control.zoom({ position: 'topleft' }).addTo(map);
+map.attributionControl.setPrefix(false);
+const markers = [];
+P.forEach(p => p.pts.forEach((pt, i) => {
+  const icon = L.divIcon({ className: '', iconSize: [40, 40], iconAnchor: [20, 20], html: `<div class="pin${p.wide ? ' wide' : ''}">${p.logoFull ? `<img src="assets/partners/bosch-symbol.svg" alt="" style="max-height:52%">` : `<img src="${p.logo}" alt="">`}</div>` });
+  const mk = L.marker(pt.ll, { icon, title: p.name, keyboard: true, riseOnHover: true }).addTo(map);
+  mk.on('click', () => select(p.id, i, false));
+  markers.push({ p, i, mk });
+}));
+let meMarker = null;
+
+function refreshMarkers() {
+  const vis = new Set(visible().map(p => p.id));
+  markers.forEach(({ p, i, mk }) => {
+    const show = vis.has(p.id);
+    if (show && !map.hasLayer(mk)) mk.addTo(map);
+    if (!show && map.hasLayer(mk)) map.removeLayer(mk);
+    const el = mk.getElement(); if (!el) return;
+    el.classList.toggle('on', sel === p.id);
+    el.classList.toggle('dim', !!sel && sel !== p.id);
+  });
+}
+function fitTo(list, opts = {}) {
+  const pts = list.flatMap(p => p.pts.map(x => x.ll));
+  if (me && opts.withMe) pts.push(me);
+  if (!pts.length) return;
+  const desk = isDesk();
+  const pad = desk ? { paddingTopLeft: [64, 48], paddingBottomRight: [sel ? card.offsetWidth + 64 : 48, 48] } : { paddingTopLeft: [48, 40], paddingBottomRight: [40, sel ? card.offsetHeight + 40 : 72] };
+  if (pts.length === 1) map.setView(pts[0], 15, { animate: true });
+  else map.fitBounds(L.latLngBounds(pts), { ...pad, maxZoom: 15, animate: true });
+}
+
+/* ---------- list ---------- */
+function renderList() {
+  const v = visible();
+  $('#rows').innerHTML = v.map(p => {
+    const n = p.pts.length, d = nearest(p);
+    return `<li><button class="row" type="button" data-id="${p.id}"${sel === p.id ? ' aria-current="true"' : ''}>
+      <span class="lg">${logoHtml(p)}</span>
+      <span class="t"><span class="b16b">${esc(p.name)}</span>
+        <span class="meta">${termTags(p)}${p.promo ? `<span class="tag app">${t('promoTag')}</span>` : ''}<span class="b12 c3">${d != null ? fmtDist(d) + ' · ' : ''}${n}${NB}${plural(n)}</span></span></span>
+      <svg class="chev" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7.5 5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button></li>`;
+  }).join('');
+  $('#empty').hidden = v.length > 0;
+}
+$('#rows').addEventListener('click', e => {
+  const b = e.target.closest('[data-id]'); if (!b) return;
+  if (!isDesk()) setView('map');
+  select(b.dataset.id, null, true);
+});
+
+/* ---------- chips ---------- */
+function renderChips() {
+  const city = $('#chips .city');
+  $('#chips').querySelectorAll('[data-cat]').forEach(b => b.remove());
+  ['all', ...CATS].forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.dataset.cat = c;
+    b.textContent = c === 'all' ? t('all') : t('cat.' + c);
+    b.setAttribute('aria-pressed', c === cat);
+    $('#chips').appendChild(b);
+  });
+  city.querySelector('span').textContent = t('city');
+}
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]'); if (!b) return;
+  cat = b.dataset.cat;
+  $('#chips').querySelectorAll('[data-cat]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (sel && !matches(P.find(p => p.id === sel))) closeCard();
+  update(true);
+});
+
+/* ---------- search ---------- */
+const q = $('#q');
+q.addEventListener('input', () => {
+  query = q.value.trim();
+  $('#searchBox').classList.toggle('has', !!q.value);
+  if (sel && !matches(P.find(p => p.id === sel))) closeCard();
+  update(true);
+});
+$('#searchBox .clear').addEventListener('click', e => { e.preventDefault(); q.value = ''; q.dispatchEvent(new Event('input')); q.focus(); });
+q.addEventListener('keydown', e => { if (e.key === 'Enter') { q.blur(); const v = visible(); if (v.length === 1) { if (!isDesk()) setView('map'); select(v[0].id, null, true); } } });
+
+/* ---------- card ---------- */
+const card = $('#card');
+function renderCard() {
+  const p = P.find(x => x.id === sel); if (!p) return;
+  const n = p.pts.length;
+  const order = p.pts.map((x, i) => i);
+  if (me) order.sort((a, b) => dist(me, p.pts[a].ll) - dist(me, p.pts[b].ll));
+  const appTerms = p.terms.filter(m => m !== 3);
+  $('#cardBody').innerHTML = `
+    <div class="ph"><span class="lg">${logoHtml(p, true)}</span>
+      <div><p class="name">${esc(p.name)}</p><p class="b14 c3">${t('cat.' + p.cat)} · ${n}${NB}${plural(n)}</p></div></div>
+    <div class="terms">${[3, 6, 12].map(m => {
+      const on = p.terms.includes(m);
+      return `<div class="term${m === 3 ? ' zero' : ''}${on ? '' : ' off'}"><b>${m}${NB}${t('mo')}</b><span class="b12 ${on ? 'c2' : ''}">${on ? (MARKUP[m] ? '+' + MARKUP[m] + '%' : '0%') : t('noTerm')}</span></div>`;
+    }).join('')}</div>
+    ${p.promo ? `<div class="promo b14"><b>${t('onlyApp')} · ${lang === 'uz' ? `${L3(p.promo.until)} ${t('until')}` : `${t('until')} ${L3(p.promo.until)}`}:</b> ${esc(L3(p.promo.text))}</div>` : ''}
+    <div class="pts">${order.map(i => {
+      const x = p.pts[i];
+      const tags = [`<span class="tag ok">${t('atTill')} — 0-0-3</span>`];
+      if (x.app && (appTerms.length || p.promo)) tags.push(`<span class="tag app">${t('inApp')} — ${[appTerms.length ? appTerms.join(', ') + ' ' + t('moLong') : '', p.promo ? t('promos') : ''].filter(Boolean).join(', ')}</span>`);
+      return `<div class="pt${i === selPt ? ' hl' : ''}" data-i="${i}">
+        <p class="addr b16b">${esc(L3(x.a))}${me ? `<span class="b14 c3">· ${fmtDist(dist(me, x.ll))}</span>` : ''}</p>
+        <p class="b14 c2">${t(x.hr.d)} ${x.hr.h}</p>
+        <div class="tags">${tags.join('')}</div>
+        <div class="act"><a class="btn soft sm" href="https://yandex.uz/maps/?rtext=${me ? me.join(',') : ''}~${x.ll.join(',')}&rtt=auto" target="_blank" rel="noopener">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 3 3 8.5l6 2.5 2.5 6L17 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>${t('route')}</a>
+          <button class="btn soft sm" type="button" data-show="${i}">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17s5.5-4.8 5.5-9a5.5 5.5 0 1 0-11 0c0 4.2 5.5 9 5.5 9Z" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="8" r="2" stroke="currentColor" stroke-width="1.7"/></svg>${lang === 'ru' ? 'На карте' : lang === 'uz' ? 'Xaritada' : 'On map'}</button></div>
+      </div>`;
+    }).join('')}</div>
+    <span class="demo-badge b12">${t('demoBadge')}</span>`;
+}
+$('#cardBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-show]'); if (!b) return;
+  selPt = +b.dataset.show;
+  const p = P.find(x => x.id === sel);
+  map.setView(p.pts[selPt].ll, 16, { animate: true });
+  if (!isDesk()) map.panBy([0, Math.round(innerHeight * .22)], { animate: true });
+  $('#cardBody').querySelectorAll('.pt').forEach(el => el.classList.toggle('hl', +el.dataset.i === selPt));
+});
+function select(id, ptIndex, fit) {
+  sel = id; selPt = ptIndex ?? 0;
+  const p = P.find(x => x.id === id);
+  if (ptIndex == null && me) selPt = p.pts.map((x, i) => [dist(me, x.ll), i]).sort((a, b) => a[0] - b[0])[0][1];
+  renderCard();
+  card.classList.add('open'); card.setAttribute('aria-hidden', 'false');
+  card.style.transform = '';
+  document.body.classList.add('sheet-open');
+  $('#cardBody').scrollTop = 0;
+  if (ptIndex != null) { const el = $(`#cardBody .pt[data-i="${ptIndex}"]`); if (el && ptIndex !== 0) setTimeout(() => el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 320); }
+  refreshMarkers(); renderList();
+  if (fit) fitTo([p]);
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+}
+function closeCard() {
+  sel = null; card.classList.remove('open'); card.setAttribute('aria-hidden', 'true'); card.style.transform = '';
+  document.body.classList.remove('sheet-open');
+  refreshMarkers(); renderList();
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+}
+$('#closeCard').addEventListener('click', closeCard);
+map.on('click', () => { if (sel) closeCard(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel) closeCard(); });
+
+/* drag the sheet down to close (mobile) */
+(() => {
+  const g = $('#grab'); let y0 = null, dy = 0;
+  g.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; g.setPointerCapture(e.pointerId); card.style.transition = 'none'; });
+  g.addEventListener('pointermove', e => { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); card.style.transform = `translateY(${dy}px)`; });
+  const end = () => { if (y0 == null) return; y0 = null; card.style.transition = ''; if (dy > 80) closeCard(); else card.style.transform = ''; };
+  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+})();
+
+/* ---------- share ---------- */
+$('#share').addEventListener('click', async () => {
+  const p = P.find(x => x.id === sel);
+  const url = location.href.split('#')[0] + (p ? '#' + p.id : '');
+  if (navigator.share) { try { await navigator.share({ title: p ? `${p.name} — Hissa` : 'Hissa', url }); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(url); toast('toast.copied'); } catch (e) { prompt('', url); }
+});
+
+/* ---------- geolocation ---------- */
+$('#locate').addEventListener('click', () => {
+  if (!navigator.geolocation) return toast('toast.geo');
+  navigator.geolocation.getCurrentPosition(pos => {
+    me = [pos.coords.latitude, pos.coords.longitude];
+    if (!meMarker) meMarker = L.marker(me, { icon: L.divIcon({ className: '', iconSize: [18, 18], iconAnchor: [9, 9], html: '<div class="me"></div>' }), interactive: false, zIndexOffset: 2000 }).addTo(map);
+    else meMarker.setLatLng(me);
+    $('#locate').classList.add('on');
+    if (dist(me, [41.305, 69.262]) < 40000) map.setView(me, 14, { animate: true }); else toast('toast.city');
+    update(false); if (sel) renderCard();
+  }, () => toast('toast.geo'), { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+});
+
+/* ---------- view (mobile) ---------- */
+function setView(v) {
+  document.body.classList.toggle('view-list', v === 'list');
+  document.body.classList.toggle('view-map', v === 'map');
+  $('#viewSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
+  if (v === 'map') setTimeout(() => map.invalidateSize(), 0);
+}
+$('#viewSeg').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
+
+/* ---------- misc ---------- */
+let tt;
+function toast(k) { const el = $('#toast'); el.textContent = t(k); el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2600); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  if (a.dataset.act === 'download') toast('toast.dl');
+  if (a.dataset.act === 'city') toast('toast.city');
+});
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.title = t('pageTitle');
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  renderChips(); renderList(); if (sel) renderCard();
+}
+$('#langSeg').addEventListener('click', e => {
+  const b = e.target.closest('[data-lang]'); if (!b) return;
+  lang = b.dataset.lang; try { localStorage.setItem('hissa-lang', lang); } catch (er) {}
+  applyLang();
+});
+function update(fit) {
+  renderList(); refreshMarkers();
+  if (fit && !sel) fitTo(visible());
+}
+addEventListener('resize', () => map.invalidateSize());
+
+applyLang();
+refreshMarkers();
+const start = location.hash.slice(1);
+if (P.some(p => p.id === start)) setTimeout(() => select(start, null, true), 50);
+else fitTo(P);
+})();
+</script>
+</body>
+</html>

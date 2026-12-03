@@ -138,7 +138,8 @@ p{margin:0}
 
 /* partners */
 .logos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.tile{height:72px;border-radius:16px;background:var(--base);display:grid;place-items:center;overflow:hidden}
+.tile{height:72px;border-radius:16px;background:var(--base);display:grid;place-items:center;overflow:hidden;transition:background .15s}
+a.tile:hover{background:var(--sunken)}
 .tile img{max-height:40px;width:auto}
 
 /* no surprises */
@@ -390,16 +391,16 @@ p{margin:0}
       <div class="par-head"><div class="stack" style="gap:8px">
       <h2 class="h3" data-i18n="par.title">Где платить картой</h2>
       <p class="b14 c2" data-i18n="par.sub">Электроника, одежда и товары для дома — у партнёров рядом с вами</p></div>
-      <button class="btn soft d-only" type="button" data-act="map" data-i18n="par.cta">Все партнёры на карте</button></div>
+      <a class="btn soft d-only" href="partners.html" data-i18n="par.cta">Все партнёры на карте</a></div>
       <div class="logos">
-        <div class="tile"><img src="assets/partners/korzinka.svg" alt="Korzinka" style="height:32px"></div>
-        <div class="tile"><img src="assets/partners/store-texnomart.svg" alt="Texnomart" style="height:40px"></div>
-        <div class="tile"><img src="assets/partners/macbro.png" alt="MacBro" style="height:14px"></div>
-        <div class="tile"><img src="assets/partners/castore.png" alt="CA.store" style="height:14px"></div>
-        <div class="tile"><img src="assets/partners/store-lg.svg" alt="LG Electronics" style="height:40px"></div>
-        <div class="tile"><span style="display:flex;align-items:center;gap:4px"><img src="assets/partners/bosch-symbol.svg" alt="" style="height:18px"><img src="assets/partners/bosch-logotype.svg" alt="Bosch" style="height:12px"></span></div>
+        <a class="tile" href="partners.html#korzinka"><img src="assets/partners/korzinka.svg" alt="Korzinka" style="height:32px"></a>
+        <a class="tile" href="partners.html#texnomart"><img src="assets/partners/store-texnomart.svg" alt="Texnomart" style="height:40px"></a>
+        <a class="tile" href="partners.html#macbro"><img src="assets/partners/macbro.png" alt="MacBro" style="height:14px"></a>
+        <a class="tile" href="partners.html#castore"><img src="assets/partners/castore.png" alt="CA.store" style="height:14px"></a>
+        <a class="tile" href="partners.html#lg"><img src="assets/partners/store-lg.svg" alt="LG Electronics" style="height:40px"></a>
+        <a class="tile" href="partners.html#bosch"><span style="display:flex;align-items:center;gap:4px"><img src="assets/partners/bosch-symbol.svg" alt="" style="height:18px"><img src="assets/partners/bosch-logotype.svg" alt="Bosch" style="height:12px"></span></a>
       </div>
-      <button class="btn soft m-only" type="button" data-act="map" data-i18n="par.cta">Все партнёры на карте</button>
+      <a class="btn soft m-only" href="partners.html" data-i18n="par.cta">Все партнёры на карте</a>
     </section>
 
     <!-- 6 · Без сюрпризов -->
