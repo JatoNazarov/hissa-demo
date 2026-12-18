@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hissa — карта, которая не торопит. Платите, когда удобно</title>
 <meta name="description" content="Вам выдали карту hissa — это рассрочка, которая всегда в кошельке. Три месяца без переплаты у партнёров, а платёж сам спишется в день зарплаты.">
-<meta name="theme-color" content="#f2f4f7">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Hissa — карта, которая не торопит">
 <meta property="og:description" content="Три месяца без переплаты у партнёров, а платёж сам спишется в день зарплаты.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="modulepreload" href="assets/vendor/three/three.core.min.js">
 <style>
 @font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
@@ -18,20 +19,23 @@
 @font-face{font-family:'Manrope';font-weight:700;font-display:swap;src:url(assets/fonts/manrope-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@media (max-width:860px){.dbr{display:none}}
 
-/* Figma: Hissa · Branch → Landing → «Desktop - 3» */
+/* Figma: Hissa · Branch → Landing → «Desktop - 3» + 3D first screen */
 :root{
   color-scheme:light;
-  --base:#f2f4f7; --surface:#ffffff; --sunken:#e4e7ec;
-  --text:#0c111d; --text2:#344054; --text3:#667085; --brand:#ff655b;
+  --bg:#ffffff; --sunken:#eef0f3;
+  --text:#0c111d; --text2:#344054; --text3:#667085;
+  --brand:#ff655b; --brand-pressed:#f2463c;
   --font:'Manrope',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --pad:clamp(20px,5.5vw,80px);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--base);color:var(--text);font-family:var(--font);font-weight:500;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-weight:500;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -41,34 +45,42 @@ a{color:inherit}
 .q{margin:0;font-weight:700;font-size:clamp(22px,2.8vw,40px);line-height:1.25;letter-spacing:-.02em}
 .body{margin:0;font-weight:500;font-size:clamp(17px,1.67vw,24px);line-height:1.4;color:var(--text2)}
 
-/* header */
-.hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px}
-.hdr .logo{height:28px;width:auto}
+/* ---------- first screen: header + text above the 3D scene ---------- */
+#first{position:relative;min-height:min(100svh,980px);display:flex;flex-direction:column;overflow:hidden;
+  background:radial-gradient(40% 32% at 18% 58%,rgba(255,185,184,.30),transparent 70%),radial-gradient(36% 30% at 84% 62%,rgba(250,81,77,.16),transparent 70%),radial-gradient(50% 40% at 50% 8%,rgba(255,129,122,.12),transparent 70%),#fff}
+#scene{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s}
+#scene.ready{opacity:1}
+#scene canvas{display:block;width:100%;height:100%}
+#first.over-form{cursor:pointer}
+.hdr{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px;width:100%}
+.hdr .logo{height:32px;width:auto}
+.lang{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(242,244,247,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lang button{min-width:52px;height:36px;padding:0 12px;border-radius:999px;font-weight:700;font-size:14px;color:var(--text3)}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(12,17,29,.08)}
+.hero{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:clamp(16px,4vh,48px);padding-bottom:clamp(64px,10vh,120px);pointer-events:none}
+.hero > *{pointer-events:auto}
+.hero .h1{max-width:900px;text-shadow:0 0 24px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9)}
+.hero .sub{max-width:800px;margin:20px auto 0;font-weight:500;font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:var(--text2);text-wrap:pretty;text-shadow:0 0 16px #fff,0 0 2px #fff}
+.cta-wrap{position:relative;margin-top:clamp(28px,4vh,40px)}
+.cta{display:inline-flex;align-items:center;gap:16px;height:64px;padding:0 32px 0 40px;border-radius:32px;background:var(--brand);color:#fff;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 12px 32px rgba(255,101,91,.28);transition:background .2s,transform .2s}
+.cta:hover{background:var(--brand-pressed)}
+.cta:active{transform:scale(.98)}
+.cta svg{width:24px;height:24px;transition:transform .2s}
+.cta:hover svg{transform:translateX(3px)}
+.pop{position:absolute;left:50%;top:calc(100% + 12px);transform:translate(-50%,-4px);width:max-content;max-width:300px;display:flex;align-items:center;gap:14px;padding:14px 18px 14px 14px;border-radius:20px;background:#fff;box-shadow:0 12px 40px rgba(12,17,29,.14);text-align:left;font-weight:600;font-size:15px;line-height:1.35;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.pop.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.pop .qr{width:88px;height:88px;flex:none}
+.pop .qr svg{width:100%;height:100%;display:block}
+@media (max-width:720px){
+  #first{min-height:auto}
+  .hero{justify-content:flex-start;padding-top:24px;padding-bottom:clamp(240px,62vw,320px)}
+  .lang button{min-width:44px;height:32px;padding:0 9px;font-size:13px}
+  .hdr .logo{height:28px}
+  .cta{height:56px;padding:0 26px 0 32px;font-size:16px}
+  .pop .qr{display:none}
+}
 
-/* hero */
-.hero{padding-top:clamp(24px,5vw,72px);text-align:center}
-.hero .sub{max-width:800px;margin:20px auto 0;font-weight:500;font-size:clamp(17px,1.4vw,20px);line-height:1.4;color:var(--text2);text-wrap:pretty}
-.qrbox{display:inline-flex;align-items:center;gap:16px;margin-top:32px;padding:24px;background:var(--surface);border:1px solid var(--text);text-align:left}
-.qrbox .qr{width:80px;height:80px;flex:none}
-.qrbox .qr svg{width:100%;height:100%;display:block}
-.qrbox span{font-weight:600;font-size:20px;line-height:1.35;max-width:306px}
-@media (max-width:860px){.dbr{display:none}}
-.dl-btn{display:none;align-items:center;justify-content:center;height:56px;padding:0 32px;margin-top:28px;border-radius:28px;background:var(--brand);color:#fff;font-weight:700;font-size:16px;text-decoration:none}
-@media (hover:none) and (pointer:coarse),(max-width:720px){.qrbox{display:none}.dl-btn{display:inline-flex}}
-
-/* card row */
-.deck{position:relative;height:var(--deck-h,500px);margin-top:clamp(40px,6vw,64px);overflow:hidden}
-.card{position:absolute;bottom:-60px;left:50%;border-radius:32px;padding:36px 24px 24px;display:flex;gap:16px;align-items:flex-start;
-  box-shadow:0 12px 24px rgba(12,17,29,.10),0 4px 8px rgba(12,17,29,.04);
-  transition:transform .7s cubic-bezier(.65,0,.35,1),width .7s cubic-bezier(.65,0,.35,1),height .7s cubic-bezier(.65,0,.35,1),padding .7s cubic-bezier(.65,0,.35,1);will-change:transform}
-.card.jump{transition:none}
-.card .lab{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;white-space:nowrap}
-.card .val{font-weight:800;font-size:44px;line-height:48px;white-space:nowrap}
-.card.light{color:var(--text)}
-.card.darkbg{color:#fff}
-@media (max-width:720px){.card{border-radius:22px;padding:24px 16px}.card .val{font-size:30px;line-height:34px}.card .lab{font-size:10px}}
-
-/* explain */
+/* ---------- explain ---------- */
 .explain{padding-top:clamp(64px,8vw,120px)}
 .rows{display:flex;flex-direction:column;gap:clamp(48px,6vw,96px);margin-top:clamp(40px,6vw,96px)}
 .row{display:grid;grid-template-columns:minmax(0,679px) minmax(0,504px);justify-content:space-between;align-items:start;gap:32px}
@@ -80,7 +92,7 @@ a{color:inherit}
 .list li::before{content:'— '}
 @media (max-width:860px){.row,.row.rev{grid-template-columns:1fr}.row.rev .txt{order:0;text-align:left}}
 
-/* looks like */
+/* ---------- looks like ---------- */
 .looks{padding-top:clamp(64px,8vw,120px)}
 .looks-grid{display:grid;grid-template-columns:minmax(0,550px) minmax(0,1fr);gap:64px;align-items:center;margin-top:clamp(40px,5vw,80px)}
 .phone{aspect-ratio:550/800;background:var(--sunken);border-radius:32px;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -88,171 +100,204 @@ a{color:inherit}
 .steps{margin:0;padding:0;list-style:none;font-weight:700;font-size:clamp(24px,2.8vw,40px);line-height:1.4;letter-spacing:-.02em;color:#000}
 @media (max-width:860px){.looks-grid{grid-template-columns:1fr;gap:32px}.phone{max-width:420px;margin:0 auto;width:100%}}
 
-/* faq */
+/* ---------- faq ---------- */
 .faq{padding-top:clamp(64px,8vw,120px)}
 .faq-list{display:flex;flex-direction:column;gap:40px;margin-top:clamp(40px,5vw,80px)}
 .faq-list .item{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,24px)}
 
-/* end */
+/* ---------- end ---------- */
 .end{padding-top:clamp(80px,10vw,160px);padding-bottom:40px}
 .foot{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:clamp(48px,6vw,96px);padding-top:24px;border-top:1px solid var(--sunken);font-size:14px;color:var(--text3)}
 .foot a{text-decoration:none}
 .foot a:hover{color:var(--text)}
 </style>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
 </head>
 <body>
 
-<header class="wrap hdr">
-  <a href="./" aria-label="Hissa"><img class="logo" src="assets/logo-hissa.svg" alt="hissa" width="132" height="32"></a>
-</header>
+<div id="first">
+  <div id="scene" aria-hidden="true"></div>
+  <header class="wrap hdr">
+    <a href="./" aria-label="Hissa"><img class="logo" src="assets/logo-hissa.svg" alt="hissa" width="132" height="32"></a>
+    <div class="lang" role="group" aria-label="Язык" data-ui>
+      <button type="button" data-lang="uz" aria-pressed="false">O‘ZB</button>
+      <button type="button" data-lang="ru" aria-pressed="true">РУС</button>
+      <button type="button" data-lang="en" aria-pressed="false">ENG</button>
+    </div>
+  </header>
+  <section class="wrap hero">
+    <h1 class="h1" data-i18n="h1">Карта, которая не&nbsp;торопит.<br>Платите, когда удобно.</h1>
+    <p class="sub" data-i18n="sub">Вам выдали карту hissa — это рассрочка, которая всегда в&nbsp;кошельке.<br class="dbr"> Три месяца без переплаты у&nbsp;партнёров, а&nbsp;платёж сам спишется в&nbsp;день зарплаты.</p>
+    <div class="cta-wrap" data-ui>
+      <a class="cta" href="#" id="cta"><span data-i18n="cta">Скачать Hissa</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="pop" id="pop" role="status"><div class="qr" data-qr></div><span data-i18n="pop">Наведите камеру — и&nbsp;Hissa уже в&nbsp;телефоне</span></div>
+    </div>
+  </section>
+</div>
 
 <main>
-<section class="wrap hero">
-  <h1 class="h1">Карта, которая не&nbsp;торопит.<br>Платите, когда удобно.</h1>
-  <p class="sub">Вам выдали карту hissa — это рассрочка, которая всегда в&nbsp;кошельке.<br class="dbr"> Три месяца без переплаты у&nbsp;партнёров, а&nbsp;платёж сам спишется в&nbsp;день зарплаты.</p>
-  <div class="qrbox"><div class="qr" data-qr></div><span>Наведите камеру — и&nbsp;Hissa уже в&nbsp;телефоне</span></div>
-  <a class="dl-btn" href="#" data-dl>Скачать Hissa</a>
-</section>
-
-<div class="deck" id="deck" aria-label="Карта hissa: 3, 6 и 12 месяцев, 0% переплаты, кешбэк 2%, оплата по QR" role="img"></div>
-
 <section class="wrap explain">
-  <h2 class="h2">Объясняем без мелкого шрифта</h2>
+  <h2 class="h2" data-i18n="ex.h">Объясняем без мелкого шрифта</h2>
   <div class="rows">
     <div class="row">
-      <div class="txt">
-        <h3 class="h3">Рассрочка без «но»</h3>
-        <p class="body">Покупаете телевизор за&nbsp;3&nbsp;000&nbsp;000&nbsp;сум — платите по&nbsp;1&nbsp;000&nbsp;000 три месяца. Не&nbsp;больше. Ни&nbsp;процентов, ни&nbsp;комиссий, ни&nbsp;звёздочек со&nbsp;сносками.<br>Хотите на&nbsp;6 или 12&nbsp;месяцев — можно и&nbsp;так, это в&nbsp;приложении. Там будет небольшая наценка, но&nbsp;мы покажем её до&nbsp;оплаты, а&nbsp;не&nbsp;после.</p>
-      </div>
+      <div class="txt"><h3 class="h3" data-i18n="ex.1h">Рассрочка без «но»</h3><p class="body" data-i18n="ex.1b"></p></div>
       <div class="ph" aria-hidden="true"></div>
     </div>
     <div class="row rev">
-      <div class="txt">
-        <h3 class="h3">Обычная карта. Почти</h3>
-        <p class="body">Платите ей на&nbsp;кассе, как любой другой картой. Только покупка не&nbsp;съедает зарплату, а&nbsp;делится на&nbsp;три части.<br>Все платежи списываются в&nbsp;один день — в&nbsp;день зарплаты. Не&nbsp;надо помнить, что когда купили и&nbsp;когда за&nbsp;что платить. Мы&nbsp;помним за&nbsp;вас.<br>Заплатили — лимит снова на&nbsp;месте. Можно идти за&nbsp;следующей покупкой. Или не&nbsp;идти, мы&nbsp;не&nbsp;настаиваем.</p>
-      </div>
+      <div class="txt"><h3 class="h3" data-i18n="ex.2h">Обычная карта. Почти</h3><p class="body" data-i18n="ex.2b"></p></div>
       <div class="ph" aria-hidden="true"></div>
     </div>
     <div class="row">
-      <div class="txt">
-        <h3 class="h3">Приложение, ради которого стоит освободить место в&nbsp;телефоне</h3>
-        <div class="body">Картой можно и&nbsp;без приложения. Но&nbsp;с&nbsp;Hissa:
-          <ul class="list"><li>рассрочка на&nbsp;6 и&nbsp;12&nbsp;месяцев</li><li>оплата по&nbsp;QR в&nbsp;пару касаний</li><li>кешбэк до&nbsp;2% с&nbsp;покупок</li><li>акции партнёров, которые не&nbsp;найти на&nbsp;ценниках</li><li>все платежи и&nbsp;график в&nbsp;одном месте, а&nbsp;не&nbsp;в&nbsp;голове</li></ul>
-        </div>
-      </div>
+      <div class="txt"><h3 class="h3" data-i18n="ex.3h">Приложение, ради которого стоит освободить место в телефоне</h3><div class="body" data-i18n="ex.3b"></div></div>
       <div class="ph" aria-hidden="true"></div>
     </div>
   </div>
 </section>
 
 <section class="wrap looks">
-  <h2 class="h2">Выглядит так</h2>
+  <h2 class="h2" data-i18n="lk.h">Выглядит так</h2>
   <div class="looks-grid">
-    <div class="phone"><img src="assets/phone-front-desktop.webp" alt="Главный экран приложения Hissa" width="948" height="846" loading="lazy"></div>
-    <ul class="steps"><li>Сканируете QR на&nbsp;кассе</li><li>Выбираете срок</li><li>Видите, сколько и&nbsp;когда платить</li><li>Получаете кешбэк. Приятно</li></ul>
+    <div class="phone"><img src="assets/phone-front-desktop.webp" alt="Hissa" width="948" height="846" loading="lazy"></div>
+    <ul class="steps" data-i18n="lk.s"></ul>
   </div>
 </section>
 
 <section class="wrap faq" id="faq">
-  <h2 class="h2">Вопросы, которые вы хотели задать</h2>
-  <div class="faq-list">
-    <div class="item"><h3 class="q">Сколько я на&nbsp;самом деле переплачу?</h3><p class="body">На&nbsp;3&nbsp;месяца у&nbsp;партнёров — ноль. На&nbsp;6 и&nbsp;12&nbsp;месяцев есть наценка, она зависит от&nbsp;магазина. Приложение покажет её до&nbsp;оплаты, и&nbsp;вы решите, нужно ли оно вам.</p></div>
-    <div class="item"><h3 class="q">Когда списывается платёж?</h3><p class="body">Раз в&nbsp;месяц, в&nbsp;день зарплаты. Сразу за&nbsp;все покупки, одной суммой.</p></div>
-    <div class="item"><h3 class="q">А&nbsp;если не&nbsp;получится заплатить?</h3><p class="body">Попробуем списать с&nbsp;других ваших карт в&nbsp;приложении. Если и&nbsp;там пусто — новые покупки встанут на&nbsp;паузу, пока не&nbsp;закроете долг. Без штрафов и&nbsp;звонков в&nbsp;7&nbsp;утра.</p></div>
-    <div class="item"><h3 class="q">Можно погасить раньше?</h3><p class="body">Можно. Хоть один платёж, хоть всё сразу. Комиссии нет — мы не&nbsp;обижаемся, когда нам платят раньше.</p></div>
-    <div class="item"><h3 class="q">Что, если верну товар?</h3><p class="body">Возврат оформляется в&nbsp;магазине, где покупали. [Уточнить: что происходит с&nbsp;платежами]</p></div>
-    <div class="item"><h3 class="q">Нужно ли скачивать приложение?</h3><p class="body">Не&nbsp;обязательно, картой можно платить и&nbsp;так. Но&nbsp;тогда вы пропустите 6 и&nbsp;12&nbsp;месяцев, кешбэк и&nbsp;акции. Решать вам, но&nbsp;мы бы скачали.</p></div>
-    <div class="item"><h3 class="q">У&nbsp;меня нет карты. Где взять?</h3><p class="body">Пока её выдают только сотрудникам компаний, которые получают зарплату через банк-партнёр. Спросите в&nbsp;бухгалтерии — может, вам уже положена.</p></div>
-  </div>
+  <h2 class="h2" data-i18n="fq.h">Вопросы, которые вы хотели задать</h2>
+  <div class="faq-list" id="faqList"></div>
 </section>
 
 <section class="wrap end">
-  <h2 class="h2">Hissa — рассрочка, которая не&nbsp;торопит.</h2>
-  <div class="foot"><a href="#">Оферта</a><a href="#">Условия кешбэка</a><a href="#">Конфиденциальность</a><a href="v5.html">Прошлая версия сайта</a></div>
+  <h2 class="h2" data-i18n="end">Hissa — рассрочка, которая не&nbsp;торопит.</h2>
+  <div class="foot"><a href="#" data-i18n="f.1">Оферта</a><a href="#" data-i18n="f.2">Условия кешбэка</a><a href="#" data-i18n="f.3">Конфиденциальность</a><a href="v5.html" data-i18n="f.4">Прошлая версия сайта</a></div>
 </section>
 </main>
 
 <script src="assets/qrcode.js"></script>
 <script>
 (() => {
-/* QR to the public site */
+const T = {
+ru: {
+  title: 'Hissa — карта, которая не торопит. Платите, когда удобно',
+  h1: 'Карта, которая не&nbsp;торопит.<br>Платите, когда удобно.',
+  sub: 'Вам выдали карту hissa — это рассрочка, которая всегда в&nbsp;кошельке.<br class="dbr"> Три месяца без переплаты у&nbsp;партнёров, а&nbsp;платёж сам спишется в&nbsp;день зарплаты.',
+  cta: 'Скачать Hissa', pop: 'Наведите камеру — и&nbsp;Hissa уже в&nbsp;телефоне', popM: 'Hissa скоро появится в&nbsp;App&nbsp;Store, Google&nbsp;Play и&nbsp;AppGallery',
+  'ex.h': 'Объясняем без мелкого шрифта',
+  'ex.1h': 'Рассрочка без «но»',
+  'ex.1b': 'Покупаете телевизор за&nbsp;3&nbsp;000&nbsp;000&nbsp;сум — платите по&nbsp;1&nbsp;000&nbsp;000 три месяца. Не&nbsp;больше. Ни&nbsp;процентов, ни&nbsp;комиссий, ни&nbsp;звёздочек со&nbsp;сносками.<br>Хотите на&nbsp;6 или 12&nbsp;месяцев — можно и&nbsp;так, это в&nbsp;приложении. Там будет небольшая наценка, но&nbsp;мы покажем её до&nbsp;оплаты, а&nbsp;не&nbsp;после.',
+  'ex.2h': 'Обычная карта. Почти',
+  'ex.2b': 'Платите ей на&nbsp;кассе, как любой другой картой. Только покупка не&nbsp;съедает зарплату, а&nbsp;делится на&nbsp;три части.<br>Все платежи списываются в&nbsp;один день — в&nbsp;день зарплаты. Не&nbsp;надо помнить, что когда купили и&nbsp;когда за&nbsp;что платить. Мы&nbsp;помним за&nbsp;вас.<br>Заплатили — лимит снова на&nbsp;месте. Можно идти за&nbsp;следующей покупкой. Или не&nbsp;идти, мы&nbsp;не&nbsp;настаиваем.',
+  'ex.3h': 'Приложение, ради которого стоит освободить место в&nbsp;телефоне',
+  'ex.3b': 'Картой можно и&nbsp;без приложения. Но&nbsp;с&nbsp;Hissa:<ul class="list"><li>рассрочка на&nbsp;6 и&nbsp;12&nbsp;месяцев</li><li>оплата по&nbsp;QR в&nbsp;пару касаний</li><li>кешбэк до&nbsp;2% с&nbsp;покупок</li><li>акции партнёров, которые не&nbsp;найти на&nbsp;ценниках</li><li>все платежи и&nbsp;график в&nbsp;одном месте, а&nbsp;не&nbsp;в&nbsp;голове</li></ul>',
+  'lk.h': 'Выглядит так',
+  'lk.s': '<li>Сканируете QR на&nbsp;кассе</li><li>Выбираете срок</li><li>Видите, сколько и&nbsp;когда платить</li><li>Получаете кешбэк. Приятно</li>',
+  'fq.h': 'Вопросы, которые вы хотели задать',
+  faq: [
+    ['Сколько я&nbsp;на&nbsp;самом деле переплачу?', 'На&nbsp;3&nbsp;месяца у&nbsp;партнёров — ноль. На&nbsp;6 и&nbsp;12&nbsp;месяцев есть наценка, она зависит от&nbsp;магазина. Приложение покажет её до&nbsp;оплаты, и&nbsp;вы решите, нужно ли оно вам.'],
+    ['Когда списывается платёж?', 'Раз в&nbsp;месяц, в&nbsp;день зарплаты. Сразу за&nbsp;все покупки, одной суммой.'],
+    ['А&nbsp;если не&nbsp;получится заплатить?', 'Попробуем списать с&nbsp;других ваших карт в&nbsp;приложении. Если и&nbsp;там пусто — новые покупки встанут на&nbsp;паузу, пока не&nbsp;закроете долг. Без штрафов и&nbsp;звонков в&nbsp;7&nbsp;утра.'],
+    ['Можно погасить раньше?', 'Можно. Хоть один платёж, хоть всё сразу. Комиссии нет — мы не&nbsp;обижаемся, когда нам платят раньше.'],
+    ['Что, если верну товар?', 'Возврат оформляется в&nbsp;магазине, где покупали. [Уточнить: что происходит с&nbsp;платежами]'],
+    ['Нужно ли скачивать приложение?', 'Не&nbsp;обязательно, картой можно платить и&nbsp;так. Но&nbsp;тогда вы пропустите 6 и&nbsp;12&nbsp;месяцев, кешбэк и&nbsp;акции. Решать вам, но&nbsp;мы бы скачали.'],
+    ['У&nbsp;меня нет карты. Где взять?', 'Пока её выдают только сотрудникам компаний, которые получают зарплату через банк-партнёр. Спросите в&nbsp;бухгалтерии — может, вам уже положена.'],
+  ],
+  end: 'Hissa — рассрочка, которая не&nbsp;торопит.',
+  'f.1': 'Оферта', 'f.2': 'Условия кешбэка', 'f.3': 'Конфиденциальность', 'f.4': 'Прошлая версия сайта', lang: 'Язык',
+},
+uz: {
+  title: 'Hissa — shoshirmaydigan karta. Qulay paytda to‘lang',
+  h1: 'Shoshirmaydigan karta.<br>Qulay paytda to‘lang.',
+  sub: 'Sizga hissa kartasi berildi — bu doim hamyoningizdagi muddatli to‘lov.<br class="dbr"> Hamkorlarda uch oy ortiqcha to‘lovsiz, to‘lov esa maosh kuni o‘zi yechiladi.',
+  cta: 'Hissa’ni yuklab olish', pop: 'Kamerani yo‘naltiring — Hissa telefoningizda', popM: 'Hissa tez orada App&nbsp;Store, Google&nbsp;Play va AppGallery’da',
+  'ex.h': 'Mayda shriftsiz tushuntiramiz',
+  'ex.1h': '«Lekin»siz muddatli to‘lov',
+  'ex.1b': '3&nbsp;000&nbsp;000&nbsp;so‘mlik televizor olasiz — uch oy davomida 1&nbsp;000&nbsp;000&nbsp;so‘mdan to‘laysiz. Ortiq emas. Foizlarsiz, komissiyalarsiz, izohli yulduzchalarsiz.<br>6 yoki 12&nbsp;oyga xohlaysizmi — bu ham mumkin, ilovada. U yerda kichik ustama bo‘ladi, lekin biz uni to‘lovdan keyin emas, oldin ko‘rsatamiz.',
+  'ex.2h': 'Oddiy karta. Deyarli',
+  'ex.2b': 'Kassada boshqa kartalar kabi to‘laysiz. Faqat xarid maoshni yeb qo‘ymaydi, balki uch qismga bo‘linadi.<br>Barcha to‘lovlar bir kunda — maosh kuni yechiladi. Nima, qachon olinganini va qachon nima uchun to‘lashni eslab yurish shart emas. Biz siz uchun eslab turamiz.<br>To‘ladingiz — limit yana joyida. Keyingi xaridga borish mumkin. Yoki bormaslik, biz turib olmaymiz.',
+  'ex.3h': 'Telefonda joy bo‘shatishga arziydigan ilova',
+  'ex.3b': 'Kartadan ilovasiz ham foydalansa bo‘ladi. Lekin Hissa bilan:<ul class="list"><li>6 va 12&nbsp;oyga muddatli to‘lov</li><li>bir necha teginishda QR orqali to‘lov</li><li>xaridlardan 2% gacha keshbek</li><li>narx yorliqlarida topilmaydigan hamkorlar aksiyalari</li><li>barcha to‘lovlar va jadval boshda emas, bir joyda</li></ul>',
+  'lk.h': 'Mana shunday ko‘rinadi',
+  'lk.s': '<li>Kassada QR’ni skanerlaysiz</li><li>Muddatni tanlaysiz</li><li>Qancha va qachon to‘lashni ko‘rasiz</li><li>Keshbek olasiz. Yoqimli</li>',
+  'fq.h': 'Siz bermoqchi bo‘lgan savollar',
+  faq: [
+    ['Aslida qancha ortiqcha to‘layman?', 'Hamkorlarda 3&nbsp;oyga — nol. 6 va 12&nbsp;oyga ustama bor, u do‘konga bog‘liq. Ilova uni to‘lovdan oldin ko‘rsatadi, kerakmi yoki yo‘qligini o‘zingiz hal qilasiz.'],
+    ['To‘lov qachon yechiladi?', 'Oyiga bir marta, maosh kuni. Barcha xaridlar uchun bir yo‘la, bitta summada.'],
+    ['To‘lay olmasam-chi?', 'Ilovadagi boshqa kartalaringizdan yechishga harakat qilamiz. U yerda ham bo‘sh bo‘lsa — qarz yopilmaguncha yangi xaridlar pauzaga qo‘yiladi. Jarimalarsiz va ertalab soat 7 dagi qo‘ng‘iroqlarsiz.'],
+    ['Muddatidan oldin yopsa bo‘ladimi?', 'Bo‘ladi. Bitta to‘lovni ham, hammasini birdan ham. Komissiya yo‘q — oldinroq to‘lashsa, xafa bo‘lmaymiz.'],
+    ['Tovarni qaytarsam-chi?', 'Qaytarish xarid qilingan do‘konda rasmiylashtiriladi. [Aniqlashtirish: to‘lovlar bilan nima bo‘ladi]'],
+    ['Ilovani yuklab olish shartmi?', 'Shart emas, karta bilan shunday ham to‘lash mumkin. Lekin unda 6 va 12&nbsp;oy, keshbek va aksiyalarni o‘tkazib yuborasiz. Qaror sizniki, lekin biz yuklab olardik.'],
+    ['Kartam yo‘q. Qayerdan olaman?', 'Hozircha u faqat maoshini hamkor bank orqali oladigan kompaniyalar xodimlariga beriladi. Buxgalteriyadan so‘rang — balki sizga allaqachon tegishlidir.'],
+  ],
+  end: 'Hissa — shoshirmaydigan muddatli to‘lov.',
+  'f.1': 'Oferta', 'f.2': 'Keshbek shartlari', 'f.3': 'Maxfiylik', 'f.4': 'Saytning oldingi versiyasi', lang: 'Til',
+},
+en: {
+  title: 'Hissa — the card that doesn’t rush you. Pay when it suits you',
+  h1: 'The card that doesn’t rush you.<br>Pay when it suits you.',
+  sub: 'You’ve been given a hissa card — instalments that are always in your wallet.<br class="dbr"> Three months with no overpayment at partner stores, and the payment comes off on payday by itself.',
+  cta: 'Get Hissa', pop: 'Point your camera — and Hissa is on your phone', popM: 'Hissa is coming soon to the App&nbsp;Store, Google&nbsp;Play and AppGallery',
+  'ex.h': 'Explained without the small print',
+  'ex.1h': 'Instalments with no “but”',
+  'ex.1b': 'You buy a TV for 3&nbsp;000&nbsp;000&nbsp;sum — you pay 1&nbsp;000&nbsp;000 a month for three months. No more. No interest, no fees, no asterisks with footnotes.<br>Want 6 or 12&nbsp;months instead? You can, in the app. There’s a small markup, but we show it before you pay, not after.',
+  'ex.2h': 'An ordinary card. Almost',
+  'ex.2b': 'Pay with it at the till like any other card. Only the purchase doesn’t eat your salary — it splits into three parts.<br>All payments come off on one day — payday. No need to remember what you bought when and what to pay for when. We remember for you.<br>Paid — your limit is back. You can go for the next purchase. Or not, we won’t insist.',
+  'ex.3h': 'An app worth freeing up space on your phone for',
+  'ex.3b': 'You can use the card without the app. But with Hissa:<ul class="list"><li>instalments for 6 and 12&nbsp;months</li><li>QR payments in a couple of taps</li><li>up to 2% cashback on purchases</li><li>partner deals you won’t find on price tags</li><li>all payments and the schedule in one place, not in your head</li></ul>',
+  'lk.h': 'Here’s how it looks',
+  'lk.s': '<li>Scan the QR at the till</li><li>Choose the term</li><li>See how much to pay and when</li><li>Get cashback. Nice</li>',
+  'fq.h': 'Questions you wanted to ask',
+  faq: [
+    ['How much will I really overpay?', 'For 3&nbsp;months at partner stores — nothing. For 6 and 12&nbsp;months there’s a markup that depends on the store. The app shows it before you pay, and you decide whether you need it.'],
+    ['When is the payment taken?', 'Once a month, on payday. For all purchases at once, as one sum.'],
+    ['What if I can’t pay?', 'We’ll try your other cards in the app. If they’re empty too, new purchases are paused until you clear the debt. No fines and no calls at 7&nbsp;a.m.'],
+    ['Can I pay off early?', 'Yes. One payment or everything at once. No fee — we don’t mind being paid early.'],
+    ['What if I return the item?', 'Returns are made in the store where you bought it. [To confirm: what happens to the payments]'],
+    ['Do I have to download the app?', 'No, you can pay with the card as it is. But then you’ll miss 6 and 12&nbsp;months, cashback and deals. Your call — but we’d download it.'],
+    ['I don’t have a card. Where do I get one?', 'For now it’s only issued to employees of companies paid through the partner bank. Ask your accounts department — you may already be eligible.'],
+  ],
+  end: 'Hissa — instalments that don’t rush you.',
+  'f.1': 'Offer', 'f.2': 'Cashback terms', 'f.3': 'Privacy', 'f.4': 'Previous version of the site', lang: 'Language',
+},
+};
+let lang = 'ru';
+try { const s = localStorage.getItem('hissa-lang'); if (T[s]) lang = s; } catch (e) {}
+const $ = s => document.querySelector(s);
+function apply() {
+  const d = T[lang];
+  document.documentElement.lang = lang === 'uz' ? 'uz-Latn' : lang;
+  document.title = d.title;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = d[el.dataset.i18n]; if (v != null) el.innerHTML = v; });
+  $('#faqList').innerHTML = d.faq.map(([q, a]) => `<div class="item"><h3 class="q">${q}</h3><p class="body">${a}</p></div>`).join('');
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  $('.lang').setAttribute('aria-label', d.lang);
+  setPop();
+}
+document.querySelector('.lang').addEventListener('click', e => {
+  const b = e.target.closest('[data-lang]'); if (!b) return;
+  lang = b.dataset.lang; try { localStorage.setItem('hissa-lang', lang); } catch (er) {}
+  apply();
+});
+
+/* CTA: on a computer it shows a QR to open the site on the phone; on a phone, a short note */
 function qrSvg(text) {
   if (!window.qrcode) return '';
   const q = qrcode(0, 'L'); q.addData(text); q.make();
-  const n = q.getModuleCount(); let d = '';
-  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
-  return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR"><path d="${d}" fill="#0c111d"/></svg>`;
+  const n = q.getModuleCount(); let p = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) p += `M${c} ${r}h1v1h-1z`;
+  return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR"><path d="${p}" fill="#0c111d"/></svg>`;
 }
 document.querySelectorAll('[data-qr]').forEach(el => { el.innerHTML = qrSvg('https://jatonazarov.github.io/hissa-demo/'); });
-document.querySelectorAll('[data-dl]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); alert('Hissa скоро появится в App Store, Google Play и AppGallery'); }));
-
-/* Card row: fills the whole width; every 2.4 s it shifts one slot left; the centre card is the tallest and in front */
-const deck = document.getElementById('deck');
-const designs = [
-  { v: 'hissa',  l: 'hissa · рассрочка',   bg: 'linear-gradient(#FFA79D,#FF655B 60%,#E8463C)' },
-  { v: '6 мес',  l: 'в приложении',        bg: 'linear-gradient(#1C1B2E,#5A2A35 70%,#FF655B)' },
-  { v: '12 мес', l: 'в приложении',        bg: 'linear-gradient(#FFD4DE,#FF6F8C)', light: true },
-  { v: 'QR',     l: 'оплата в приложении', bg: 'linear-gradient(#E4E0FF,#9F92FF)', light: true },
-  { v: '2%',     l: 'кешбэк',              bg: 'linear-gradient(#FFE9A8,#FFC24A)', light: true },
-  { v: '0%',     l: 'без переплаты',       bg: 'linear-gradient(#FFE2D6,#FF8A63)', light: true },
-  { v: '3 мес',  l: 'картой на кассе',     bg: 'linear-gradient(#FFFFFF,#FFC8BF)', light: true },
-];
-/* slot geometry at 1440 px: every slot further from the centre is a step lower and a bit narrower,
-   so the row forms one smooth hill across the whole width (centre 500, then ≈418, 352, 300, 258…) */
-const OVER = 28;
-const w = a => a === 0 ? 380 : Math.max(200, 260 - 15 * (a - 1));
-const h = a => Math.round(90 + 410 * Math.pow(.8, a));
-const W = [w(0)], H = [h(0)];
-let cards = [], M = 0, k = 1;
-function build() {
-  k = Math.min(1, Math.max(.55, deck.clientWidth / 1440));
-  let need = 3, edge = W[0] / 2 - OVER;           // slots per side until one sits fully past the screen edge
-  for (let a = 1; ; a++) { edge += w(a) - OVER; if (edge * k > deck.clientWidth / 2 + 20) { need = Math.max(3, a + 1); break; } }
-  need = [3, 10, 17, 24].find(m => m >= need) || 24; /* 2M+1 is a multiple of 7, so the same card never ends up next to itself */
-  if (need === M) return;
-  M = need; deck.textContent = '';
-  cards = [];
-  for (let s = -M; s <= M; s++) {
-    const d = designs[((s % 7) + 7) % 7];
-    const el = document.createElement('div');
-    el.className = 'card ' + (d.light ? 'light' : 'darkbg');
-    el.style.background = d.bg;
-    el.innerHTML = `<span class="lab">${d.l}</span><span class="val">${d.v}</span>`;
-    deck.appendChild(el); cards.push({ el, slot: s });
-  }
-}
-function x(s) { // left edge of slot s, relative to the centre
-  const a = Math.abs(s); if (a === 0) return -W[0] / 2;
-  let e = W[0] / 2 - OVER; for (let i = 1; i < a; i++) e += w(i) - OVER;
-  return s > 0 ? e : -e - w(a);
-}
-function layout() {
-  deck.style.setProperty('--deck-h', Math.round(H[0] * k) + 'px');
-  cards.forEach(c => {
-    const a = Math.abs(c.slot);
-    c.el.style.width = w(a) * k + 'px';
-    c.el.style.height = (h(a) + 60) * k + 'px';
-    c.el.style.transform = `translateX(${x(c.slot) * k}px)`;
-    c.el.style.zIndex = 100 - a;
-    c.el.style.paddingLeft = (c.slot > 0 ? 24 + OVER : 24) * Math.max(k, .7) + 'px'; /* keep the label clear of the card in front */
-  });
-}
-build(); layout();
-addEventListener('resize', () => { build(); layout(); });
-function step() {
-  cards.forEach(c => {
-    if (c.slot === -M) { c.slot = M; c.el.classList.add('jump'); }
-    else c.slot -= 1;
-  });
-  layout();
-  requestAnimationFrame(() => requestAnimationFrame(() => cards.forEach(c => c.el.classList.remove('jump'))));
-}
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!still) {
-  let timer = setInterval(step, 2400);
-  document.addEventListener('visibilitychange', () => { clearInterval(timer); if (!document.hidden) timer = setInterval(step, 2400); });
-}
+const phone = matchMedia('(hover: none), (pointer: coarse), (max-width: 720px)');
+const pop = $('#pop'), cta = $('#cta');
+function setPop() { pop.querySelector('[data-i18n="pop"]').innerHTML = phone.matches ? T[lang].popM : T[lang].pop; }
+let pt;
+cta.addEventListener('click', e => { e.preventDefault(); pop.classList.add('show'); clearTimeout(pt); pt = setTimeout(() => pop.classList.remove('show'), phone.matches ? 2800 : 6000); });
+cta.addEventListener('mouseenter', () => { if (!phone.matches) { clearTimeout(pt); pop.classList.add('show'); } });
+cta.parentElement.addEventListener('mouseleave', () => { if (!phone.matches) { pt = setTimeout(() => pop.classList.remove('show'), 250); } });
+phone.addEventListener?.('change', setPop);
+apply();
 })();
 </script>
+<script type="module" src="assets/hero3d.js"></script>
 </body>
 </html>
