@@ -196,9 +196,12 @@ const designs = [
   { v: '0%',     l: 'без переплаты',       bg: 'linear-gradient(#FFE2D6,#FF8A63)', light: true },
   { v: '3 мес',  l: 'картой на кассе',     bg: 'linear-gradient(#FFFFFF,#FFC8BF)', light: true },
 ];
-/* slot geometry at 1440 px (Figma): width and visible height by distance from centre; further slots repeat the last */
-const W = [380, 260, 240, 230], H = [500, 420, 350, 290], OVER = 28;
-const w = a => W[Math.min(a, 3)], h = a => H[Math.min(a, 3)];
+/* slot geometry at 1440 px: every slot further from the centre is a step lower and a bit narrower,
+   so the row forms one smooth hill across the whole width (centre 500, then ≈418, 352, 300, 258…) */
+const OVER = 28;
+const w = a => a === 0 ? 380 : Math.max(200, 260 - 15 * (a - 1));
+const h = a => Math.round(90 + 410 * Math.pow(.8, a));
+const W = [w(0)], H = [h(0)];
 let cards = [], M = 0, k = 1;
 function build() {
   k = Math.min(1, Math.max(.55, deck.clientWidth / 1440));
