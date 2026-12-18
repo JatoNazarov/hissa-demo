@@ -44,9 +44,6 @@ a{color:inherit}
 /* header */
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px}
 .hdr .logo{height:28px;width:auto}
-.hdr nav{display:flex;gap:24px;font-weight:600;font-size:16px}
-.hdr nav a{text-decoration:none;color:var(--text2)}
-.hdr nav a:hover{color:var(--text)}
 
 /* hero */
 .hero{padding-top:clamp(24px,5vw,72px);text-align:center}
@@ -59,8 +56,7 @@ a{color:inherit}
 @media (hover:none) and (pointer:coarse),(max-width:720px){.qrbox{display:none}.dl-btn{display:inline-flex}}
 
 /* card row */
-.deck{position:relative;height:var(--deck-h,500px);margin-top:clamp(40px,6vw,64px);overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+.deck{position:relative;height:var(--deck-h,500px);margin-top:clamp(40px,6vw,64px);overflow:hidden}
 .card{position:absolute;bottom:-60px;left:50%;border-radius:32px;padding:36px 24px 24px;display:flex;gap:16px;align-items:flex-start;
   box-shadow:0 12px 24px rgba(12,17,29,.10),0 4px 8px rgba(12,17,29,.04);
   transition:transform .7s cubic-bezier(.65,0,.35,1),width .7s cubic-bezier(.65,0,.35,1),height .7s cubic-bezier(.65,0,.35,1),padding .7s cubic-bezier(.65,0,.35,1);will-change:transform}
@@ -107,7 +103,6 @@ a{color:inherit}
 
 <header class="wrap hdr">
   <a href="./" aria-label="Hissa"><img class="logo" src="assets/logo-hissa.svg" alt="hissa" width="132" height="32"></a>
-  <nav><a href="partners.html">Партнёры</a><a href="#faq">Вопросы</a></nav>
 </header>
 
 <main>
@@ -190,48 +185,59 @@ function qrSvg(text) {
 document.querySelectorAll('[data-qr]').forEach(el => { el.innerHTML = qrSvg('https://jatonazarov.github.io/hissa-demo/'); });
 document.querySelectorAll('[data-dl]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); alert('Hissa скоро появится в App Store, Google Play и AppGallery'); }));
 
-/* Card row: 7 cards cycle left every 2.4 s; the centre card is the tallest and in front */
+/* Card row: fills the whole width; every 2.4 s it shifts one slot left; the centre card is the tallest and in front */
 const deck = document.getElementById('deck');
-const cards = [
-  { v: '2%',     l: 'кешбэк',              bg: 'linear-gradient(#FFE9A8,#FFC24A)', light: true },
-  { v: '0%',     l: 'без переплаты',       bg: 'linear-gradient(#FFE2D6,#FF8A63)', light: true },
-  { v: '3 мес',  l: 'картой на кассе',     bg: 'linear-gradient(#FFFFFF,#FFC8BF)', light: true },
+const designs = [
   { v: 'hissa',  l: 'hissa · рассрочка',   bg: 'linear-gradient(#FFA79D,#FF655B 60%,#E8463C)' },
   { v: '6 мес',  l: 'в приложении',        bg: 'linear-gradient(#1C1B2E,#5A2A35 70%,#FF655B)' },
   { v: '12 мес', l: 'в приложении',        bg: 'linear-gradient(#FFD4DE,#FF6F8C)', light: true },
   { v: 'QR',     l: 'оплата в приложении', bg: 'linear-gradient(#E4E0FF,#9F92FF)', light: true },
-].map((c, i) => {
-  const el = document.createElement('div');
-  el.className = 'card ' + (c.light ? 'light' : 'darkbg');
-  el.style.background = c.bg;
-  el.innerHTML = `<span class="lab">${c.l}</span><span class="val">${c.v}</span>`;
-  deck.appendChild(el);
-  return { el, slot: i - 3 };
-});
-/* slot geometry at 1440 px (Figma): width and visible height per distance from centre */
+  { v: '2%',     l: 'кешбэк',              bg: 'linear-gradient(#FFE9A8,#FFC24A)', light: true },
+  { v: '0%',     l: 'без переплаты',       bg: 'linear-gradient(#FFE2D6,#FF8A63)', light: true },
+  { v: '3 мес',  l: 'картой на кассе',     bg: 'linear-gradient(#FFFFFF,#FFC8BF)', light: true },
+];
+/* slot geometry at 1440 px (Figma): width and visible height by distance from centre; further slots repeat the last */
 const W = [380, 260, 240, 230], H = [500, 420, 350, 290], OVER = 28;
+const w = a => W[Math.min(a, 3)], h = a => H[Math.min(a, 3)];
+let cards = [], M = 0, k = 1;
+function build() {
+  k = Math.min(1, Math.max(.55, deck.clientWidth / 1440));
+  let need = 3, edge = W[0] / 2 - OVER;           // slots per side until one sits fully past the screen edge
+  for (let a = 1; ; a++) { edge += w(a) - OVER; if (edge * k > deck.clientWidth / 2 + 20) { need = Math.max(3, a + 1); break; } }
+  need = [3, 10, 17, 24].find(m => m >= need) || 24; /* 2M+1 is a multiple of 7, so the same card never ends up next to itself */
+  if (need === M) return;
+  M = need; deck.textContent = '';
+  cards = [];
+  for (let s = -M; s <= M; s++) {
+    const d = designs[((s % 7) + 7) % 7];
+    const el = document.createElement('div');
+    el.className = 'card ' + (d.light ? 'light' : 'darkbg');
+    el.style.background = d.bg;
+    el.innerHTML = `<span class="lab">${d.l}</span><span class="val">${d.v}</span>`;
+    deck.appendChild(el); cards.push({ el, slot: s });
+  }
+}
+function x(s) { // left edge of slot s, relative to the centre
+  const a = Math.abs(s); if (a === 0) return -W[0] / 2;
+  let e = W[0] / 2 - OVER; for (let i = 1; i < a; i++) e += w(i) - OVER;
+  return s > 0 ? e : -e - w(a);
+}
 function layout() {
-  const k = Math.min(1, Math.max(.55, deck.clientWidth / 1440));
   deck.style.setProperty('--deck-h', Math.round(H[0] * k) + 'px');
-  const x = s => { // centre-relative left edge of slot s
-    const a = Math.abs(s); if (a === 0) return -W[0] / 2;
-    let e = W[0] / 2 - OVER; for (let i = 1; i < a; i++) e += W[i] - OVER;
-    return s > 0 ? e : -e - W[a];
-  };
   cards.forEach(c => {
     const a = Math.abs(c.slot);
-    c.el.style.width = W[a] * k + 'px';
-    c.el.style.height = (H[a] + 60) * k + 'px';
+    c.el.style.width = w(a) * k + 'px';
+    c.el.style.height = (h(a) + 60) * k + 'px';
     c.el.style.transform = `translateX(${x(c.slot) * k}px)`;
-    c.el.style.zIndex = 10 - a;
+    c.el.style.zIndex = 100 - a;
     c.el.style.paddingLeft = (c.slot > 0 ? 24 + OVER : 24) * Math.max(k, .7) + 'px'; /* keep the label clear of the card in front */
   });
 }
-layout();
-addEventListener('resize', layout);
+build(); layout();
+addEventListener('resize', () => { build(); layout(); });
 function step() {
   cards.forEach(c => {
-    if (c.slot === -3) { c.slot = 3; c.el.classList.add('jump'); }
+    if (c.slot === -M) { c.slot = M; c.el.classList.add('jump'); }
     else c.slot -= 1;
   });
   layout();
