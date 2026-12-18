@@ -1,5 +1,6 @@
 # Hissa — лендинг
 
-Мобильная версия лендинга Hissa по макету «Landing v5 / Mobile» из Figma «Hissa · Branch».
+Лендинг Hissa по макету «Desktop - 3» (страница Landing в Figma «Hissa · Branch»): `index.html` + `assets/`.
 
-Один файл `index.html` + `assets/`. Языки RU / UZ / EN переключаются в шапке.
+- `v5.html` — прошлая версия лендинга (Landing v5).
+- `partners.html` — карта партнёров.
