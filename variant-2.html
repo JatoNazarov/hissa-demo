@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hissa — вариант 2 «Покупка»</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/bg-tashkent.webp">
+<link rel="preload" as="image" href="assets/hand-card.webp">
+<style>
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(assets/fonts/manrope-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(assets/fonts/manrope-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:700;font-display:swap;src:url(assets/fonts/manrope-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:700;font-display:swap;src:url(assets/fonts/manrope-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--text:#0c111d;--text2:#344054;--text3:#667085;--brand:#ff655b;--green:#12b76a;--font:'Manrope',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--pad:clamp(20px,5.5vw,80px);
+  --cw:400px;--ch:252px}
+@media (max-width:720px){:root{--cw:300px;--ch:189px}}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--text);font-family:var(--font);font-weight:500;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+
+#first{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;isolation:isolate;background:#e9e4dc}
+.bg{position:absolute;inset:-4%;z-index:-2;background:url(assets/bg-tashkent.webp) center 40%/cover no-repeat;animation:bgIn 1.6s cubic-bezier(.16,1,.3,1) both}
+#first::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.6) 40%,rgba(255,255,255,.12) 70%,rgba(255,255,255,0) 90%)}
+@keyframes bgIn{from{opacity:0;transform:scale(1.14)}to{opacity:1;transform:scale(1.04)}}
+.hdr{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:24px}
+.hdr img{height:32px;width:auto}
+.tag{font-size:13px;font-weight:700;color:var(--text3);background:rgba(255,255,255,.75);padding:8px 14px;border-radius:999px}
+
+/* final text */
+.hero{position:absolute;left:0;right:0;top:clamp(88px,13vh,130px);z-index:4;text-align:center;pointer-events:none}
+.hero h1{margin:0;font-weight:800;font-size:clamp(34px,4.2vw,60px);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.hero p{max-width:760px;margin:18px auto 0;font-size:clamp(16px,1.4vw,20px);line-height:1.45;color:var(--text2);text-wrap:pretty}
+.hero .w{display:inline-block;opacity:0;transform:translateY(14px)}
+
+/* stage */
+.stage{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hand{position:absolute;bottom:0;left:50%;height:min(78vh,780px);width:auto;opacity:0;transform-origin:20% 100%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%);mask-image:linear-gradient(90deg,transparent 0,#000 10%);filter:drop-shadow(0 24px 36px rgba(40,20,10,.25))}
+.card{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);transform-origin:0 0;opacity:0;perspective:1400px}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:calc(var(--cw)*.06);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.front{background:linear-gradient(135deg,#ff8a80 0%,#ff655b 55%,#f04a40 100%);box-shadow:0 30px 60px rgba(160,40,30,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.front::before{content:'';position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.28),transparent 55%)}
+.front .logo{position:absolute;top:8%;right:7%;width:36%}
+.front .chip{position:absolute;left:8%;top:38%;width:13%;aspect-ratio:1.3;border-radius:6px;background:linear-gradient(135deg,#f3d58a,#c9a24e);box-shadow:inset 0 0 0 1px rgba(120,80,20,.25)}
+.front .nfc{position:absolute;left:24%;top:40%;width:6%;color:rgba(255,255,255,.85)}
+.front .num{position:absolute;left:8%;bottom:10%;color:rgba(255,255,255,.92);font-weight:600;font-size:calc(var(--cw)*.045);letter-spacing:.12em}
+.back{transform:rotateY(180deg);background:#fff;box-shadow:0 30px 60px rgba(12,17,29,.18);padding:calc(var(--cw)*.05);display:flex;flex-direction:column;gap:calc(var(--cw)*.03)}
+.back .row{display:flex;align-items:center;gap:10px}
+.back .mlogo{width:calc(var(--cw)*.09);height:calc(var(--cw)*.09);border-radius:50%;background:#f2f4f7;flex:none}
+.back .shop{font-weight:700;font-size:calc(var(--cw)*.04)}
+.back .shop small{display:block;font-weight:500;font-size:calc(var(--cw)*.032);color:var(--text3)}
+.back .sum{margin-left:auto;font-weight:800;font-size:calc(var(--cw)*.05);white-space:nowrap}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:#f2f4f7}
+.seg span{flex:1;text-align:center;padding:calc(var(--cw)*.016) 0;border-radius:999px;font-weight:700;font-size:calc(var(--cw)*.035);color:var(--text3)}
+.seg span.on{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(12,17,29,.1)}
+.back .month{display:flex;justify-content:space-between;align-items:baseline;font-size:calc(var(--cw)*.035);color:var(--text3)}
+.back .month b{color:var(--text);font-weight:800;font-size:calc(var(--cw)*.05)}
+.pay{position:relative;margin-top:auto;height:calc(var(--cw)*.11);border-radius:999px;background:var(--brand);color:#fff;font-weight:700;font-size:calc(var(--cw)*.038);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pay i{position:absolute;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.55);opacity:0}
+
+/* split into three payments */
+.parts{position:absolute;left:0;top:0;display:flex;gap:12px;opacity:1}
+.part{width:calc(var(--cw)*.42);padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 16px 40px rgba(12,17,29,.14);opacity:0}
+.part small{display:block;font-weight:600;font-size:13px;color:var(--text3)}
+.part b{display:block;margin-top:4px;font-weight:800;font-size:calc(var(--cw)*.048);white-space:nowrap}
+.part em{display:inline-block;margin-top:8px;font-style:normal;font-weight:700;font-size:12px;color:var(--brand);background:#fff0ee;padding:3px 8px;border-radius:999px}
+@media (max-width:720px){.parts{gap:8px}.part{width:calc(var(--cw)*.36);padding:10px 10px;border-radius:14px}.part small{font-size:11px}.part em{font-size:10px;padding:2px 6px}}
+
+/* cashback */
+.cb{position:absolute;left:0;top:0;padding:10px 16px;border-radius:999px;background:#ecfdf3;color:#067647;font-weight:800;font-size:18px;box-shadow:0 12px 30px rgba(18,183,106,.25);opacity:0;white-space:nowrap}
+.coin{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f5b83d 60%,#d08a17);box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),0 4px 10px rgba(180,120,20,.3);opacity:0}
+
+.again{position:absolute;right:20px;bottom:20px;z-index:6;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.85);font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(12,17,29,.1);opacity:0;transition:opacity .3s}
+.again.show{opacity:1}
+.skip{position:absolute;right:20px;bottom:20px;z-index:6;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.7);font-weight:700;font-size:14px;color:var(--text3)}
+</style>
+</head>
+<body>
+<div id="first">
+  <div class="bg" aria-hidden="true"></div>
+  <header class="wrap hdr"><img src="assets/logo-hissa.svg" alt="hissa" width="132" height="32"><span class="tag">Вариант 2 · «Покупка»</span></header>
+
+  <div class="stage" aria-hidden="true">
+    <img class="hand" id="hand" src="assets/hand-card.webp" alt="" width="757" height="819">
+    <div class="parts" id="parts">
+      <div class="part"><small>10 января</small><b>1 000 000</b><em>в день зарплаты</em></div>
+      <div class="part"><small>10 февраля</small><b>1 000 000</b><em>в день зарплаты</em></div>
+      <div class="part"><small>10 марта</small><b>1 000 000</b><em>в день зарплаты</em></div>
+    </div>
+    <div class="cb" id="cb">+2% кешбэк</div>
+    <div id="coins"></div>
+    <div class="card" id="card">
+      <div class="flip" id="flip">
+        <div class="face front">
+          <img class="logo" src="assets/logo-hissa-white.svg" alt="">
+          <span class="chip"></span>
+          <svg class="nfc" viewBox="0 0 24 24" fill="none"><path d="M8 7c2 3 2 7 0 10M12 5c3 4 3 10 0 14M16 3c4 5 4 13 0 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="num">•••• 4417</span>
+        </div>
+        <div class="face back">
+          <div class="row"><span class="mlogo"></span><span class="shop">[Партнёр]<small>Телевизор</small></span><span class="sum">3 000 000 сум</span></div>
+          <div class="seg"><span class="on">3 мес</span><span>6 мес</span><span>12 мес</span></div>
+          <div class="month"><span>В месяц, без переплаты</span><b>1 000 000 сум</b></div>
+          <div class="pay" id="pay">Оплатить<i id="tap"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero wrap">
+    <h1 id="h1">Карта, которая не&nbsp;торопит. Платите, когда удобно.</h1>
+    <p id="sub">Три месяца без переплаты у&nbsp;партнёров, а&nbsp;платёж сам спишется в&nbsp;день зарплаты.</p>
+  </div>
+  <button class="skip" id="skip" type="button">Пропустить</button>
+  <button class="again" id="again" type="button">Повторить анимацию</button>
+</div>
+
+<script>
+(() => {
+const $ = s => document.getElementById(s);
+const hand = $('hand'), card = $('card'), flip = $('flip'), parts = $('parts'), cb = $('cb'), coinsBox = $('coins'), stage = document.querySelector('.stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fast = reduce, live = [];
+const E = { out: 'cubic-bezier(.16,1,.3,1)', io: 'cubic-bezier(.65,0,.35,1)', in: 'cubic-bezier(.55,0,1,.45)', back: 'cubic-bezier(.34,1.56,.64,1)' };
+function play(el, kf, ms, easing = E.out, delay = 0) {
+  const a = el.animate(kf, { duration: fast ? 1 : ms, delay: fast ? 0 : delay, easing, fill: 'forwards' });
+  live.push(a); return a.finished.catch(() => {});
+}
+let waiters = [];
+const wait = ms => fast ? Promise.resolve() : new Promise(r => { const t = setTimeout(r, ms); waiters.push(() => { clearTimeout(t); r(); }); });
+
+/* split headline into words for a word-by-word reveal */
+function words(el) { el.innerHTML = el.innerHTML.split(/(\s+)/).map(w => /\s/.test(w) ? ' ' : `<span class="w">${w}</span>`).join(''); }
+words($('h1')); words($('sub'));
+
+/* geometry */
+const R = () => stage.getBoundingClientRect();
+const CW = () => card.offsetWidth, CH = () => card.offsetHeight;
+// card corners inside hand-card.webp (757×819): TL, TR, BL
+const Q = { tl: [338, 75], tr: [712, 27], bl: [368, 295] };
+function cardOnHand() {
+  const s = R(), h = hand.getBoundingClientRect(), k = h.height / 819;
+  const p = ([x, y]) => [h.left - s.left + x * k, h.top - s.top + y * k];
+  const tl = p(Q.tl), tr = p(Q.tr), bl = p(Q.bl), w = CW(), hh = CH();
+  return `matrix(${(tr[0]-tl[0])/w},${(tr[1]-tl[1])/w},${(bl[0]-tl[0])/hh},${(bl[1]-tl[1])/hh},${tl[0]},${tl[1]})`;
+}
+const centre = (yFrac, s = 1, rot = 0) => { const r = R(); return `translate(${r.width/2 - CW()*s/2}px,${r.height*yFrac - CH()*s/2}px) rotate(${rot}deg) scale(${s})`; };
+const narrow = () => innerWidth <= 720;
+
+async function run() {
+  live.forEach(a => a.cancel()); live = [];
+  fast = reduce; $('again').classList.remove('show'); $('skip').style.display = '';
+  coinsBox.innerHTML = '';
+  [card, parts, cb, ...parts.children, ...document.querySelectorAll('.hero .w')].forEach(el => el.getAnimations().forEach(a => a.cancel()));
+  hand.style.transform = 'translateX(-64%)';
+
+  // 1. the hand raises the card
+  await play(hand, [
+    { opacity: 0, transform: 'translateX(-64%) translateY(62%) rotate(-11deg)' },
+    { opacity: 1, offset: .18 },
+    { transform: 'translateX(-64%) translateY(-1.5%) rotate(1.2deg)', offset: .72 },
+    { opacity: 1, transform: 'translateX(-64%) translateY(0) rotate(0)' }], 1500, 'cubic-bezier(.2,.9,.25,1)', 300);
+  await wait(250);
+
+  // 2. the card leaves the hand and comes to the centre; the hand drops away
+  const yC = narrow() ? .58 : .56;
+  card.style.opacity = 1;
+  play(hand, [{ transform: 'translateX(-64%) translateY(0)', opacity: 1 }, { transform: 'translateX(-64%) translateY(45%) rotate(-6deg)', opacity: 0 }], 800, E.in);
+  await play(card, [{ transform: cardOnHand() }, { transform: centre(yC, 1, -2) }], 1000, E.io);
+
+  // 3. it flips into the checkout: 3 months, 1 000 000 a month
+  await play(flip, [{ transform: 'rotateY(0)' }, { transform: 'rotateY(180deg)' }], 850, E.io, 150);
+  await wait(450);
+  // tap "Оплатить"
+  const tap = $('tap');
+  play(tap, [{ opacity: .9, transform: 'scale(.3)' }, { opacity: 0, transform: 'scale(9)' }], 600, E.out);
+  await play($('pay'), [{ transform: 'scale(1)' }, { transform: 'scale(.95)' }, { transform: 'scale(1)' }], 380, E.io);
+
+  // 4. the purchase splits into three payments on salary days
+  const r = R(), pw = parts.children[0].offsetWidth, gap = narrow() ? 8 : 12, total = pw * 3 + gap * 2;
+  parts.style.transform = `translate(${r.width/2 - total/2}px,${r.height*yC - parts.offsetHeight/2}px)`;
+  play(card, [{ transform: centre(yC, 1, -2), opacity: 1 }, { transform: centre(yC, .7, 0), opacity: 0 }], 500, E.in);
+  await Promise.all([...parts.children].map((p, i) => play(p, [
+    { opacity: 0, transform: `translateX(${(1 - i) * (pw + gap)}px) scale(.6)` },
+    { opacity: 1, transform: 'translateX(0) scale(1)' }], 750, E.back, 200 + i * 90)));
+  await wait(700);
+
+  // 5. cashback pops with a few coins
+  const cbx = r.width/2 - cb.offsetWidth/2, cby = r.height*yC - parts.offsetHeight/2 - cb.offsetHeight - 22;
+  cb.style.transform = `translate(${cbx}px,${cby}px)`;
+  play(cb, [{ opacity: 0, transform: `translate(${cbx}px,${cby + 20}px) scale(.7)` }, { opacity: 1, transform: `translate(${cbx}px,${cby}px) scale(1)` }], 600, E.back);
+  for (let i = 0; i < 9; i++) {
+    const c = document.createElement('i'); c.className = 'coin'; coinsBox.appendChild(c);
+    const a = (-150 + i * 15) * Math.PI / 180, d = 90 + (i % 3) * 40;
+    const x0 = r.width/2 - 14, y0 = cby + 6;
+    play(c, [
+      { opacity: 0, transform: `translate(${x0}px,${y0}px) scale(.4)` },
+      { opacity: 1, transform: `translate(${x0 + Math.cos(a)*d*.6}px,${y0 + Math.sin(a)*d*.6}px) scale(1)`, offset: .35 },
+      { opacity: 0, transform: `translate(${x0 + Math.cos(a)*d}px,${y0 + Math.sin(a)*d + 60}px) scale(.8) rotate(${i*40}deg)` }], 1300, E.out, 120 + i * 25);
+  }
+  await wait(1500);
+
+  // 6. finale: the payments fold back into the card, the card settles, the headline arrives
+  const yF = narrow() ? .76 : .74, sF = narrow() ? .9 : .82;
+  play(cb, [{ opacity: 1 }, { opacity: 0 }], 350, E.in);
+  [...parts.children].forEach((p, i) => play(p, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${(1 - i) * (pw + gap)}px) scale(.5)` }], 550, E.in, i * 50));
+  flip.getAnimations().forEach(a => a.cancel()); flip.style.transform = 'rotateY(0)';
+  await play(card, [{ transform: centre(yC, .6, 0), opacity: 0 }, { transform: centre(yF, sF, -4), opacity: 1 }], 900, E.back, 300);
+  const ws = [...document.querySelectorAll('.hero .w')];
+  ws.forEach((w, i) => play(w, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 650, E.out, i * 55));
+  // gentle float afterwards
+  if (!reduce) live.push(card.animate([{ transform: centre(yF, sF, -4) }, { transform: centre(yF - .012, sF, -2.5) }], { duration: 3200, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out', delay: fast ? 0 : 900 }));
+  $('skip').style.display = 'none';
+  setTimeout(() => $('again').classList.add('show'), fast ? 0 : 1200);
+}
+
+function skip() { if (fast) return; fast = true; live.forEach(a => { try { a.finish(); } catch (e) {} }); waiters.forEach(f => f()); waiters = []; }
+$('skip').addEventListener('click', skip);
+addEventListener('wheel', skip, { passive: true }); addEventListener('keydown', skip);
+$('again').addEventListener('click', e => { e.stopPropagation(); run(); });
+addEventListener('resize', () => { if (!$('again').classList.contains('show')) return; run(); });
+if (document.readyState === 'complete') run(); else addEventListener('load', run);
+})();
+</script>
+</body>
+</html>
