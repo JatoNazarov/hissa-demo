@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hissa — вариант 4 «Телефон и карта»</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/screen-home.webp">
+<style>
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(assets/fonts/manrope-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(assets/fonts/manrope-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--text:#0c111d;--text2:#344054;--text3:#667085;--brand:#ff655b;--font:'Manrope',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--pad:clamp(20px,5.5vw,80px);
+  --pw:min(340px,26vh + 110px);   /* phone width */
+  --cw:calc(var(--pw) * 1.08);    /* card width (landscape, like in the app) */
+}
+@media (max-width:720px){:root{--pw:min(210px,50vw)}.duo{left:calc(50% - var(--pw) * .08)!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#f3f4f6;color:var(--text);font-family:var(--font);font-weight:500;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+
+#first{position:relative;height:100vh;height:100svh;min-height:640px;display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(180deg,#f3f4f7 0%,#f4f2f4 55%,#f6eef0 100%)}
+.hdr{position:relative;z-index:3;display:flex;justify-content:center;padding-top:28px}
+.hdr img{height:34px;width:auto}
+.tag{position:absolute;right:var(--pad);top:30px;font-size:12px;font-weight:700;color:var(--text3);background:rgba(255,255,255,.8);padding:7px 12px;border-radius:999px}
+@media (max-width:720px){.tag{display:none}}
+
+.hero{position:relative;z-index:3;text-align:center;padding-top:clamp(28px,6vh,72px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(32px,4.2vw,60px);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.hero p{max-width:760px;margin:clamp(14px,2.2vh,24px) auto 0;font-size:clamp(16px,1.4vw,20px);line-height:1.45;color:var(--text2);text-wrap:pretty}
+.qr{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(18px,3vh,28px);padding:10px 18px 10px 10px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid rgba(12,17,29,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:left}
+.qr .code{width:64px;height:64px;border-radius:12px;background:#fff;padding:6px}
+.qr .code svg{display:block;width:100%;height:100%}
+.qr span{font-weight:600;font-size:15px;line-height:1.35;max-width:220px}
+.dl{display:none;align-items:center;justify-content:center;height:52px;padding:0 26px;margin-top:22px;border-radius:26px;background:var(--brand);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 10px 26px rgba(255,101,91,.28)}
+@media (hover:none) and (pointer:coarse),(max-width:720px){.qr{display:none}.dl{display:inline-flex}}
+
+/* ---------- phone + card ---------- */
+.stage{position:relative;z-index:2;flex:1;min-height:0;perspective:1400px}
+.glow{position:absolute;left:50%;bottom:-30%;width:min(1100px,120vw);height:85%;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,129,122,.38),rgba(255,185,184,.22) 45%,transparent 75%);filter:blur(30px);opacity:0;animation:fade 1.2s ease .2s forwards}
+.duo{position:absolute;left:calc(50% - var(--pw) * .17);top:clamp(20px,5vh,56px);width:0;height:0;transform-style:preserve-3d;will-change:transform}
+
+.phone{position:absolute;left:calc(var(--pw) * -0.72);top:0;width:var(--pw);aspect-ratio:402/874;padding:calc(var(--pw) * .035);border-radius:calc(var(--pw) * .16);
+  background:linear-gradient(145deg,#d9d9de 0%,#8d8e96 18%,#2b2c31 40%,#15161a 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35),0 40px 80px rgba(60,20,30,.22),0 12px 24px rgba(60,20,30,.12);
+  transform:translateZ(40px) rotate(-7deg);transform-origin:50% 100%}
+.phone img{display:block;width:100%;height:100%;border-radius:calc(var(--pw) * .125);object-fit:cover;background:#fff}
+.phone::after{content:'';position:absolute;inset:calc(var(--pw) * .035);border-radius:calc(var(--pw) * .125);pointer-events:none;
+  background:linear-gradient(125deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%)}
+.phone i{position:absolute;right:calc(var(--pw) * -.012);width:3px;border-radius:2px;background:#6d6e75}
+.phone i:nth-of-type(1){top:22%;height:9%}.phone i:nth-of-type(2){top:34%;height:6%;left:calc(var(--pw) * -.012);right:auto}
+
+.card{position:absolute;left:calc(var(--pw) * -.05);top:calc(var(--pw) * .22);width:var(--cw);aspect-ratio:1.586;border-radius:calc(var(--cw) * .06);overflow:hidden;
+  background:linear-gradient(135deg,#ff8f85 0%,#ff655b 52%,#ef463c 100%);
+  box-shadow:0 30px 60px rgba(170,40,30,.25),inset 0 1px 0 rgba(255,255,255,.35);
+  transform:translateZ(-30px) rotate(10deg);transform-origin:0% 100%}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(120% 90% at 15% 0%,rgba(255,255,255,.3),transparent 55%)}
+.card .logo{position:absolute;top:9%;right:7%;width:34%}
+.card .chip{position:absolute;left:8%;top:38%;width:13%;aspect-ratio:1.3;border-radius:6px;background:linear-gradient(135deg,#f4d98f,#c79f4a);box-shadow:inset 0 0 0 1px rgba(120,80,20,.25)}
+.card .nfc{position:absolute;left:24%;top:40%;width:6%;color:rgba(255,255,255,.85)}
+.card .num{position:absolute;left:8%;bottom:11%;color:rgba(255,255,255,.92);font-weight:600;font-size:calc(var(--cw) * .045);letter-spacing:.12em}
+
+/* ---------- entrance ---------- */
+@keyframes fade{to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.r{animation:rise .8s cubic-bezier(.16,1,.3,1) both}.r1{animation-delay:.08s}.r2{animation-delay:.18s}
+.phone{animation:phoneIn 1.15s cubic-bezier(.2,.9,.25,1) .35s both}
+@keyframes phoneIn{from{opacity:0;transform:translateZ(40px) translateY(70%) rotate(-16deg)}25%{opacity:1}to{opacity:1;transform:translateZ(40px) rotate(-7deg)}}
+/* the card slides out from behind the phone and settles into a fan */
+.card{animation:cardOut 1s cubic-bezier(.3,1.35,.45,1) 1.15s both}
+@keyframes cardOut{from{opacity:0;transform:translateZ(-30px) translateX(-55%) translateY(8%) rotate(-7deg)}20%{opacity:1}to{opacity:1;transform:translateZ(-30px) rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){.r,.phone,.card,.glow{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div id="first">
+  <header class="hdr"><img src="assets/logo-hissa.svg" alt="hissa" width="132" height="32"><span class="tag">Вариант 4 · «Телефон и карта»</span></header>
+  <section class="wrap hero">
+    <h1 class="r">Карта, которая не&nbsp;торопит.<br>Платите, когда удобно.</h1>
+    <p class="r r1">Покупка сегодня, платёж — с&nbsp;зарплаты.<br>Три месяца без переплаты у&nbsp;партнёров, и&nbsp;ничего не&nbsp;нужно помнить.</p>
+    <div class="qr r r2"><div class="code" data-qr></div><span>Наведите камеру — и&nbsp;Hissa уже в&nbsp;телефоне</span></div>
+    <a class="dl r r2" href="#" id="dl">Скачать Hissa</a>
+  </section>
+  <div class="stage" aria-hidden="true">
+    <div class="glow"></div>
+    <div class="duo" id="duo">
+      <div class="card">
+        <img class="logo" src="assets/logo-hissa-white.svg" alt="">
+        <span class="chip"></span>
+        <svg class="nfc" viewBox="0 0 24 24" fill="none"><path d="M8 7c2 3 2 7 0 10M12 5c3 4 3 10 0 14M16 3c4 5 4 13 0 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="num">•••• 1407</span>
+      </div>
+      <div class="phone"><img src="assets/screen-home.webp" alt="" width="402" height="874"><i></i><i></i></div>
+    </div>
+  </div>
+</div>
+<script src="assets/qrcode.js"></script>
+<script>
+(() => {
+  document.querySelectorAll('[data-qr]').forEach(el => {
+    const q = qrcode(0, 'L'); q.addData('https://jatonazarov.github.io/hissa-demo/'); q.make();
+    const n = q.getModuleCount(); let p = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) p += `M${c} ${r}h1v1h-1z`;
+    el.innerHTML = `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${p}" fill="#0c111d"/></svg>`;
+  });
+  document.getElementById('dl').addEventListener('click', e => { e.preventDefault(); e.currentTarget.textContent = 'Скоро в App Store и Google Play'; });
+
+  /* gentle float + tilt toward the cursor, with inertia; off for touch and reduced motion */
+  const duo = document.getElementById('duo');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (still) return;
+  let tx = 0, ty = 0, x = 0, y = 0, t0 = performance.now(), on = true;
+  if (!touch) addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { tx = ty = 0; });
+  document.addEventListener('visibilitychange', () => { on = !document.hidden; if (on) requestAnimationFrame(loop); });
+  function loop(now) {
+    if (!on) return;
+    x += (tx - x) * .06; y += (ty - y) * .06;
+    const t = (now - t0) / 1000;
+    const fy = Math.sin(t * 2 * Math.PI / 6.5) * 6;
+    duo.style.transform = `translateY(${fy.toFixed(2)}px) rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 5).toFixed(2)}deg)`;
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
