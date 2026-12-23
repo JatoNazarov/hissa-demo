@@ -20,7 +20,7 @@ body{background:#fbfafb;color:#0c111d;font-family:'Manrope',ui-sans-serif,system
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 :focus-visible{outline:3px solid #ff655b;outline-offset:3px}
 /* --u: one pixel of the 1440×900 layout */
-#first{--u:1px;position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:#fbfafb;isolation:isolate}
+#first{--u:1px;position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;overflow:clip;background:#fbfafb;isolation:isolate}
 
 /* background: Hissa coral rising from below */
 .sky{position:absolute;inset:0;z-index:-1;overflow:hidden}
@@ -99,7 +99,7 @@ h1 em{font-style:normal;padding-right:.04em;background:linear-gradient(95deg,#7a
 </div>
 </main>
 <div class="hand" id="hand" aria-hidden="true"><div class="rise"><div class="in" id="in" style="width:1368px;height:2012px">
-<img class="scr" id="scr" src="assets/screen-home-10m.webp" alt="" draggable="false">
+<img class="scr" id="scr" srcset="assets/screen-home-10m-sm.webp 440w, assets/screen-home-10m.webp 880w" sizes="(max-width:700px) 48vw, 17vw" src="assets/screen-home-10m.webp" alt="" draggable="false">
 <img class="pic" srcset="assets/hand-phone-sm.webp?2 766w, assets/hand-phone.webp?2 1368w" sizes="(max-width:700px) 250px, 1000px" src="assets/hand-phone.webp?2" alt="" draggable="false">
 </div></div></div>
 </div>
@@ -140,7 +140,7 @@ function place() {
   else { document.querySelector('h1').style.fontSize = ''; document.querySelector('.sub').style.fontSize = ''; }
   const a = document.querySelector('.acts'), top = a.offsetTop + a.offsetHeight + document.querySelector('.copy').offsetTop + (phone ? 28 : 40 * u);
   // the phone is as wide as in the reference; on a tall screen it grows so that the arm still reaches the bottom
-  const S = Math.max(phone ? W / 390 * .43 : .49 * u, (H - top) / 1830);
+  const S = Math.max(phone ? W / 390 * .35 : .37 * u, (H - top) / 1830);
   hand.style.transform = `translate(${W * .5 - 1368 * .5 * S - W / 2 - (phone ? 150 : 130) * S}px,${top}px) scale(${S})`;
 }
 // the phone turns a little after the pointer
