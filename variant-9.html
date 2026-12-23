@@ -31,14 +31,19 @@ body{background:#eef0f4;color:#0c111d;font-family:'Manrope',ui-sans-serif,system
 .logo{display:block;width:7.2em;height:auto}
 h1{margin:.62em 0 0;font-size:3.35em;line-height:1.16;font-weight:800;letter-spacing:-.025em}
 p{margin:1em 0 0;font-size:1.25em;line-height:1.45;color:#344054;text-wrap:balance}
+/* the line names the theme that is in colour now */
+.lines{display:grid;justify-items:center}
+.lines span{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(-.5em);transition:opacity .3s,transform .3s}
+.lines span.wait{transform:translateY(.5em);transition:none}
+.lines span.now{opacity:1;transform:none;transition:opacity .45s .12s,transform .45s .12s cubic-bezier(.2,.9,.25,1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .qr{display:flex;align-items:center;gap:.9em;margin-top:1.9em;padding:.75em 1.4em .75em .75em;border-radius:1.6em;background:#fff;box-shadow:0 14px 40px rgba(50,60,90,.12);text-align:left;font-size:max(14px,1em);line-height:1.4;font-weight:600}
 .code{width:4.75em;height:4.75em;padding:.25em}
 .code svg{display:block;width:100%;height:100%}
 .dl{display:none;align-items:center;justify-content:center;min-height:54px;margin-top:22px;padding:0 30px;border-radius:27px;background:#ff655b;color:#0c111d;font-size:16px;font-weight:800;text-decoration:none}
-#first.tall h1{font-size:2.05em}#first.tall p{font-size:1em;margin-top:.75em}#first.tall .logo{width:6.5em}
-#first.tall br.d{display:none}
+#first.tall h1{font-size:2.05em}#first.tall p{font-size:.95em;margin-top:.75em}#first.tall .logo{width:6.5em}
 @media (hover:none) and (pointer:coarse),(max-width:700px){.qr{display:none}.dl{display:inline-flex}}
-@media (prefers-reduced-motion:reduce){.t .b,.t .c{transition:none}}
+@media (prefers-reduced-motion:reduce){.t .b,.t .c,.lines span,.lines span.now{transition:none}}
 </style>
 </head>
 <body>
@@ -47,7 +52,15 @@ p{margin:1em 0 0;font-size:1.25em;line-height:1.45;color:#344054;text-wrap:balan
 <main class="copy">
 <img class="logo" src="assets/logo-hissa.svg" alt="hissa" width="132" height="32">
 <h1>Берите сейчас.<br>Платите с&nbsp;зарплаты.</h1>
-<p>Всё нужное — в&nbsp;рассрочку на&nbsp;три месяца.<br class="d"> Без переплаты у&nbsp;партнёров.</p>
+<p><span class="sr">Всё нужное — в&nbsp;рассрочку на&nbsp;три месяца.</span>
+<span class="lines" id="lines" aria-hidden="true">
+<span class="now">Всё для дома — в&nbsp;рассрочку на&nbsp;три месяца.</span>
+<span>Всё для кухни — в&nbsp;рассрочку на&nbsp;три месяца.</span>
+<span>Всё для детей — в&nbsp;рассрочку на&nbsp;три месяца.</span>
+<span>Всё для работы — в&nbsp;рассрочку на&nbsp;три месяца.</span>
+<span>Всё для дороги — в&nbsp;рассрочку на&nbsp;три месяца.</span>
+</span>
+Без переплаты у&nbsp;партнёров.</p>
 <div class="qr"><div class="code" id="qr"></div><span>Наведите камеру — и&nbsp;Hissa<br>уже в&nbsp;телефоне</span></div>
 <a class="dl" href="#" id="dl">Скачать Hissa</a>
 </main>
@@ -55,8 +68,17 @@ p{margin:1em 0 0;font-size:1.25em;line-height:1.45;color:#344054;text-wrap:balan
 <script src="assets/qrcode.js"></script>
 <script>
 /* How things get their colour:
-   every — a new one lights up; hold — how long it stays coloured (Infinity: everything stays coloured until the round ends) */
-const SET = { every: 1.5, hold: 3.1, parallax: 12 };
+   a whole theme lights up, thing after thing, and the line under the headline names it.
+   every — next theme; hold — how long a thing stays coloured; step — pause between things of one theme (seconds) */
+const SET = { every: 4, hold: 3, step: 0.16, parallax: 12 };
+// in the order of the lines under the headline
+const THEMES = [
+  ['sofa', 'armchair', 'tv', 'washer', 'vacuum'],      // дом
+  ['fridge', 'kettle', 'microwave'],                   // кухня
+  ['crib', 'stroller', 'backpack'],                    // дети
+  ['desk', 'laptop', 'phone'],                         // работа
+  ['bike', 'tyres', 'suitcase', 'shoes']               // дорога
+];
 
 // in cells: sprite width, height, object centre x, y, half height; then the same for its shadow (width, height, centre x, y)
 const DIM = {
@@ -86,9 +108,8 @@ const WIDE = { w: 1440, h: 900, items: {
   shoes: [1200, 392, 270], armchair: [1372, 420, 325], phone: [1318, 632, 300],
   desk: [100, 792, 365], tyres: [325, 790, 315], vacuum: [545, 802, 335], suitcase: [765, 802, 315], fridge: [975, 805, 350], microwave: [1205, 805, 320] } };
 const TALL = { w: 390, h: 844, items: {
-  sofa: [55, 55, 170], washer: [190, 62, 150], tv: [328, 66, 180], stroller: [42, 192, 155], laptop: [148, 190, 140], backpack: [246, 194, 130], fridge: [345, 204, 160],
-  shoes: [50, 622, 132], bike: [180, 628, 148], armchair: [330, 632, 155], desk: [58, 757, 170], vacuum: [195, 762, 150], crib: [328, 768, 160] } };
-const ORDER = ['tv', 'desk', 'washer', 'armchair', 'bike', 'fridge', 'sofa', 'phone', 'backpack', 'tyres', 'crib', 'kettle', 'microwave', 'laptop', 'suitcase', 'stroller', 'shoes', 'vacuum'];
+  sofa: [55, 55, 170], microwave: [190, 60, 150], tv: [328, 66, 180], stroller: [42, 192, 155], laptop: [148, 190, 140], backpack: [246, 194, 130], fridge: [345, 204, 160],
+  shoes: [50, 622, 132], bike: [180, 628, 148], armchair: [330, 632, 155], desk: [58, 757, 170], suitcase: [193, 765, 145], crib: [328, 768, 160] } };
 
 const first = document.getElementById('first'), scene = document.getElementById('scene');
 const mq = matchMedia('(prefers-reduced-motion: reduce)');
@@ -118,25 +139,34 @@ function place() {
   }
 }
 
-/* colour things one by one */
-let queue = [], timer = 0, offs = new Map(), hovered = null;
-const paint = (n, sec) => {
-  const el = els[n]; if (!el) return;
-  el.classList.add('on'); clearTimeout(offs.get(n));
-  if (sec !== Infinity) offs.set(n, setTimeout(() => { if (hovered !== n) el.classList.remove('on'); }, sec * 1000));
+/* a thing has colour while its theme is on or the cursor is over it */
+const lines = [...document.getElementById('lines').children], active = new Set();
+let theme = 0, timers = [], hovered = null;
+const update = n => els[n] && els[n].classList.toggle('on', active.has(n) || hovered === n);
+const later = (sec, f) => timers.push(setTimeout(f, sec * 1000));
+const say = k => {
+  if (lines[k].classList.contains('now')) return;
+  lines[k].classList.add('wait'); void lines[k].offsetWidth;                 // the new line always comes from below
+  lines.forEach((el, i) => { el.classList.remove('wait'); el.classList.toggle('now', i === k); });
 };
-function next() {
-  if (!queue.length) { if (SET.hold === Infinity) Object.values(els).forEach(e => e.classList.remove('on')); queue = ORDER.filter(n => els[n]); }
-  paint(queue.shift(), SET.hold);
-  timer = setTimeout(next, SET.every * 1000);
+function play() {
+  timers.forEach(clearTimeout); timers = [];
+  const things = THEMES[theme].filter(n => els[n]);
+  say(theme);
+  things.forEach((n, i) => {
+    later(i * SET.step, () => { active.add(n); update(n); });
+    later(i * SET.step + SET.hold, () => { active.delete(n); update(n); });
+  });
+  later(SET.every, () => { theme = (theme + 1) % THEMES.length; play(); });
 }
+function clear() { timers.forEach(clearTimeout); timers = []; [...active].forEach(n => { active.delete(n); update(n); }); }
 function restart() {
-  clearTimeout(timer); offs.forEach(clearTimeout); offs.clear(); queue = [];
-  if (mq.matches) ['tv', 'bike', 'armchair', 'desk'].forEach(n => paint(n, Infinity));
-  else timer = setTimeout(next, 700);
+  clear(); theme = 0; say(0);
+  if (mq.matches) THEMES[0].forEach(n => { active.add(n); update(n); });
+  else later(.7, play);
 }
-mq.addEventListener('change', () => { Object.values(els).forEach(e => e.classList.remove('on')); restart(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (!mq.matches) { clearTimeout(timer); timer = setTimeout(next, 400); } });
+mq.addEventListener('change', restart);
+document.addEventListener('visibilitychange', () => { if (mq.matches) return; clear(); if (!document.hidden) later(.4, play); });
 
 /* the thing under the cursor gets its colour too; the scene drifts slightly with the cursor */
 let tx = 0, ty = 0, px = 0, py = 0, raf = 0;
@@ -154,9 +184,9 @@ first.addEventListener('pointermove', e => {
     const [, , , , hh] = DIM[n], d = Math.hypot((x - px - (ix - L.w / 2) * S) / (c * S * .27), (y - py - (iy - L.h / 2) * S) / (c * S * hh));
     if (d < best) { best = d; hit = n; }
   }
-  if (hit !== hovered) { const old = hovered; hovered = hit; if (old) paint(old, .5); if (hit) paint(hit, Infinity); }
+  if (hit !== hovered) { const old = hovered; hovered = hit; if (old) update(old); if (hit) update(hit); }
 });
-first.addEventListener('pointerleave', () => { tx = ty = 0; if (!raf && !mq.matches) raf = requestAnimationFrame(drift); if (hovered) { const o = hovered; hovered = null; paint(o, .5); } });
+first.addEventListener('pointerleave', () => { tx = ty = 0; if (!raf && !mq.matches) raf = requestAnimationFrame(drift); if (hovered) { const o = hovered; hovered = null; update(o); } });
 
 { const q = qrcode(0, 'L'); q.addData('https://jatonazarov.github.io/hissa-demo/'); q.make();
   const n = q.getModuleCount(); let d = '';
