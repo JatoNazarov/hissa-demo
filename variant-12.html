@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hissa — вариант 12 «Карты переворачиваются»</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(assets/fonts/manrope-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(assets/fonts/manrope-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#f1f3f7;color:#0c111d;font-family:'Manrope',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid #ff655b;outline-offset:3px}
+#first{--k:1;position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#f1f3f7;font-size:calc(16px*var(--k))}
+
+/* the field of cards */
+.flow{position:absolute;inset:0}
+.cell{position:absolute;left:0;top:0;width:0;height:0}
+.cell>div{position:absolute;left:-222px;top:-140px;width:444px;height:280px;border-radius:30px;overflow:hidden}
+.cell .hole{background:#c9d0df}
+.cell .dark{background:#5c6888}
+.cell .edge{background:#d8453c}
+.cell .front{background:linear-gradient(120deg,#ff8a81,#ff655b 55%,#f4554b);color:#fff}
+.cell .back{background:#fff}
+.face>*{position:absolute}
+.face .l{right:30px;top:32px;width:132px;height:32px}
+.face .chip{left:32px;top:32px}
+.face .n{left:32px;bottom:30px;font-size:24px;line-height:1;font-weight:700;letter-spacing:.04em}
+.face .big{left:0;top:0}
+.face .lit{inset:0;background:#3a1622;opacity:0}
+.back .lit{background:#3b4668}
+.t,.sh{position:absolute;left:0;top:0;display:block;opacity:0;transform:scale(.3);transition:transform .22s ease-in,opacity .16s .05s}
+.up .t,.up .sh{opacity:1;transform:none;transition:transform .55s cubic-bezier(.25,1.45,.45,1),opacity .15s}
+
+.logo{position:absolute;z-index:3;left:7.5em;top:3em;width:8.25em;height:auto}
+.copy{position:absolute;z-index:3;left:7.5em;top:47%;transform:translateY(-50%)}
+/* sizes from the mock-up at 1440 px: 48/66, 20/27, 20/27 */
+h1{margin:0;font-size:3em;line-height:1.375;font-weight:800}
+p{margin:1.2em 0 0;font-size:1.25em;line-height:1.35;color:#344054}
+.qr{display:inline-flex;align-items:center;gap:.8em;margin-top:3.6em;padding:.8em 1.2em .8em .8em;border-radius:1.6em;background:#fff;font-size:1.25em;line-height:1.35;font-weight:600}
+.code{width:4em;height:4em;padding:.1em}
+.code svg{display:block;width:100%;height:100%}
+.dl{display:none;align-items:center;justify-content:center;min-height:54px;margin-top:22px;padding:0 30px;border-radius:27px;background:#ff655b;color:#0c111d;font-size:16px;font-weight:800;text-decoration:none}
+
+/* phone and portrait tablet: text on top, the stream under it */
+#first.tall .logo{left:1.5em;top:1.75em;width:6.5em}
+#first.tall .copy{left:1.5em;right:1.5em;top:6em;transform:none}
+#first.tall h1{font-size:1.58em;line-height:1.18;letter-spacing:-.02em}
+#first.tall p{font-size:1em;margin-top:.9em}
+#first.tall .qr{font-size:1em;margin-top:1.6em}
+#first.tall .flow{-webkit-mask-image:linear-gradient(180deg,transparent var(--top),#000 calc(var(--top) + 90px));mask-image:linear-gradient(180deg,transparent var(--top),#000 calc(var(--top) + 90px))}
+@media (hover:none) and (pointer:coarse),(max-width:700px){.qr{display:none}.dl{display:inline-flex}}
+@media (prefers-reduced-motion:reduce){.t,.sh{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="first">
+<div class="flow" id="flow" aria-hidden="true"></div>
+<img class="logo" src="assets/logo-hissa.svg" alt="hissa" width="132" height="32">
+<main class="copy" id="copy">
+<h1>Карта, которая не&nbsp;торопит.<br>Платите, когда удобно.</h1>
+<p>Покупка сегодня, платёж — с&nbsp;зарплаты.<br>Три месяца без переплаты у&nbsp;партнёров, и&nbsp;ничего не&nbsp;нужно помнить.</p>
+<div class="qr"><div class="code" id="qr"></div><span>Наведите камеру — и&nbsp;Hissa<br>уже в&nbsp;телефоне</span></div>
+<a class="dl" href="#" id="dl">Скачать Hissa</a>
+</main>
+</div>
+<script src="assets/qrcode.js"></script>
+<script>
+/* Hissa cards lie on the floor in the order of the mock-up. In a wave some of them turn over, and a thing stands on the back.
+   Seconds: first — pause before the first wave, every — from wave to wave, flip — half a turn, wave — delay between neighbours */
+const SET = { first: .7, every: 5, flip: 1.15, wave: .16 };
+// cells of the mock-up, [row, column]; what stands on the card in each wave. The top row is cut by the screen, so there cards only make a full turn
+const A = '0,0', B = '0,1', D = '1,0', E = '1,1', F = '2,0', G = '2,1', H = '3,0', TURN = 'turn';
+const WAVES = [
+  { [B]: TURN, [D]: 'sofa', [G]: 'washer', [H]: 'armchair' },
+  { [A]: TURN, [D]: 'kettle', [E]: 'fridge', [F]: 'microwave' },
+  { [B]: TURN, [E]: 'stroller', [G]: 'backpack', [H]: 'crib' },
+  { [A]: TURN, [D]: 'desk', [E]: 'phone', [F]: 'laptop' },
+  { [B]: TURN, [F]: 'suitcase', [G]: 'tyres', [H]: 'bike' }
+];
+const DIM = {
+  armchair: [0.5048, 0.6663, 0.2524, 0.3337, 0.3325, 0.8278, 0.2625, 0.598, -0.0831],
+  backpack: [0.4952, 0.5962, 0.2482, 0.2981, 0.2981, 0.7067, 0.2767, 0.5, -0.076],
+  bike: [0.6105, 0.5867, 0.3052, 0.2933, 0.2922, 0.8622, 0.4133, 0.5914, 0.095],
+  crib: [0.6603, 0.715, 0.3296, 0.3575, 0.3575, 0.8266, 0.5036, 0.5113, 0.1188],
+  desk: [0.576, 0.5891, 0.288, 0.2951, 0.2939, 0.6627, 0.3314, 0.554, 0.0089],
+  fridge: [0.3729, 0.7387, 0.1865, 0.3694, 0.3694, 0.633, 0.2518, 0.62, -0.1283],
+  kettle: [0.4109, 0.5143, 0.2055, 0.2577, 0.2565, 0.5713, 0.2197, 0.443, -0.0689],
+  laptop: [0.6686, 0.6651, 0.3343, 0.3325, 0.3314, 0.3135, 0.1639, 0.5778, -0.0166],
+  microwave: [0.595, 0.538, 0.2981, 0.269, 0.269, 0.8195, 0.2957, 0.5677, 0.0006],
+  phone: [0.7304, 0.4145, 0.3658, 0.2067, 0.2067, 0.6295, 0.2838, 0.4204, 0.0368],
+  shoes: [0.6247, 0.4929, 0.3124, 0.2458, 0.2458, 0.7138, 0.2672, 0.4264, -0.0071],
+  sofa: [0.7363, 0.6295, 0.3682, 0.3147, 0.3147, 0.9026, 0.2874, 0.5855, -0.0333],
+  stroller: [0.4917, 0.6841, 0.2452, 0.342, 0.3409, 0.7708, 0.2815, 0.5481, -0.0701],
+  suitcase: [0.3504, 0.7007, 0.1758, 0.351, 0.3498, 0.7221, 0.1876, 0.5867, -0.1882],
+  tv: [0.6449, 0.7363, 0.3224, 0.3682, 0.3682, 0.8337, 0.323, 0.5909, -0.0689],
+  tyres: [0.3884, 0.6615, 0.1942, 0.3308, 0.3296, 0.6283, 0.2245, 0.6027, -0.1277],
+  vacuum: [0.5784, 0.7078, 0.2886, 0.3539, 0.3539, 0.6615, 0.2874, 0.4941, -0.0689],
+  washer: [0.4501, 0.6306, 0.2257, 0.3153, 0.3153, 0.5677, 0.2577, 0.5926, -0.0624]
+};
+const SCALE = { kettle: .8, shoes: .88, backpack: .88, microwave: .9, laptop: .94, phone: .94, fridge: 1.1 };
+// the mock-up, 1280×930: centre of the first card, step to the next column and to the next row
+const MAP = { w: 1280, h: 930, x: 800, y: 122, col: [231, -34], row: [79, 215] };
+const THING = 166, CARD_H = 140, THICK = 5;
+
+const $ = id => document.getElementById(id), first = $('first'), flow = $('flow');
+const mq = matchMedia('(prefers-reduced-motion: reduce)');
+const FRONT = `<svg class="big" width="444" height="280" viewBox="0 0 444 280" fill="#fff"><path opacity=".1" d="M184 40h24a100 100 0 0 1 0 200h-24z"/><path opacity=".14" d="M270 40h24a100 100 0 0 1 0 200h-24z"/></svg><svg class="chip" width="60" height="47" viewBox="0 0 46 36"><rect width="46" height="36" rx="8" fill="#f3d9a4"/><path d="M0 12h15v12H0M46 12H31v12h15M15 0v36M31 0v36M15 18h16" fill="none" stroke="#b98d44" stroke-width="1.3"/></svg><img class="l" src="assets/logo-hissa-white.svg" alt=""><span class="n">•• 1407</span><i class="lit"></i>`;
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+const cells = new Map();
+let G0 = {}, time = 0, wave = -1, last = 0, raf = 0;
+
+function cell(r, c) {
+  const el = document.createElement('div'); el.className = 'cell';
+  el.innerHTML = `<div class="hole"></div><div class="dark"></div><div class="edge"></div><div class="edge"></div><div class="edge"></div><div class="face back"><i class="lit"></i></div><div class="face front">${FRONT}</div>`;
+  flow.append(el);
+  const [hole, dark, e1, e2, e3, back, front] = el.children, sh = new Image(), t = new Image();
+  sh.className = 'sh'; t.className = 't'; sh.alt = t.alt = ''; el.append(sh, t);
+  return { el, hole, dark, edges: [e1, e2, e3], back, front, bl: back.lastElementChild, fl: front.lastElementChild, sh, t, r, c, x: MAP.x + r * MAP.row[0] + c * MAP.col[0], y: MAP.y + r * MAP.row[1] + c * MAP.col[1], from: 0, to: 0, start: 0, dur: 0, thing: null, next: null, pose: null };
+}
+function dress(q, n) {                                              // put another thing on the back
+  q.thing = n; if (!n) return;
+  q.sh.src = `assets/things/${n}-s.webp?2`; q.t.src = `assets/things/${n}-c.webp`; size(q);
+}
+function size(q) {
+  if (!q.thing) return;
+  const [w, h, ox, oy, , sw, shh, sx, sy] = DIM[q.thing], k = Math.min(THING / w, THING / h) * (SCALE[q.thing] || 1) * G0.S, up = (w * .27 - h / 2) * k;
+  const set = (el, ww, hh, x, y) => { el.style.width = ww * k + 'px'; el.style.height = hh * k + 'px'; el.style.left = -x * k + 'px'; el.style.top = up - y * k + 'px'; el.style.transformOrigin = `${x * k}px ${y * k - up}px`; };
+  set(q.t, w, h, ox, oy); set(q.sh, sw, shh, sx, sy);
+}
+function place() {
+  const W = first.clientWidth, Hh = first.clientHeight, tall = W / Hh < .9;
+  first.classList.toggle('tall', tall);
+  let S, ox, oy, cols;
+  if (tall) {
+    first.style.setProperty('--k', Math.min(1.7, W / 385));
+    const top = $('copy').offsetTop + $('copy').offsetHeight + 4;
+    first.style.setProperty('--top', top + 'px');
+    S = Math.max(W / 600, (Hh - top) / 900); ox = W / 2 - 985 * S; oy = (top + Hh) / 2 - 372 * S; cols = [-4, 4];
+  } else {
+    S = Math.min(W / MAP.w, Hh / 800);
+    first.style.setProperty('--k', Math.min(1.5, Math.max(.68, S * MAP.w / 1440)));
+    ox = W - MAP.w * S; oy = Hh / 2 - MAP.h / 2 * S; cols = [0, 3];
+  }
+  G0 = { S, ox, oy };
+  const seen = new Set();
+  for (let r = -3; r <= 8; r++) for (let c = cols[0]; c <= cols[1]; c++) {
+    const x = (MAP.x + r * MAP.row[0] + c * MAP.col[0]) * S + ox, y = (MAP.y + r * MAP.row[1] + c * MAP.col[1]) * S + oy;
+    if (x < -160 * S || x > W + 160 * S || y < -95 * S || y > Hh + 95 * S) continue;
+    const id = r + ',' + c; seen.add(id);
+    if (!cells.has(id)) cells.set(id, cell(r, c));
+    const q = cells.get(id); q.el.style.transform = `translate(${x}px,${y}px)`; q.el.style.zIndex = 10 + Math.round(q.y / 4) + 200; q.pose = null; size(q);
+  }
+  for (const [id, q] of cells) q.el.style.display = seen.has(id) ? '' : 'none';
+  draw();
+}
+/* A turn about the long side of the card, drawn as an isometric projection: the long side goes right and down, the short one left and down.
+   a — angle; the far edge rises first, the near edge stays on the floor */
+function pose(q, a) {
+  if (q.pose === a) return; q.pose = a;
+  const k = G0.S / 2, c = Math.cos(a), s = Math.sin(a), lift = Math.abs(s) * CARD_H / 2 * G0.S + THICK * G0.S;
+  const vx = -.866 * c, vy = .5 * c + s, U = [.866 * k, .5 * k], nx = -.866 * s, ny = .5 * s - c;   // v — short side, n — thickness, both on the screen
+  const at = (el, sign, d) => { el.style.transform = `matrix(${U[0]},${U[1]},${(sign * vx * k).toFixed(4)},${(sign * vy * k).toFixed(4)},${(nx * d * G0.S).toFixed(2)},${(ny * d * G0.S - lift).toFixed(2)})`; };
+  q.hole.style.transform = `matrix(${U[0]},${U[1]},${-U[0]},${U[1]},0,0)`;
+  // shadow on the floor: under the card and a little to the left, longer while the card stands
+  q.dark.style.transform = `matrix(${U[0]},${U[1]},${(-.866 * k * Math.max(Math.abs(c), .06)).toFixed(4)},${(.5 * k * Math.max(Math.abs(c), .06)).toFixed(4)},${(-(8 + 34 * Math.abs(s)) * G0.S).toFixed(2)},${(-2 * G0.S).toFixed(2)})`;
+  q.dark.style.opacity = .5;
+  at(q.edges[0], 1, THICK * .25); at(q.edges[1], 1, 0); at(q.edges[2], 1, -THICK * .25);
+  at(q.front, 1, THICK / 2); at(q.back, -1, -THICK / 2);
+  const face = c + s;                                                // more than zero — the front looks at us
+  q.front.style.visibility = face > 0 ? '' : 'hidden'; q.back.style.visibility = face > 0 ? 'hidden' : '';
+  const shade = Math.max(0, 1 - Math.abs(face)); q.fl.style.opacity = (shade * .42).toFixed(3); q.bl.style.opacity = (shade * .3).toFixed(3);
+}
+function draw() {
+  for (const q of cells.values()) {
+    const p = q.dur ? Math.min(1, Math.max(0, (time - q.start) / q.dur)) : 1;
+    const turn = q.from + (q.to - q.from) * ease(p);                 // in half-turns
+    if (p > 0 && p < .6 && q.el.classList.contains('up')) q.el.classList.remove('up');
+    if (q.next !== undefined && q.next !== q.thing && (q.to - q.from < 2 ? p > 0 && !q.thing || p === 1 : Math.abs(turn - q.from - 1) < .15 || p === 1)) dress(q, q.next);
+    if (p > .8 && q.to % 2 && q.thing) q.el.classList.add('up');
+    pose(q, (turn % 2) * Math.PI);
+    if (p === 1 && q.dur) { q.from = q.to = q.to % 2; q.dur = 0; }
+  }
+}
+function go(k, now) {
+  const set = WAVES[k];
+  for (const [id, q] of cells) {
+    const spin = set[id] === TURN, n = spin ? null : set[id] || null, open = q.to % 2;
+    if (!n && !open && !spin || spin && now) continue;
+    const half = spin || n && open ? 2 : 1;
+    q.from = open; q.to = open + half; q.next = n; q.dur = now ? 0 : SET.flip * (half === 2 ? 1.6 : 1);
+    q.start = time + (q.r + (2 - q.c)) * SET.wave + (open ? .12 : .3);
+    if (open) q.el.classList.remove('up');
+    if (now) { q.from = q.to = n ? 1 : 0; }
+  }
+}
+function tick(t) {
+  time += Math.min(.05, (t - (last || t)) / 1000); last = t;
+  const w = Math.floor((time - SET.first) / SET.every);
+  if (w > wave) { wave = w; go(w % WAVES.length); }
+  draw(); raf = requestAnimationFrame(tick);
+}
+function start() { cancelAnimationFrame(raf); last = 0; if (mq.matches) { go(0, true); draw(); } else raf = requestAnimationFrame(tick); }
+mq.addEventListener('change', start);
+WAVES.forEach(w => Object.values(w).forEach(n => { if (n === TURN) return; new Image().src = `assets/things/${n}-c.webp`; new Image().src = `assets/things/${n}-s.webp?2`; }));
+
+{ const q = qrcode(0, 'L'); q.addData('https://jatonazarov.github.io/hissa-demo/'); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+  document.getElementById('qr').innerHTML = `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR-код для скачивания Hissa"><path d="${d}" fill="#0c111d"/></svg>`; }
+document.getElementById('dl').addEventListener('click', e => { e.preventDefault(); e.currentTarget.textContent = 'Скоро в App Store и Google Play'; });
+new ResizeObserver(place).observe(first);
+document.fonts.ready.then(place);
+place(); start();
+</script>
+</body>
+</html>
