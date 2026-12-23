@@ -19,8 +19,6 @@ body{background:#eef0f4;color:#0c111d;font-family:'Manrope',ui-sans-serif,system
 :focus-visible{outline:3px solid #ff655b;outline-offset:3px}
 #first{--s:1;position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;display:grid;place-items:center;background:#eef0f4}
 .scene{position:absolute;left:50%;top:50%;width:0;height:0;will-change:transform}
-/* soft light under the text: things fade out towards the centre */
-.light{position:absolute;left:50%;top:50%;width:calc(980px*var(--s));height:calc(580px*var(--s));transform:translate(-50%,-50%);background:radial-gradient(closest-side,#f6f7f9 52%,rgba(244,245,248,.75) 72%,rgba(238,240,244,0));pointer-events:none}
 .t{position:absolute;pointer-events:none}
 .t .b{position:absolute;inset:0;transition:transform .9s cubic-bezier(.2,.9,.25,1)}
 .sh{position:absolute;z-index:0;pointer-events:none}
@@ -38,7 +36,6 @@ p{margin:1em 0 0;font-size:1.25em;line-height:1.45;color:#344054;text-wrap:balan
 .code svg{display:block;width:100%;height:100%}
 .dl{display:none;align-items:center;justify-content:center;min-height:54px;margin-top:22px;padding:0 30px;border-radius:27px;background:#ff655b;color:#0c111d;font-size:16px;font-weight:800;text-decoration:none}
 #first.tall h1{font-size:2.05em}#first.tall p{font-size:1em;margin-top:.75em}#first.tall .logo{width:6.5em}
-#first.tall .light{width:calc(520px*var(--s));height:calc(430px*var(--s))}
 #first.tall br.d{display:none}
 @media (hover:none) and (pointer:coarse),(max-width:700px){.qr{display:none}.dl{display:inline-flex}}
 @media (prefers-reduced-motion:reduce){.t .b,.t .c{transition:none}}
@@ -47,7 +44,6 @@ p{margin:1em 0 0;font-size:1.25em;line-height:1.45;color:#344054;text-wrap:balan
 <body>
 <div id="first">
 <div class="scene" id="scene" aria-hidden="true"></div>
-<div class="light"></div>
 <main class="copy">
 <img class="logo" src="assets/logo-hissa.svg" alt="hissa" width="132" height="32">
 <h1>Берите сейчас.<br>Платите с&nbsp;зарплаты.</h1>
@@ -64,34 +60,34 @@ const SET = { every: 1.5, hold: 3.1, parallax: 12 };
 
 // in cells: sprite width, height, object centre x, y, half height; then the same for its shadow (width, height, centre x, y)
 const DIM = {
-  armchair: [0.5048, 0.6663, 0.2524, 0.3337, 0.3325, 0.6948, 0.2933, 0.4471, -0.0487],
-  backpack: [0.4952, 0.5962, 0.2482, 0.2981, 0.2981, 0.6508, 0.2791, 0.4418, -0.0736],
-  bike: [0.6105, 0.5867, 0.3052, 0.2933, 0.2922, 0.7637, 0.4145, 0.4929, 0.0962],
-  crib: [0.6603, 0.715, 0.3296, 0.3575, 0.3575, 0.7874, 0.5297, 0.4709, 0.1449],
-  desk: [0.576, 0.5891, 0.288, 0.2951, 0.2939, 0.7257, 0.3337, 0.4852, 0.0113],
-  fridge: [0.3729, 0.7387, 0.1865, 0.3694, 0.3694, 0.4739, 0.247, 0.4596, -0.133],
-  kettle: [0.4109, 0.5143, 0.2055, 0.2577, 0.2565, 0.5641, 0.2209, 0.4335, -0.0677],
-  laptop: [0.6686, 0.6651, 0.3343, 0.3325, 0.3314, 0.2138, 0.1675, 0.4768, -0.0143],
-  microwave: [0.595, 0.538, 0.2981, 0.269, 0.269, 0.7292, 0.3088, 0.4572, 0.003],
-  phone: [0.7304, 0.4145, 0.3658, 0.2067, 0.2067, 0.6318, 0.2838, 0.4204, 0.0368],
-  shoes: [0.6247, 0.519, 0.3124, 0.2595, 0.2595, 0.7257, 0.266, 0.424, 0.016],
-  sofa: [0.7363, 0.6295, 0.3682, 0.3147, 0.3147, 0.7838, 0.3943, 0.4656, 0.0736],
-  stroller: [0.4917, 0.6841, 0.2452, 0.342, 0.3409, 0.7043, 0.2767, 0.4792, -0.0748],
-  suitcase: [0.3504, 0.7007, 0.1758, 0.351, 0.3498, 0.6045, 0.1888, 0.4656, -0.1847],
-  tv: [0.6449, 0.7363, 0.3224, 0.3682, 0.3682, 0.7268, 0.3254, 0.465, -0.0665],
-  tyres: [0.3884, 0.6615, 0.1942, 0.3308, 0.3296, 0.6615, 0.2268, 0.459, -0.1253],
-  vacuum: [0.5784, 0.7078, 0.2886, 0.3539, 0.3539, 0.6342, 0.2898, 0.4513, -0.0665],
-  washer: [0.4501, 0.6306, 0.2257, 0.3153, 0.3153, 0.4466, 0.2589, 0.4703, -0.0612]
+  armchair: [0.5048, 0.6663, 0.2524, 0.3337, 0.3325, 0.6651, 0.2542, 0.4341, -0.0843],
+  backpack: [0.4952, 0.5962, 0.2482, 0.2981, 0.2981, 0.639, 0.2767, 0.4311, -0.0748],
+  bike: [0.6105, 0.5867, 0.3052, 0.2933, 0.2922, 0.7518, 0.4133, 0.481, 0.095],
+  crib: [0.6603, 0.715, 0.3296, 0.3575, 0.3575, 0.7732, 0.5024, 0.4578, 0.12],
+  desk: [0.576, 0.5891, 0.288, 0.2951, 0.2939, 0.5831, 0.3302, 0.4745, 0.0089],
+  fridge: [0.3729, 0.7387, 0.1865, 0.3694, 0.3694, 0.4596, 0.2435, 0.4477, -0.1366],
+  kettle: [0.4109, 0.5143, 0.2055, 0.2577, 0.2565, 0.5606, 0.2185, 0.4311, -0.0701],
+  laptop: [0.6686, 0.6651, 0.3343, 0.3325, 0.3314, 0.2043, 0.1639, 0.4673, -0.0166],
+  microwave: [0.595, 0.538, 0.2981, 0.269, 0.269, 0.7007, 0.2957, 0.4442, 0.0006],
+  phone: [0.7304, 0.4145, 0.3658, 0.2067, 0.2067, 0.6295, 0.2838, 0.4192, 0.0368],
+  shoes: [0.6247, 0.4929, 0.3124, 0.2458, 0.2458, 0.709, 0.2672, 0.4216, -0.0071],
+  sofa: [0.7363, 0.6295, 0.3682, 0.3147, 0.3147, 0.772, 0.2862, 0.4549, -0.0344],
+  stroller: [0.4917, 0.6841, 0.2452, 0.342, 0.3409, 0.69, 0.272, 0.4673, -0.0796],
+  suitcase: [0.3504, 0.7007, 0.1758, 0.351, 0.3498, 0.5879, 0.1841, 0.4525, -0.1871],
+  tv: [0.6449, 0.7363, 0.3224, 0.3682, 0.3682, 0.6971, 0.3242, 0.4531, -0.0677],
+  tyres: [0.3884, 0.6615, 0.1942, 0.3308, 0.3296, 0.4727, 0.2221, 0.446, -0.1265],
+  vacuum: [0.5784, 0.7078, 0.2886, 0.3539, 0.3539, 0.6105, 0.2886, 0.4382, -0.0677],
+  washer: [0.4501, 0.6306, 0.2257, 0.3153, 0.3153, 0.4347, 0.2577, 0.4596, -0.0624]
 };
 // [x, y, cell] on a 1440×900 and a 390×844 stage; the stage covers the screen from its centre
 const WIDE = { w: 1440, h: 900, items: {
-  sofa: [115, 95, 420], washer: [365, 105, 360], laptop: [590, 80, 350], backpack: [805, 95, 330], crib: [1040, 95, 380], tv: [1320, 120, 460],
-  stroller: [85, 385, 370], bike: [285, 380, 350], kettle: [210, 590, 300],
-  shoes: [1160, 400, 320], armchair: [1370, 420, 380], phone: [1340, 640, 360],
-  desk: [95, 790, 430], tyres: [335, 785, 370], vacuum: [560, 795, 390], suitcase: [780, 795, 370], fridge: [985, 815, 430], microwave: [1220, 800, 380] } };
+  sofa: [115, 108, 365], washer: [350, 112, 310], laptop: [572, 92, 300], backpack: [795, 100, 285], crib: [1030, 106, 325], tv: [1300, 130, 390],
+  stroller: [82, 385, 320], bike: [262, 372, 295], kettle: [180, 590, 255],
+  shoes: [1200, 392, 270], armchair: [1372, 420, 325], phone: [1318, 632, 300],
+  desk: [100, 792, 365], tyres: [325, 790, 315], vacuum: [545, 802, 335], suitcase: [765, 802, 315], fridge: [975, 805, 350], microwave: [1205, 805, 320] } };
 const TALL = { w: 390, h: 844, items: {
-  sofa: [55, 50, 190], washer: [190, 60, 170], tv: [330, 65, 205], stroller: [40, 200, 180], laptop: [150, 195, 160], backpack: [250, 200, 150], fridge: [350, 215, 190],
-  shoes: [50, 600, 150], bike: [175, 610, 170], armchair: [330, 610, 180], desk: [55, 745, 195], vacuum: [195, 750, 170], crib: [330, 760, 185] } };
+  sofa: [55, 55, 170], washer: [190, 62, 150], tv: [328, 66, 180], stroller: [42, 192, 155], laptop: [148, 190, 140], backpack: [246, 194, 130], fridge: [345, 204, 160],
+  shoes: [50, 622, 132], bike: [180, 628, 148], armchair: [330, 632, 155], desk: [58, 757, 170], vacuum: [195, 762, 150], crib: [328, 768, 160] } };
 const ORDER = ['tv', 'desk', 'washer', 'armchair', 'bike', 'fridge', 'sofa', 'phone', 'backpack', 'tyres', 'crib', 'kettle', 'microwave', 'laptop', 'suitcase', 'stroller', 'shoes', 'vacuum'];
 
 const first = document.getElementById('first'), scene = document.getElementById('scene');
