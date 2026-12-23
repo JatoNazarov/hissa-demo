@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hissa — вариант 5 «Как это работает»</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(assets/fonts/manrope-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(assets/fonts/manrope-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--text:#0c111d;--text2:#344054;--text3:#667085;--brand:#ff655b;--green:#17b26a;--font:'Manrope',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--pad:clamp(20px,5.5vw,80px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#f3f4f6;color:var(--text);font-family:var(--font);font-weight:500;-webkit-font-smoothing:antialiased}
+
+#first{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;
+  background:radial-gradient(60% 70% at 78% 60%,rgba(255,140,130,.28),transparent 70%),linear-gradient(180deg,#f3f4f7,#f6f0f1)}
+.hdr{display:flex;align-items:center;justify-content:space-between;max-width:1440px;width:100%;margin:0 auto;padding:24px var(--pad) 0}
+.hdr img{height:32px;width:auto}
+.tag{font-size:12px;font-weight:700;color:var(--text3);background:rgba(255,255,255,.8);padding:7px 12px;border-radius:999px}
+.grid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(32px,5vw,96px);max-width:1440px;width:100%;margin:0 auto;padding:16px var(--pad) 24px}
+
+.copy h1{margin:0;font-weight:800;font-size:clamp(34px,3.6vw,56px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.copy .sub{max-width:560px;margin:18px 0 0;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--text2);text-wrap:pretty}
+
+.steps{list-style:none;margin:clamp(24px,4vh,40px) 0 0;padding:0;display:grid;gap:6px;max-width:520px}
+.steps li{position:relative;display:grid;grid-template-columns:36px 1fr;gap:0 14px;padding:12px 14px;border-radius:18px;cursor:pointer;transition:background .3s}
+.steps li:hover{background:rgba(255,255,255,.5)}
+.steps li.on{background:rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(60,20,30,.06)}
+.steps .n{grid-row:span 2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:rgba(12,17,29,.06);color:var(--text3);transition:.3s}
+.steps li.on .n{background:var(--brand);color:#fff}
+.steps li.done .n{background:rgba(255,101,91,.14);color:var(--brand)}
+.steps b{font-weight:800;font-size:17px;line-height:1.3;align-self:end}
+.steps span{font-size:14px;line-height:1.4;color:var(--text3)}
+.steps i{position:absolute;left:64px;right:16px;bottom:6px;height:2px;border-radius:2px;background:rgba(12,17,29,.06);overflow:hidden;opacity:0;transition:opacity .3s}
+.steps li.on i{opacity:1}
+.steps i::after{content:'';position:absolute;inset:0;background:var(--brand);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.dots{display:none}
+
+.qr{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(18px,3vh,28px);padding:10px 18px 10px 10px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid rgba(12,17,29,.06)}
+.qr .code{width:60px;height:60px;border-radius:12px;background:#fff;padding:6px}
+.qr .code svg{display:block;width:100%;height:100%}
+.qr span{font-weight:600;font-size:14px;line-height:1.35;max-width:210px}
+.dl{display:none;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:26px;background:var(--brand);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 10px 26px rgba(255,101,91,.28)}
+
+/* ---------- phone ---------- */
+.phone{position:relative;height:min(calc(100svh - 120px),780px);min-height:520px;aspect-ratio:430/902;padding:3.5%;border-radius:15.5%/7.4%;
+  background:linear-gradient(145deg,#d9d9de 0%,#8d8e96 18%,#2b2c31 40%,#15161a 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35),0 50px 90px rgba(60,20,30,.22),0 14px 28px rgba(60,20,30,.12)}
+.phone .glass{position:relative;width:100%;height:100%;border-radius:12.5%/5.8%;overflow:hidden;background:#f2f4f7}
+.scr{text-align:left;position:absolute;left:0;top:0;width:402px;height:874px;transform-origin:0 0;transform:scale(var(--s,1));font-family:var(--font);color:#0c111d;overflow:hidden}
+.phone:hover{cursor:default}
+.paused-note{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);font-size:12px;font-weight:600;color:var(--text3);opacity:0;transition:opacity .2s;white-space:nowrap}
+.phone:hover .paused-note{opacity:1}
+
+/* screens share 402×874 coordinates from Figma */
+.s{position:absolute;inset:0}
+.ab{position:absolute}
+.sb{transition:color .3s;position:absolute;left:0;right:0;top:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 32px 0 44px;font-weight:700;font-size:17px;z-index:5}
+.sb .isl{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000}
+.sb svg{display:block}
+.navb{position:absolute;top:68px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff}
+.pill{position:absolute;top:68px;left:50%;transform:translateX(-50%);height:44px;padding:0 18px;border-radius:22px;display:flex;align-items:center;font-weight:700;font-size:16px;background:#fff;white-space:nowrap}
+.card{position:absolute;left:20px;right:20px;background:#fff;border-radius:22px}
+.btn{position:absolute;left:20px;right:20px;height:56px;border-radius:28px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;background:var(--brand)}
+.muted{color:#667085}
+.seg{display:flex;gap:4px}.seg u{flex:1;height:3px;border-radius:2px;background:#e4e7ec;text-decoration:none}
+
+/* S1 scanner */
+#s1{background:radial-gradient(70% 55% at 45% 55%,#5a4a3c,#2a2019 60%,#15100c);color:#fff}
+#s1 .navb,#s1 .pill{background:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(8px)}
+#s1 .hint{position:absolute;left:0;right:0;top:150px;text-align:center;font-weight:700;font-size:16px}
+.stand{position:absolute;left:44px;top:236px;width:300px;height:420px;border-radius:26px;background:linear-gradient(160deg,#2a56b8,#163a8c);transform:rotate(-3deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.stand .t1{position:absolute;left:26px;top:28px;font-weight:800;font-size:30px;letter-spacing:.02em;color:rgba(255,255,255,.95)}
+.stand .t2{position:absolute;left:26px;top:72px;font-weight:600;font-size:17px;color:rgba(255,255,255,.8)}
+.stand .q{position:absolute;left:44px;top:132px;width:212px;height:212px;border-radius:24px;background:#fff;padding:18px}
+.stand .q svg{width:100%;height:100%;display:block}
+.brk{position:absolute;left:62px;top:344px;width:270px;height:270px}
+.brk b{position:absolute;width:62px;height:62px;border:5px solid var(--brand)}
+.brk b:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:26px}
+.brk b:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:26px}
+.brk b:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:26px}
+.brk b:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:26px}
+.scanline{position:absolute;left:72px;width:250px;top:360px;height:2px;background:linear-gradient(90deg,transparent,#ff8a82,transparent);box-shadow:0 0 14px #ff655b}
+
+/* S2 checkout */
+#s2{background:#f2f4f7}
+.merch{position:absolute;left:20px;top:132px;display:flex;align-items:center;gap:14px}
+.logo56{width:56px;height:56px;border-radius:16px;background:#fff;display:grid;place-items:center;position:relative}
+.logo56 img{width:34px;height:auto}
+.logo56 .star{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--brand);border:2px solid #fff;display:grid;place-items:center}
+.merch b{display:block;font-size:20px;font-weight:800}
+.merch span{display:block;font-size:13px;margin-top:4px}
+.row{display:flex;align-items:center;justify-content:space-between}
+.inst{position:absolute;left:20px;right:20px;top:288px;height:198px;border-radius:22px;background:#fff;border:1.5px solid #ffb2ad;padding:18px 16px}
+.radio{width:20px;height:20px;border-radius:50%;background:var(--brand);display:grid;place-items:center;flex:none}
+.radio.off{background:#fff;border:1.5px solid #98a2b3}
+.chips{display:flex;gap:8px;margin-top:16px}
+.chip{flex:1;height:44px;border-radius:22px;border:1.5px solid #e4e7ec;display:grid;place-items:center;font-weight:700;font-size:15px;background:#fff}
+.chip.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+.badge{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;background:#e7f7ef;color:#079455;font-weight:700;font-size:14px}
+.under{position:absolute;left:20px;right:20px;top:474px;height:44px;border-radius:0 0 22px 22px;background:#e4e7ec;display:grid;place-items:end center;padding-bottom:8px;font-size:12px;font-weight:600;color:#475467;z-index:0}
+.bottom{position:absolute;left:0;right:0;top:684px;bottom:0;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -8px 24px rgba(16,24,40,.05)}
+.tgl{width:50px;height:30px;border-radius:15px;background:#e4e7ec;position:relative}.tgl::after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+
+/* S3 confirm overlay */
+#s3{background:rgba(242,244,247,.0)}
+.fid{position:absolute;left:121px;top:300px;width:160px;height:160px;border-radius:32px;background:rgba(40,42,48,.92);display:grid;place-items:center;color:#fff}
+.fid .lbl{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:16px;font-weight:600}
+.fid svg{position:absolute;left:44px;top:30px;width:72px;height:72px}
+
+/* S4 success + S5 schedule */
+#s4{background:linear-gradient(180deg,#dff1ea 0%,#eef3f1 36%,#f2f4f7 60%)}
+.okl{position:absolute;left:161px;top:78px;width:80px;height:80px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.okl img{width:46px}
+.okl .ck{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:var(--green);border:3px solid #fff;display:grid;place-items:center}
+.ctr{position:absolute;left:0;right:0;text-align:center}
+.dim{position:absolute;inset:0;background:rgba(16,24,40,.35)}
+.sheet{position:absolute;left:0;right:0;top:390px;bottom:0;background:#fff;border-radius:32px 32px 0 0;padding:24px 20px}
+.pr{position:absolute;left:20px;right:20px;height:62px;display:flex;align-items:center;border-bottom:1px solid #f2f4f7}
+.pr .dot{width:22px;flex:none;display:grid;place-items:center;position:relative}
+.pr .dot::before{content:'';width:8px;height:8px;border-radius:50%;background:#d0d5dd}
+.pr .dot .okc{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--green);display:grid;place-items:center;opacity:0;transform:scale(.4)}
+.pr .d{flex:1;padding-left:12px}.pr .d b{display:block;font-size:15px;font-weight:700}.pr .d span{display:block;font-size:12px;margin-top:2px}
+.pr .a{font-weight:700;font-size:16px}
+.push{position:absolute;left:12px;right:12px;top:10px;padding:14px 16px;border-radius:24px;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 14px 34px rgba(16,24,40,.18);display:flex;gap:12px;z-index:9}
+.push .ic{width:40px;height:40px;border-radius:10px;background:var(--brand);display:grid;place-items:center;flex:none}
+.push .ic img{width:30px}
+.push small{display:block;font-size:12px;font-weight:700;color:#667085;letter-spacing:.03em}
+.push b{display:block;font-size:15px;margin-top:2px}
+.push span{display:block;font-size:14px;line-height:1.35;margin-top:1px;color:#344054}
+.tap{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(12,17,29,.18);border:2px solid rgba(255,255,255,.9);opacity:0;z-index:20;pointer-events:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .grid{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px;padding-top:20px}
+  .copy{display:contents}.copy h1{order:1;font-size:clamp(28px,8vw,40px)}.copy .sub{order:1;margin-top:0;font-size:15px}.dl{order:4}
+  .copy .sub{margin-left:auto;margin-right:auto}
+  .hdr{justify-content:center}.tag{display:none}
+  .phone{height:min(58svh,540px);min-height:400px;order:2;margin-top:8px}
+  .steps{max-width:420px;width:100%;margin:0;display:block}
+  .steps li{display:none;text-align:left}
+  .steps li.on{display:grid}
+  .dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+  .dots i{width:6px;height:6px;border-radius:3px;background:rgba(12,17,29,.18);transition:.3s}
+  .dots i.on{width:22px;background:var(--brand)}
+  .paused-note{display:none}
+  .stepwrap{order:3;width:100%;display:flex;flex-direction:column;align-items:center}
+}
+@media (hover:none) and (pointer:coarse),(max-width:960px){.qr{display:none}.dl{display:inline-flex;margin-top:6px}}
+@media (min-width:961px){.stepwrap{display:contents}}
+</style>
+</head>
+<body>
+<div id="first">
+  <header class="hdr"><img src="assets/logo-hissa.svg" alt="hissa" width="132" height="32"><span class="tag">Вариант 5 · «Как это работает»</span></header>
+  <main class="grid">
+    <div class="copy">
+      <h1>Карта, которая не&nbsp;торопит. Платите, когда удобно.</h1>
+      <p class="sub">Покупка сегодня, платёж — с&nbsp;зарплаты. Три месяца без переплаты у&nbsp;партнёров, и&nbsp;ничего не&nbsp;нужно помнить.</p>
+      <div class="stepwrap">
+        <ol class="steps" id="steps">
+          <li data-i="0"><em class="n">1</em><b>Отсканируйте QR на&nbsp;кассе</b><span>В&nbsp;приложении Hissa — как обычную оплату</span><i></i></li>
+          <li data-i="1"><em class="n">2</em><b>Выберите срок</b><span>3&nbsp;месяца у&nbsp;партнёров — без переплаты</span><i></i></li>
+          <li data-i="2"><em class="n">3</em><b>Подтвердите</b><span>Face&nbsp;ID или код приложения</span><i></i></li>
+          <li data-i="3"><em class="n">4</em><b>Платежи спишутся сами</b><span>По&nbsp;графику, ничего не&nbsp;нужно помнить</span><i></i></li>
+        </ol>
+        <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="qr"><div class="code" data-qr></div><span>Наведите камеру — и&nbsp;Hissa уже в&nbsp;телефоне</span></div>
+      <a class="dl" href="#" id="dl">Скачать Hissa</a>
+    </div>
+
+    <div class="phone" id="phone" aria-label="Демонстрация оплаты в рассрочку в приложении Hissa" role="img">
+      <div class="glass"><div class="scr" id="scr">
+
+        <!-- S1 · scanner -->
+        <section class="s" id="s1">
+          <div class="navb" style="left:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M19 12H5m6-6-6 6 6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="pill">QR оплата</div>
+          <div class="navb" style="right:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+          <div class="hint"><span id="h1">Наведите камеру на QR-код</span><span id="h2" style="position:absolute;left:0;right:0;opacity:0">Загружаем данные магазина</span></div>
+          <div class="stand"><div class="t1">QR</div><div class="t2">оплата по QR-коду</div><div class="q" data-qr2></div></div>
+          <div class="brk" id="brk"><b></b><b></b><b></b><b></b></div>
+          <div class="scanline" id="scanline"></div>
+        </section>
+
+        <!-- S2 · checkout -->
+        <section class="s" id="s2">
+          <div class="navb" style="left:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M19 12H5m6-6-6 6 6 6" stroke="#0c111d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="pill">Оплата</div>
+          <div class="merch"><div class="logo56"><img src="assets/partners/korzinka.svg" alt=""><em class="star"><svg width="10" height="10" viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3Z" fill="#fff"/></svg></em></div><div><b>Korzinka</b><span class="muted">Партнёр Hissa • 3 мес без переплаты</span></div></div>
+          <div class="card row" style="top:214px;height:58px;padding:0 16px"><span class="muted" style="font-size:14px">Сумма покупки</span><b style="font-size:18px">612 840 сум</b></div>
+          <div class="under">3 платежа • первый платёж 20 ноября</div>
+          <div class="inst" id="inst">
+            <div class="row" style="justify-content:flex-start;gap:10px"><em class="radio"><svg width="10" height="10" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></em><b style="color:var(--brand);font-size:15px">Оплатить в рассрочку</b></div>
+            <div class="chips"><span class="chip" id="c3"><span>3 мес</span></span><span class="chip">6 мес</span><span class="chip">12 мес</span></div>
+            <div id="calc" style="opacity:0">
+              <div class="row" style="margin-top:16px"><b style="font-size:17px">204 280 сум/мес</b><span style="color:var(--green);font-weight:700;font-size:14px">+6 128 кешбэка</span></div>
+              <div class="seg" style="margin-top:10px"><u></u><u></u><u></u></div>
+              <div style="margin-top:12px"><span class="badge" id="nob"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" stroke="#079455" stroke-width="2" stroke-linejoin="round"/></svg>Без переплаты</span></div>
+            </div>
+          </div>
+          <div class="card" style="top:534px;height:118px;padding:18px 16px">
+            <div class="row" style="justify-content:flex-start;gap:10px"><em class="radio off"></em><span style="font-size:15px;font-weight:600;color:#344054">Оплатить своими деньгами</span></div>
+            <div class="row" style="margin-top:16px"><span style="display:flex;align-items:center;gap:12px"><em style="width:44px;height:30px;border-radius:6px;background:linear-gradient(135deg,#4a5568,#1a202c)"></em><b style="font-size:16px">Карта •1499</b></span><span style="font-size:13px;font-weight:700;border:1px solid #e4e7ec;border-radius:14px;padding:5px 12px">Сменить</span></div>
+          </div>
+          <div class="bottom">
+            <div class="row" style="padding:22px 20px 0"><span style="font-size:15px;font-weight:600">Списать кешбэк • 41 960 сум</span><span class="tgl"></span></div>
+            <div class="btn" id="pay" style="top:66px">Оформить • 3 × 204 280 сум</div>
+            <div class="ctr muted" style="top:134px;font-size:12px;line-height:1.4;padding:0 34px">Рассрочку предоставляет банк-партнёр. Продолжая, вы соглашаетесь с условиями рассрочки и офертой Hissa</div>
+          </div>
+        </section>
+
+        <!-- S3 · Face ID -->
+        <section class="s" id="s3">
+          <div class="dim" style="background:rgba(242,244,247,.72)"></div>
+          <div class="fid">
+            <svg id="face" viewBox="0 0 72 72" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M4 20V12a8 8 0 0 1 8-8h8M52 4h8a8 8 0 0 1 8 8v8M68 52v8a8 8 0 0 1-8 8h-8M20 68h-8a8 8 0 0 1-8-8v-8"/><path d="M24 26v6M48 26v6M36 28v12h-4M26 50c6 5 14 5 20 0"/></svg>
+            <svg id="fok" viewBox="0 0 72 72" fill="none" style="opacity:0"><circle cx="36" cy="36" r="30" stroke="#17b26a" stroke-width="4"/><path d="m24 37 8 8 16-17" stroke="#17b26a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="lbl">Face ID</div>
+          </div>
+        </section>
+
+        <!-- S4 · success -->
+        <section class="s" id="s4">
+          <div class="okl"><img src="assets/partners/korzinka.svg" alt=""><em class="ck" id="ck"><svg width="12" height="12" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></em></div>
+          <div class="ctr" style="top:178px;color:#079455;font-weight:600;font-size:16px">Оплачено в рассрочку</div>
+          <div class="ctr" style="top:206px;font-weight:800;font-size:32px;letter-spacing:-.01em">612 840 сум</div>
+          <div class="ctr" style="top:254px;font-size:14px;color:#344054">Korzinka</div>
+          <div class="card" style="top:290px;height:156px;padding:18px 16px">
+            <span class="muted" style="font-size:14px">Первый платёж 20 ноября</span>
+            <b style="display:block;font-size:17px;margin-top:4px">204 280 сум/мес</b>
+            <div class="seg" style="margin-top:12px"><u></u><u></u><u></u></div>
+            <div style="font-size:14px;margin-top:12px;color:#344054">3 платежа • без переплаты</div>
+            <div class="muted" style="font-size:13px;margin-top:10px;padding-top:10px;border-top:1px solid #f2f4f7">Рассрочка от банка-партнёра</div>
+          </div>
+          <div class="card row" style="top:458px;height:76px;padding:0 16px;justify-content:flex-start;gap:12px"><em style="width:40px;height:40px;border-radius:50%;background:#f2f4f7;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#344054" stroke-width="1.8"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1Zm0 0c2-4 6-4 6-1s-6 1-6 1Z"/></svg></em><div><b style="display:block;color:#079455;font-size:16px">+6 128 сум</b><span class="muted" style="font-size:13px">Кешбэк за покупку</span></div></div>
+          <div class="btn" style="top:714px">Готово</div>
+          <div class="btn" style="top:786px;background:#fde4e2;color:var(--brand)">Показать чек</div>
+
+          <div class="dim" id="dim"></div>
+          <div class="sheet" id="sheet">
+            <div class="row"><b style="font-size:21px">График платежей</b><em style="width:28px;height:28px;border-radius:50%;background:#667085;display:grid;place-items:center"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></em></div>
+            <div class="muted" style="font-size:14px;margin-top:4px">Korzinka • 23 октября</div>
+            <div style="margin-top:18px;background:#f2f4f7;border-radius:18px;padding:14px 16px"><b style="display:block;font-size:16px">612 840 сум</b><span class="muted" style="font-size:14px">На 3 месяца · без переплаты</span></div>
+            <div class="pr" style="top:190px" id="p1"><span class="dot"><em class="okc" id="okc"><svg width="11" height="11" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span><div class="d"><b>20 ноября</b><span class="muted" id="p1s">Первый платёж</span></div><span class="a" id="p1a">204 280 сум</span></div>
+            <div class="pr" style="top:252px"><span class="dot"></span><div class="d"><b>20 декабря</b></div><span class="a">204 280 сум</span></div>
+            <div class="pr" style="top:314px"><span class="dot"></span><div class="d"><b>20 января</b><span class="muted">Последний платёж</span></div><span class="a">204 280 сум</span></div>
+          </div>
+          <div class="push" id="push"><span class="ic"><img src="assets/logo-hissa-white.png" alt=""></span><div><small>HISSA · СЕЙЧАС</small><b>Платёж списан сам</b><span>204 280 сум за Korzinka. Осталось 2 платежа — 20 декабря и 20 января.</span></div></div>
+        </section>
+
+        <div class="sb" id="sb" style="color:#fff"><span>9:41</span><i class="isl"></i><svg width="70" height="14" viewBox="0 0 70 14"><g fill="currentColor"><rect x="0" y="9" width="3.5" height="5" rx="1"/><rect x="5" y="6.5" width="3.5" height="7.5" rx="1"/><rect x="10" y="4" width="3.5" height="10" rx="1"/><rect x="15" y="1.5" width="3.5" height="12.5" rx="1"/><path d="M32 3.5a12 12 0 0 1 9 3.6l-1.6 1.7a9.6 9.6 0 0 0-14.8 0L23 7.1a12 12 0 0 1 9-3.6Zm0 4.5a7 7 0 0 1 5.4 2.2L35.7 12a4.7 4.7 0 0 0-7.4 0l-1.7-1.8A7 7 0 0 1 32 8Z"/><rect x="45" y="1.5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="47" y="3.5" width="18" height="7" rx="2"/></g></svg></div>
+        <div class="tap" id="tap"></div>
+      </div></div>
+      <div class="paused-note">Пауза — уберите курсор, чтобы продолжить</div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/qrcode.js"></script>
+<script src="assets/vendor/gsap/gsap.min.js"></script>
+<script>
+(() => {
+  const qrSvg = (data, color) => { const q = qrcode(0, 'L'); q.addData(data); q.make(); const n = q.getModuleCount(); let p = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) p += `M${c} ${r}h1v1h-1z`;
+    return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${p}" fill="${color}"/></svg>`; };
+  document.querySelectorAll('[data-qr]').forEach(el => el.innerHTML = qrSvg('https://jatonazarov.github.io/hissa-demo/', '#0c111d'));
+  document.querySelectorAll('[data-qr2]').forEach(el => el.innerHTML = qrSvg('hissa-demo-merchant-korzinka', '#163a8c'));
+  document.getElementById('dl').addEventListener('click', e => { e.preventDefault(); e.currentTarget.textContent = 'Скоро в App Store и Google Play'; });
+
+  /* scale the 402×874 screen into the phone glass */
+  const phone = document.getElementById('phone'), scr = document.getElementById('scr'), glass = phone.querySelector('.glass');
+  const fit = () => scr.style.setProperty('--s', (glass.clientWidth / 402).toFixed(4));
+  new ResizeObserver(fit).observe(glass); fit();
+
+  const $ = id => document.getElementById(id);
+  const steps = [...document.querySelectorAll('#steps li')], dots = [...document.querySelectorAll('#dots i')];
+  const T = [0, 2.6, 5.4, 7.0], END = 13.2;           // step start times, loop length
+
+  /* ---------- timeline ---------- */
+  gsap.set(['#s2', '#s3', '#s4'], { autoAlpha: 0 });
+  gsap.set('#s2', { xPercent: 100 });
+  gsap.set(['#dim'], { autoAlpha: 0 }); gsap.set('#sheet', { yPercent: 105 }); gsap.set('#push', { y: -140 });
+  gsap.set('#brk', { scale: 1.3, rotation: 4, transformOrigin: '50% 50%' });
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: 0, defaults: { ease: 'power3.out' } });
+  const tap = (t, x, y) => tl.fromTo('#tap', { left: x, top: y, scale: .5, autoAlpha: 0 }, { scale: 1.15, autoAlpha: 1, duration: .18, ease: 'power2.out' }, t)
+                             .to('#tap', { scale: 1.5, autoAlpha: 0, duration: .35 }, t + .18);
+  // 1 · scan
+  tl.to('#brk', { scale: 1, rotation: 0, duration: 1.1 }, .2)
+    .fromTo('#scanline', { y: 0, autoAlpha: 1 }, { y: 240, duration: 1.1, ease: 'sine.inOut', repeat: 1, yoyo: true }, .1)
+    .to('#scanline', { autoAlpha: 0, duration: .2 }, 1.6)
+    .to('#brk b', { borderColor: '#17b26a', duration: .2 }, 1.4)
+    .to('#h1', { autoAlpha: 0, y: -8, duration: .25 }, 1.4).fromTo('#h2', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: .3 }, 1.55)
+  // 2 · checkout
+    .to('#s2', { autoAlpha: 1, xPercent: 0, duration: .55, ease: 'power3.inOut' }, T[1])
+    .to('#s1', { xPercent: -30, autoAlpha: 0, duration: .55, ease: 'power3.inOut' }, T[1])
+    .add(() => {}, T[1] + .6);
+  tap(T[1] + 1.0, 87, 372);
+  tl.to('#c3', { backgroundColor: '#ff655b', borderColor: '#ff655b', color: '#fff', duration: .2 }, T[1] + 1.05)
+    .fromTo('#calc', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: .4 }, T[1] + 1.2)
+    .fromTo('#nob', { scale: .7 }, { scale: 1, duration: .45, ease: 'back.out(3)' }, T[1] + 1.35);
+  tap(T[1] + 2.25, 201, 778);
+  tl.to('#pay', { scale: .97, duration: .1, yoyo: true, repeat: 1 }, T[1] + 2.25)
+  // 3 · confirm
+    .to('#s3', { autoAlpha: 1, duration: .25 }, T[2])
+    .fromTo('.fid', { scale: .85 }, { scale: 1, duration: .35, ease: 'back.out(2)' }, T[2])
+    .fromTo('#face', { scale: 1, transformOrigin: '50% 50%' }, { scale: .9, duration: .3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, T[2] + .35)
+    .to('#face', { autoAlpha: 0, duration: .15 }, T[2] + 1.0).to('#fok', { autoAlpha: 1, duration: .2 }, T[2] + 1.05)
+  // 4 · success → schedule → salary-day push
+    .to('#s4', { autoAlpha: 1, duration: .4 }, T[3])
+    .to(['#s2', '#s3'], { autoAlpha: 0, duration: .3 }, T[3] + .3)
+    .fromTo('.okl', { scale: .6 }, { scale: 1, duration: .5, ease: 'back.out(2.2)' }, T[3] + .1)
+    .fromTo('#ck', { scale: 0 }, { scale: 1, duration: .35, ease: 'back.out(3)' }, T[3] + .45);
+  tap(T[3] + 1.5, 201, 368);
+  tl.to('#dim', { autoAlpha: 1, duration: .35 }, T[3] + 1.6)
+    .to('#sheet', { yPercent: 0, duration: .6, ease: 'power4.out' }, T[3] + 1.6)
+    .to('#push', { y: 0, duration: .6, ease: 'back.out(1.4)' }, T[3] + 3.1)
+    .to('#okc', { autoAlpha: 1, scale: 1, duration: .35, ease: 'back.out(3)' }, T[3] + 3.5)
+    .to('#push', { y: -140, duration: .4, ease: 'power2.in' }, T[3] + 5.4)
+  // reset for the loop
+    .to('#scr', { autoAlpha: 0, duration: .35 }, END - .4)
+    .set(['#s4', '#s3', '#s2'], { autoAlpha: 0 }, END)
+    .set('#s2', { xPercent: 100 }, END).set('#s1', { xPercent: 0, autoAlpha: 1 }, END)
+    .set('#c3', { clearProps: 'backgroundColor,borderColor,color' }, END).set('#calc', { autoAlpha: 0 }, END)
+    .set('#face', { autoAlpha: 1 }, END).set('#fok', { autoAlpha: 0 }, END)
+    .set('#dim', { autoAlpha: 0 }, END).set('#sheet', { yPercent: 105 }, END).set('#okc', { autoAlpha: 0, scale: .4 }, END)
+    .set('#brk', { scale: 1.3, rotation: 4 }, END).set('#brk b', { borderColor: '#ff655b' }, END)
+    .set('#h1', { autoAlpha: 1, y: 0 }, END).set('#h2', { autoAlpha: 0 }, END)
+    .to('#scr', { autoAlpha: 1, duration: .01 }, END);
+
+  /* ---------- step list sync ---------- */
+  let cur = -1, paid = null;
+  const ends = [T[1], T[2], T[3], END - .4];
+  const upd = () => {
+    const t = tl.time(); let i = 3; for (let k = 0; k < 4; k++) if (t < ends[k]) { i = k; break; }
+    if (i !== cur) { cur = i; steps.forEach((li, k) => { li.classList.toggle('on', k === i); li.classList.toggle('done', k < i); }); dots.forEach((d, k) => d.classList.toggle('on', k === i)); }
+    const p = Math.min(1, Math.max(0, (t - T[i]) / (ends[i] - T[i])));
+    steps[i].querySelector('i').style.setProperty('--p', p.toFixed(3));
+    const pd = t >= T[3] + 3.5 && t < END;
+    if (pd !== paid) { paid = pd; $('p1s').textContent = pd ? 'Оплачено · списано автоматически' : 'Первый платёж'; $('p1s').style.color = pd ? '#079455' : ''; $('p1a').style.color = pd ? '#98a2b3' : ''; }
+    $('sb').style.color = t < T[1] + .3 || t >= END ? '#fff' : '#0c111d';
+  };
+  tl.eventCallback('onUpdate', upd);
+  steps.forEach((li, k) => li.addEventListener('click', () => { tl.seek(T[k] + .01); upd(); if (!still && !hover) tl.play(); }));
+
+  /* pause on hover, when hidden, or offscreen; reduced motion → final frame */
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let hover = false, visible = true;
+  const sync = () => (!still && !hover && visible && !document.hidden) ? tl.play() : tl.pause();
+  phone.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; sync(); } });
+  phone.addEventListener('pointerleave', () => { hover = false; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: .2 }).observe(phone);
+  window.__seek = t => { tl.seek(t); tl.pause(); upd(); };
+  if (still) window.__seek(T[3] + 4.2);
+})();
+</script>
+</body>
+</html>
