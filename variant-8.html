@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hissa — вариант 8 «Не ждать зарплату»</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/jacket.webp">
+<style>
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(assets/fonts/manrope-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(assets/fonts/manrope-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#f2f4f7;color:#0c111d;font-family:'Manrope',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ff655b;outline-offset:3px}
+.page{height:100vh;height:100svh;min-height:660px;max-height:1100px;padding:clamp(12px,2.8vw,40px);display:flex}
+main{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:clamp(20px,5vh,56px);padding:clamp(24px,4.4vh,44px) 0 clamp(24px,6vh,64px);overflow:hidden;border-radius:clamp(40px,8.3vw,120px);background:linear-gradient(180deg,#f2f4f7 0%,#f3e7ea 100%)}
+.logo{flex:none;display:block;width:115px;height:28px}
+.copy{flex:none;width:100%;padding:0 20px;display:flex;flex-direction:column;gap:clamp(10px,1.4vw,20px);text-align:center}
+h1{margin:0;font-size:clamp(30px,3.4vw,48px);line-height:1.3;font-weight:800;letter-spacing:-.01em}
+p{margin:0;font-size:clamp(16px,1.4vw,20px);line-height:1.4;color:#344054;text-wrap:balance}
+.fit{position:relative;flex:1 1 420px;min-height:0;max-height:440px;width:100%;max-width:760px}
+.stage{position:absolute;left:50%;top:0;width:100%;height:420px;transform:translateX(-50%);transform-origin:50% 0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+
+.item{position:absolute;left:50%;top:50%;width:260px;height:400px;margin:-200px 0 0 -130px;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 28px 60px rgba(90,30,36,.2),0 6px 16px rgba(90,30,36,.1);will-change:transform}
+#i0{z-index:3}
+#i1{z-index:2;transform:translateX(128px) rotate(7deg) scale(.87)}
+#i2{z-index:1;transform:translateX(-128px) rotate(-7deg) scale(.87);background:linear-gradient(145deg,#ff938b 0%,#ff655b 48%,#ea4a40 100%)}
+.item>img.ph{display:block;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:14px;right:14px;bottom:14px;padding:14px 16px;border-radius:18px;background:#fff}
+.tag span,.pay .l{display:block;font-size:14px;line-height:1.3;color:#475467}
+.tag b{display:block;margin-top:2px;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.pay{padding:26px 22px 22px;display:flex;flex-direction:column}
+.pay .z{font-size:46px;line-height:1.15;font-weight:800;letter-spacing:-.03em}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);margin:auto 0}
+.parts i{height:94px;border-radius:4px 47px 47px 4px;display:grid;place-items:center;padding-right:6px;font-style:normal;font-weight:700;font-size:14px;color:#5b120c}
+.pay b{font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.pay .ok{margin-top:4px;font-size:14px;line-height:1.3;font-weight:600;color:#067647}
+.glare{position:absolute;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
+.arrow{position:absolute;top:50%;z-index:5;width:44px;height:44px;padding:0;transform:translateY(-50%);display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.8);color:#344054;cursor:pointer;box-shadow:0 4px 14px rgba(70,25,32,.08);transition:background-color .2s,transform .2s}
+.prev{left:max(12px,calc(50% - 320px))}.next{right:max(12px,calc(50% - 320px))}
+.arrow:hover{background:#fff}.arrow:active{transform:translateY(-50%) scale(.92)}
+@media (max-width:700px){.arrow{top:auto;bottom:0}.prev{left:calc(50% - 54px)}.next{right:calc(50% - 54px)}.fit{max-height:480px;flex-basis:480px}.sub br{display:none}}
+@media (prefers-reduced-motion:reduce){.arrow{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<main>
+<img class="logo" src="assets/logo-hissa.svg" alt="hissa" width="132" height="32">
+<div class="copy">
+<h1>Не&nbsp;ждать зарплату.<br>Не&nbsp;просить в&nbsp;долг.</h1>
+<p class="sub">Покупайте сегодня, платите три месяца с&nbsp;зарплаты.<br> Без переплаты у&nbsp;партнёров.</p>
+</div>
+<div class="fit" id="fit">
+<div class="stage" id="stage">
+<div class="item" id="i0"><img class="ph" src="assets/jacket.webp" alt="Жёлтая детская зимняя куртка на вешалке" draggable="false"><div class="tag"><span>Детская куртка</span><b>600&nbsp;000 сум</b></div><div class="glare"></div></div>
+<div class="item pay" id="i1"><span class="l">Сегодня</span><span class="z">0 сум</span><div class="parts" id="parts"><i style="background:#ffd9d5"></i><i style="background:#ff9f98"></i><i style="background:#ff655b"></i></div><span class="l">Потом с&nbsp;зарплаты</span><b>3 × 200&nbsp;000 сум</b><span class="ok">Без переплаты</span><div class="glare"></div></div>
+<div class="item" id="i2"><svg aria-hidden="true" width="260" height="400" viewBox="0 0 246 390" preserveAspectRatio="xMidYMid slice" fill="#fff" style="position: absolute; inset: 0"><path opacity=".07" d="M-34 214h28a68 68 0 0 1 0 136h-28z"/><path opacity=".12" d="M62 214h28a68 68 0 0 1 0 136H62z"/><path opacity=".2" d="M158 214h28a68 68 0 0 1 0 136h-28z"/></svg>
+<img src="assets/logo-hissa-white.svg" alt="hissa" draggable="false" style="position: absolute; left: 24px; top: 26px; width: 99px; height: 24px">
+<svg aria-hidden="true" width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" style="position: absolute; right: 24px; top: 26px"><path d="M3 8.5c1.3 2.2 1.3 4.8 0 7M8.500 5.500c2.400 4 2.400 9 0 13M14 2.500c3.500 5.800 3.500 13.200 0 19"/></svg>
+<svg aria-hidden="true" width="46" height="36" viewBox="0 0 46 36" style="position: absolute; left: 24px; top: 112px"><rect width="46" height="36" rx="8" fill="#f3d9a4"/><path d="M0 12h15v12H0M46 12H31v12h15M15 0v36M31 0v36M15 18h16" fill="none" stroke="#b98d44" stroke-width="1.300"/></svg>
+<span style="position: absolute; left: 24px; bottom: 22px; font-size: 17px; line-height: 1; font-weight: 700; letter-spacing: 0.04em; color: #fff">•• 1407</span><div class="glare"></div></div>
+</div>
+<button class="arrow prev" type="button" aria-label="Назад"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+<button class="arrow next" type="button" aria-label="Вперёд"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+</main>
+</div>
+<script>
+const SET = { autoplay: true, pause: 3.5, tilt: 14, swing: 72, rest: 128 };
+const $ = id => document.getElementById(id);
+
+// next three salary months on the logo forms
+const MON = ['янв','фев','март','апр','май','июнь','июль','авг','сен','окт','ноя','дек'];
+[...$('parts').children].forEach((el, i) => { el.textContent = MON[(new Date().getMonth() + 1 + i) % 12]; });
+
+/* Story deck: thing → payments → card, in a loop.
+   p is the position in the story; a spring moves it, so a swap can be interrupted at any moment. */
+const fit = $('fit'), stage = $('stage'), items = [0, 1, 2].map(i => $('i' + i)), glares = items.map(e => e.querySelector('.glare'));
+const mq = matchMedia('(prefers-reduced-motion: reduce)');
+let p = 0, vel = 0, target = 0, dir = 1, lean = -1, fan = 0, fanVel = 0;
+let mx = 0, my = 0, tx = 0, ty = 0, hover = 0, over = false, idle = 0, last = 0, raf = 0, downX = null;
+
+const go = d => { target += d; dir = d; idle = 0; if (mq.matches) { p = target; draw(); } };
+const spring = (x, v, to, k, c, dt) => { v += ((to - x) * k - v * c) * dt; return [x + v * dt, v]; };
+
+function step(dt) {
+  [p, vel] = spring(p, vel, target, 62, 13, dt);
+  [fan, fanVel] = spring(fan, fanVel, 1, 60, 11, dt);
+  const f = 1 - Math.exp(-dt * 11);
+  mx += (tx - mx) * f; my += (ty - my) * f; hover += ((over ? 1 : 0) - hover) * f;
+  lean += (-dir - lean) * (1 - Math.exp(-dt * 24));
+  idle = over ? 0 : idle + dt;
+  if (SET.autoplay && idle > SET.pause) go(1);
+}
+
+function draw() {
+  const k = Math.min(1, stage.offsetWidth / 520);
+  items.forEach((el, i) => {
+    let r = (((i - p) % 3) + 3) % 3; if (r > 1.5) r -= 3;      // −1.5…1.5: 0 is the front, ±1 rest on the sides
+    const a = Math.abs(r), s = Math.sign(r), q = Math.min(1, a);
+    const side = a <= 1 ? a : Math.max(0, 1 - (a - 1) * 2);    // past ±1 the card passes behind the front one
+    const arc = Math.sin(Math.PI * q), front = 1 - q, tilt = SET.tilt * front;
+    const x = s * (SET.rest * side * fan + SET.swing * arc) * k;
+    const sc = 1 - .13 * q - (a > 1 ? .06 * (1 - side) : 0) + .035 * hover * front;
+    el.style.zIndex = a < .5 ? 3 : a <= 1.02 ? 2 : 1;
+    el.style.transform = `perspective(1100px) translate3d(${x.toFixed(2)}px,0,0) rotateZ(${(s * 7 * side * fan).toFixed(2)}deg) rotateY(${(lean * 34 * arc + mx * tilt).toFixed(2)}deg) rotateX(${(-my * tilt * .8).toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+    el.setAttribute('aria-hidden', a >= .5);
+    glares[i].style.opacity = (hover * front * .8).toFixed(3);
+    glares[i].style.transform = `translate(${((mx + 1) * 130).toFixed(1)}px,${((my + 1) * 200).toFixed(1)}px)`;
+  });
+}
+const tick = now => { step(Math.min(.034, (now - (last || now)) / 1000)); last = now; draw(); raf = requestAnimationFrame(tick); };
+const start = () => { cancelAnimationFrame(raf); last = 0; if (mq.matches) { fan = 1; p = target; vel = mx = my = hover = 0; lean = 0; draw(); } else raf = requestAnimationFrame(tick); };
+mq.addEventListener('change', start);
+
+const rel = e => { const b = stage.getBoundingClientRect(), z = b.width / stage.offsetWidth || 1; return [(e.clientX - b.left - b.width / 2) / z, (e.clientY - b.top - b.height / 2) / z]; };
+const leave = () => { over = false; tx = ty = 0; downX = null; };
+stage.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return;
+  const [x, y] = rel(e); over = Math.abs(x) < 260;
+  tx = over ? Math.max(-1, Math.min(1, x / 150)) : 0; ty = over ? Math.max(-1, Math.min(1, y / 200)) : 0;
+});
+stage.addEventListener('pointerleave', leave); stage.addEventListener('pointercancel', leave);
+stage.addEventListener('pointerdown', e => { downX = e.clientX; });
+stage.addEventListener('pointerup', e => {
+  if (downX === null) return;
+  const d = e.clientX - downX, [x] = rel(e); downX = null;
+  if (Math.abs(d) > 36) go(d < 0 ? 1 : -1);
+  else if (Math.abs(d) < 6 && Math.abs(x) < 250) go(x < -130 ? -1 : 1);   // tap a side card to bring it forward
+});
+document.querySelector('.prev').addEventListener('click', () => go(-1));
+document.querySelector('.next').addEventListener('click', () => go(1));
+
+// shrink the deck when the screen is low, so nothing is cut off
+const small = matchMedia('(max-width:700px)');
+new ResizeObserver(() => {
+  const k = Math.min(1, (fit.clientHeight - (small.matches ? 60 : 0)) / 420);
+  stage.style.width = 100 / k + '%'; stage.style.transform = `translateX(-50%) scale(${k})`; draw();
+}).observe(fit);
+start();
+</script>
+</body>
+</html>
