@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hissa — вариант 10 «Вещи плывут»</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(assets/fonts/manrope-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(assets/fonts/manrope-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(assets/fonts/manrope-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(assets/fonts/manrope-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#f1f3f7;color:#0c111d;font-family:'Manrope',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid #ff655b;outline-offset:3px}
+#first{--k:1;position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#f1f3f7;font-size:calc(16px*var(--k))}
+
+/* the stream of things */
+.flow{position:absolute;inset:0}
+.t,.sh{position:absolute;left:0;top:0;will-change:transform;pointer-events:none}
+.sh{z-index:0}
+.t .b{position:absolute;inset:0;transition:transform .9s cubic-bezier(.2,.9,.25,1)}
+.t img{position:absolute;inset:0;width:100%;height:100%;display:block}
+@property --r{syntax:'<number>';inherits:false;initial-value:0}
+.t .c{-webkit-mask-image:radial-gradient(circle at 50% 90%,#000 calc(var(--r)*1% - 14%),transparent calc(var(--r)*1%));mask-image:radial-gradient(circle at 50% 90%,#000 calc(var(--r)*1% - 14%),transparent calc(var(--r)*1%));transition:--r 1.1s cubic-bezier(.35,.1,.25,1)}
+.t.on .c{--r:150}
+.t.on .b{transform:translateY(-2.5%) scale(1.035)}
+
+.logo{position:absolute;z-index:3;left:7.5em;top:3em;width:8.25em;height:auto}
+.copy{position:absolute;z-index:3;left:7.5em;top:50%;transform:translateY(-50%)}
+/* sizes from the mock-up at 1440 px: 48/66, 20/27, 20/27 */
+h1{margin:0;font-size:3em;line-height:1.375;font-weight:800}
+p{margin:1.2em 0 0;font-size:1.25em;line-height:1.35;color:#344054}
+.lines{display:grid}
+.lines span{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(-.5em);transition:opacity .3s,transform .3s}
+.lines span.wait{transform:translateY(.5em);transition:none}
+.lines span.now{opacity:1;transform:none;transition:opacity .45s .12s,transform .45s .12s cubic-bezier(.2,.9,.25,1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.qr{display:inline-flex;align-items:center;gap:.8em;margin-top:3.6em;padding:.8em 1.2em .8em .8em;border-radius:1.6em;background:#fff;font-size:1.25em;line-height:1.35;font-weight:600}
+.code{width:4em;height:4em;padding:.1em}
+.code svg{display:block;width:100%;height:100%}
+.dl{display:none;align-items:center;justify-content:center;min-height:54px;margin-top:22px;padding:0 30px;border-radius:27px;background:#ff655b;color:#0c111d;font-size:16px;font-weight:800;text-decoration:none}
+
+/* phone and portrait tablet: text on top, the stream under it */
+#first.tall .logo{left:1.5em;top:1.75em;width:6.5em}
+#first.tall .copy{left:1.5em;right:1.5em;top:6em;transform:none}
+#first.tall h1{font-size:2.05em;line-height:1.18;letter-spacing:-.02em}
+#first.tall p{font-size:1em;margin-top:.9em}
+#first.tall .qr{font-size:1em;margin-top:1.6em}
+#first.tall .flow{-webkit-mask-image:linear-gradient(180deg,transparent var(--top),#000 calc(var(--top) + 90px));mask-image:linear-gradient(180deg,transparent var(--top),#000 calc(var(--top) + 90px))}
+@media (hover:none) and (pointer:coarse),(max-width:700px){.qr{display:none}.dl{display:inline-flex}}
+@media (prefers-reduced-motion:reduce){.t .b,.t .c,.lines span,.lines span.now{transition:none}}
+</style>
+</head>
+<body>
+<div id="first">
+<div class="flow" id="flow" aria-hidden="true"></div>
+<img class="logo" src="assets/logo-hissa.svg" alt="hissa" width="132" height="32">
+<main class="copy" id="copy">
+<h1>Берите сейчас.<br>Платите с&nbsp;зарплаты.</h1>
+<p><span class="sr">Всё нужное — в&nbsp;рассрочку на&nbsp;три месяца.</span>
+<span class="lines" id="lines" aria-hidden="true">
+<span class="now">Всё для дома — в&nbsp;рассрочку на&nbsp;три месяца.</span>
+<span>Всё для кухни — в&nbsp;рассрочку на&nbsp;три месяца.</span>
+<span>Всё для детей — в&nbsp;рассрочку на&nbsp;три месяца.</span>
+<span>Всё для работы — в&nbsp;рассрочку на&nbsp;три месяца.</span>
+<span>Всё для дороги — в&nbsp;рассрочку на&nbsp;три месяца.</span>
+</span>
+Без переплаты у&nbsp;партнёров.</p>
+<div class="qr"><div class="code" id="qr"></div><span>Наведите камеру — и&nbsp;Hissa<br>уже в&nbsp;телефоне</span></div>
+<a class="dl" href="#" id="dl">Скачать Hissa</a>
+</main>
+</div>
+<script src="assets/qrcode.js"></script>
+<script>
+/* Things float up along the diagonal of the mock-up in lanes. The two main lanes hold the themes one after another,
+   so the line under the headline changes when a theme comes to the middle of the screen.
+   speed — px per second on a 1440 px screen */
+const SET = { speed: 58, slow: .35 };
+const THEMES = [                                                     // lane A, lane B; in the order of the lines
+  [['sofa', 'armchair', 'vacuum'], ['tv', 'washer']],                // дом
+  [['fridge'], ['kettle', 'microwave']],                             // кухня
+  [['crib', 'backpack'], ['stroller']],                              // дети
+  [['desk'], ['laptop', 'phone']],                                   // работа
+  [['bike', 'suitcase'], ['shoes', 'tyres']]                         // дорога
+];
+// in cells: sprite width, height, object centre x, y, half height; then the same for its shadow (width, height, centre x, y)
+const DIM = {
+  armchair: [0.5048, 0.6663, 0.2524, 0.3337, 0.3325, 0.8278, 0.2625, 0.598, -0.0831],
+  backpack: [0.4952, 0.5962, 0.2482, 0.2981, 0.2981, 0.7067, 0.2767, 0.5, -0.076],
+  bike: [0.6105, 0.5867, 0.3052, 0.2933, 0.2922, 0.8622, 0.4133, 0.5914, 0.095],
+  crib: [0.6603, 0.715, 0.3296, 0.3575, 0.3575, 0.8266, 0.5036, 0.5113, 0.1188],
+  desk: [0.576, 0.5891, 0.288, 0.2951, 0.2939, 0.6627, 0.3314, 0.554, 0.0089],
+  fridge: [0.3729, 0.7387, 0.1865, 0.3694, 0.3694, 0.633, 0.2518, 0.62, -0.1283],
+  kettle: [0.4109, 0.5143, 0.2055, 0.2577, 0.2565, 0.5713, 0.2197, 0.443, -0.0689],
+  laptop: [0.6686, 0.6651, 0.3343, 0.3325, 0.3314, 0.3135, 0.1639, 0.5778, -0.0166],
+  microwave: [0.595, 0.538, 0.2981, 0.269, 0.269, 0.8195, 0.2957, 0.5677, 0.0006],
+  phone: [0.7304, 0.4145, 0.3658, 0.2067, 0.2067, 0.6295, 0.2838, 0.4204, 0.0368],
+  shoes: [0.6247, 0.4929, 0.3124, 0.2458, 0.2458, 0.7138, 0.2672, 0.4264, -0.0071],
+  sofa: [0.7363, 0.6295, 0.3682, 0.3147, 0.3147, 0.9026, 0.2874, 0.5855, -0.0333],
+  stroller: [0.4917, 0.6841, 0.2452, 0.342, 0.3409, 0.7708, 0.2815, 0.5481, -0.0701],
+  suitcase: [0.3504, 0.7007, 0.1758, 0.351, 0.3498, 0.7221, 0.1876, 0.5867, -0.1882],
+  tv: [0.6449, 0.7363, 0.3224, 0.3682, 0.3682, 0.8337, 0.323, 0.5909, -0.0689],
+  tyres: [0.3884, 0.6615, 0.1942, 0.3308, 0.3296, 0.6283, 0.2245, 0.6027, -0.1277],
+  vacuum: [0.5784, 0.7078, 0.2886, 0.3539, 0.3539, 0.6615, 0.2874, 0.4941, -0.0689],
+  washer: [0.4501, 0.6306, 0.2257, 0.3153, 0.3153, 0.5677, 0.2577, 0.5926, -0.0624]
+};
+// small things stay smaller than furniture
+const SCALE = { kettle: .74, shoes: .84, backpack: .84, microwave: .88, laptop: .9, phone: .9, fridge: 1.1 };
+// distances of the mock-up: between lanes, between rows, and how far a row moves right on its way down
+const GRID = { lane: 264, row: 240, lean: .366, size: 214 };
+const WIDE = { lanes: [0, 1, 2], x: 890 };                           // x — centre of lane A at the top of a 1440×900 screen
+const TALL = { lanes: [-2, -1, 0, 1, 2] };
+
+const $ = id => document.getElementById(id), first = $('first'), flow = $('flow'), lines = [...$('lines').children];
+const mq = matchMedia('(prefers-reduced-motion: reduce)');
+const LANE = [0, 1].map(k => THEMES.flatMap((th, i) => th[k].map(n => ({ n, theme: i }))));
+const N = LANE[0].length;                                            // both lanes are equally long
+const mid = THEMES.map((_, i) => { const r = LANE.flatMap(l => l.map((c, j) => c.theme === i ? j : -1).filter(j => j >= 0)); return r.reduce((a, b) => a + b) / r.length; });
+const mod = (a, n) => ((a % n) + n) % n;
+
+let items = [], G = {}, off = -.3, rate = 1, theme = -1, mouse = null, hovered = null, last = 0, raf = 0, isTall = null;
+
+function build(lanes) {
+  flow.textContent = ''; items = [];
+  for (const L of lanes) {
+    const own = L === 0 || L === 1;                                  // outer lanes repeat the main ones, half a round away
+    LANE[mod(L, 2)].forEach((c, j) => {
+      const el = document.createElement('div'), sh = new Image(), [w, h] = DIM[c.n];
+      el.className = 't'; sh.className = 'sh'; sh.alt = ''; sh.src = `assets/things/${c.n}-s.webp?2`;
+      el.innerHTML = `<div class="b"><img src="assets/things/${c.n}-w.webp" alt="" draggable="false"><img class="c" src="assets/things/${c.n}-c.webp" alt="" draggable="false"></div>`;
+      flow.append(sh, el);
+      items.push({ el, sh, L, row: j + (own ? 0 : N / 2) - (mod(L, 2) ? .17 : 0), theme: c.theme, dim: DIM[c.n], cell: Math.min(GRID.size / w, GRID.size / h) * (SCALE[c.n] || 1), z: 0, seen: null });
+    });
+  }
+}
+function place() {
+  const W = first.clientWidth, H = first.clientHeight, tall = W / H < .9;
+  if (tall !== isTall) { isTall = tall; first.classList.toggle('tall', tall); build((tall ? TALL : WIDE).lanes); theme = -1; }
+  if (tall) {
+    first.style.setProperty('--k', Math.min(1.7, W / 385));
+    const top = $('copy').offsetTop + $('copy').offsetHeight + 4, S = W / 640;
+    first.style.setProperty('--top', top + 'px');
+    G = { S, x: W / 2 - (GRID.lane / 2 + GRID.lean * (H - top) / 2 / S) * S, y0: top, focus: (top + H) / 2, W, H };
+  } else {
+    const S = Math.max(W / 1440, H / 900);
+    first.style.setProperty('--k', Math.min(1.5, Math.max(.75, Math.min(S, W / 1300))));
+    G = { S, x: W - (1440 - WIDE.x) * S - GRID.lean * (900 * S - H) / 2 * -1, y0: 0, focus: H / 2, W, H };
+  }
+  for (const it of items) {
+    const [w, h, , , , sw, shh] = it.dim, k = it.cell * G.S;
+    it.el.style.width = w * k + 'px'; it.el.style.height = h * k + 'px'; it.sh.style.width = sw * k + 'px'; it.sh.style.height = shh * k + 'px';
+  }
+  draw();
+}
+function draw() {
+  const pitch = GRID.row * G.S, loop = N * pitch;
+  let hit = null, best = 1;
+  for (const it of items) {
+    // the loop is cut far from the screen, so nothing ever jumps in view
+    const y = mod((it.row - off) * pitch + loop / 2, loop) - loop / 2 + G.focus, x = G.x + it.L * GRID.lane * G.S + GRID.lean * (y - G.y0);
+    const [, , ox, oy, hh, , , sx, sy] = it.dim, k = it.cell * G.S;
+    const seen = y > G.y0 - 1.1 * pitch && y < G.H + .9 * pitch && x > -pitch && x < G.W + pitch;
+    if (seen !== it.seen) { it.seen = seen; it.el.style.display = it.sh.style.display = seen ? '' : 'none'; }
+    if (!seen) continue;
+    const z = 1 + Math.round((y + hh * k) / (20 * G.S)) + 40; if (z !== it.z) it.el.style.zIndex = it.z = z;
+    it.el.style.transform = `translate3d(${(x - ox * k).toFixed(2)}px,${(y - oy * k).toFixed(2)}px,0)`;
+    it.sh.style.transform = `translate3d(${(x - sx * k).toFixed(2)}px,${(y - sy * k).toFixed(2)}px,0)`;
+    if (mouse) { const d = Math.hypot((mouse[0] - x) / (110 * G.S), (mouse[1] - y) / (hh * k)); if (d < best) { best = d; hit = it; } }
+  }
+  // the theme whose middle is closest to the middle of the screen
+  let now = 0, near = 1e9;
+  mid.forEach((m, i) => { const d = Math.abs(mod(m - off + N / 2, N) - N / 2); if (d < near) { near = d; now = i; } });
+  if (now !== theme || hit !== hovered) {
+    if (now !== theme) say(now);
+    theme = now; hovered = hit;
+    for (const it of items) it.el.classList.toggle('on', it.theme === theme || it === hovered);
+  }
+}
+function say(k) {
+  if (lines[k].classList.contains('now')) return;
+  lines[k].classList.add('wait'); void lines[k].offsetWidth;         // the new line always comes from below
+  lines.forEach((el, i) => { el.classList.remove('wait'); el.classList.toggle('now', i === k); });
+}
+function tick(t) {
+  const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+  rate += ((hovered ? SET.slow : 1) - rate) * (1 - Math.exp(-dt * 5));   // slows down under the cursor
+  off = mod(off + SET.speed * rate * dt / GRID.row, N);
+  draw(); raf = requestAnimationFrame(tick);
+}
+function start() { cancelAnimationFrame(raf); last = 0; if (mq.matches) { off = mid[0]; draw(); } else raf = requestAnimationFrame(tick); }
+mq.addEventListener('change', start);
+first.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const b = first.getBoundingClientRect(); mouse = [e.clientX - b.left, e.clientY - b.top]; });
+first.addEventListener('pointerleave', () => { mouse = null; });
+
+{ const q = qrcode(0, 'L'); q.addData('https://jatonazarov.github.io/hissa-demo/'); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+  document.getElementById('qr').innerHTML = `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR-код для скачивания Hissa"><path d="${d}" fill="#0c111d"/></svg>`; }
+document.getElementById('dl').addEventListener('click', e => { e.preventDefault(); e.currentTarget.textContent = 'Скоро в App Store и Google Play'; });
+new ResizeObserver(place).observe(first);
+document.fonts.ready.then(place);
+place(); start();
+</script>
+</body>
+</html>
