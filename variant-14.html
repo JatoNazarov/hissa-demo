@@ -72,12 +72,10 @@ html{scroll-behavior:auto}
 .ring{position:absolute;left:14px;top:446px;width:374px;height:90px;border-radius:32px;box-shadow:0 0 0 3px #0fb981,0 14px 34px rgba(15,185,129,.3);opacity:0}
 
 .cards{margin:0;padding:0;list-style:none}
-.card{position:absolute;z-index:2;left:0;top:0;width:calc(340*var(--u));border-radius:calc(28*var(--u));overflow:hidden;opacity:0;will-change:transform,height}
-.c0{background:#ff8a81}.c1{background:#ffcfb0}.c2{background:#d3dbf5}.c3{background:#bfeadb}
-.big{position:absolute;left:calc(26*var(--u));right:calc(56*var(--u));top:calc(22*var(--u));margin:0;font-size:calc(31*var(--u));line-height:1.18;font-weight:700;letter-spacing:-.015em}
+.card{position:absolute;z-index:2;left:0;top:0;width:calc(340*var(--u));border-radius:calc(28*var(--u));overflow:hidden;background:#ff8a81;opacity:0;will-change:transform,height}
+.big{position:absolute;left:calc(26*var(--u));right:calc(22*var(--u));top:calc(22*var(--u));margin:0;font-size:calc(31*var(--u));line-height:1.18;font-weight:700;letter-spacing:-.015em}
 .also{display:none}
-.tag{position:absolute;left:calc(18*var(--u));bottom:calc(16*var(--u));display:flex;align-items:center;height:calc(34*var(--u));padding:0 calc(15*var(--u));border-radius:calc(17*var(--u));background:rgba(255,255,255,.55);font-size:calc(16*var(--u));font-weight:700}
-.ic{position:absolute;right:calc(20*var(--u));top:calc(19*var(--u));width:calc(28*var(--u));height:calc(28*var(--u))}
+.tag{position:absolute;transform-origin:0 50%;left:calc(18*var(--u));bottom:calc(16*var(--u));display:flex;align-items:center;height:calc(34*var(--u));padding:0 calc(15*var(--u));border-radius:calc(17*var(--u));background:rgba(255,255,255,.55);white-space:nowrap;font-size:calc(17*var(--u));font-weight:700}
 .note{position:absolute;z-index:2;left:0;top:0;width:calc(304*var(--u));margin:0;padding:calc(26*var(--u));border-radius:calc(28*var(--u));background:#fff;font-size:calc(22*var(--u));line-height:1.32;font-weight:600;opacity:0;will-change:transform}
 
 /* the QR plate turns into a small button under the phone */
@@ -118,10 +116,9 @@ html{scroll-behavior:auto}
   .top{height:72px}.top img{width:116px;height:28px}.get,.top.low .get{height:44px;padding:0 18px;font-size:15px}
   .hero h1{font-size:calc(30.5*var(--u))}.hero p{font-size:calc(16*var(--u))}.hero br.w{display:none}
   .card{width:calc(350*var(--u));border-radius:calc(24*var(--u))}
-  .big{left:calc(20*var(--u));right:calc(58*var(--u));top:calc(16*var(--u));font-size:calc(22*var(--u))}
+  .big{left:calc(20*var(--u));right:calc(20*var(--u));top:calc(16*var(--u));font-size:calc(22*var(--u))}
   .also{display:block;position:absolute;left:calc(20*var(--u));right:calc(20*var(--u));bottom:calc(16*var(--u));margin:0;font-size:calc(15*var(--u));line-height:1.36;font-weight:600}
   .tag,.note{display:none}
-  .ic{right:calc(16*var(--u));top:calc(15*var(--u))}
   .pill .say{left:20px;right:20px;white-space:normal;font-size:15px;text-align:center}
   .pill .qr{display:none}
 }
@@ -134,8 +131,8 @@ html{scroll-behavior:auto}
 <div class="stage" id="stage">
 <div class="dawn" id="dawn"></div>
 <div class="hero" id="hero"><h1>Карта платит.<br>Приложение помнит.</h1><p>А&nbsp;вы просто пользуетесь покупкой.<br class="w"> Три месяца без переплаты у&nbsp;партнёров, платёж уходит с&nbsp;зарплаты.</p></div>
-<ol class="cards" id="cards"><li class="card c0"><p class="big">Сканируете QR на&nbsp;кассе</p><p class="also">Или просто платите картой. У&nbsp;партнёров это те&nbsp;же три месяца без переплаты.</p><span class="tag">QR</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3M4 12h16"/></svg></li><li class="card c1"><p class="big">Выбираете срок</p><p class="also">Три месяца у&nbsp;партнёров без переплаты. На&nbsp;6 и&nbsp;12 есть наценка, и&nbsp;вы видите её до&nbsp;оплаты.</p><span class="tag">Срок</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3.500 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg></li><li class="card c2"><p class="big">Видите, сколько и&nbsp;когда платить</p><p class="also">Все платежи в&nbsp;один день, в&nbsp;день зарплаты. Спишутся сами.</p><span class="tag">График</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v4M16 3v4M4 10h16M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></li><li class="card c3"><p class="big">Получаете кешбэк. Приятно</p><p class="also">До&nbsp;2% с&nbsp;покупки в&nbsp;рассрочку. Приходит сразу, тратится на&nbsp;следующую.</p><span class="tag">Кешбэк</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8h16v-8M3 8h18v4H3zM12 8v12M12 8S10.500 3.500 8 4.200 9 8 12 8zm0 0s1.500-4.500 4-3.800S15 8 12 8z"/></svg></li></ol>
-<div id="notes" aria-hidden="true"><p class="note">Или просто платите картой. У&nbsp;партнёров это те&nbsp;же три месяца без переплаты.</p><p class="note">Три месяца у&nbsp;партнёров без переплаты. На&nbsp;6 и&nbsp;12 есть наценка, и&nbsp;вы видите её до&nbsp;оплаты.</p><p class="note">Все платежи в&nbsp;один день, в&nbsp;день зарплаты. Спишутся сами.</p><p class="note">До&nbsp;2% с&nbsp;покупки в&nbsp;рассрочку. Приходит сразу, тратится на&nbsp;следующую.</p></div>
+<ol class="cards" id="cards"><li class="card"><p class="big">Магазин не&nbsp;партнёр? Не&nbsp;беда</p><p class="also">У&nbsp;партнёров платите картой или по&nbsp;QR. В&nbsp;остальных магазинах по&nbsp;QR из&nbsp;приложения.</p><span class="tag">Везде</span></li><li class="card"><p class="big">Три месяца по&nbsp;цене с&nbsp;ценника</p><p class="also">Так у&nbsp;партнёров. В&nbsp;других магазинах и&nbsp;на&nbsp;6–12&nbsp;месяцев есть наценка, её&nbsp;видно до&nbsp;оплаты.</p><span class="tag">Без переплаты</span></li><li class="card"><p class="big">Платёж уходит сам. Вы&nbsp;даже не&nbsp;встаёте</p><p class="also">Раз в&nbsp;месяц, в&nbsp;день зарплаты, одной суммой за&nbsp;все покупки.</p><span class="tag">Само</span></li><li class="card"><p class="big">Потратили. И&nbsp;немного вернули</p><p class="also">До&nbsp;2% с&nbsp;покупки в&nbsp;рассрочку. Приходит сразу после оплаты.</p><span class="tag">С&nbsp;кешбэком</span></li></ol>
+<div id="notes" aria-hidden="true"><p class="note">У&nbsp;партнёров платите картой или по&nbsp;QR. В&nbsp;остальных магазинах по&nbsp;QR из&nbsp;приложения.</p><p class="note">Так у&nbsp;партнёров. В&nbsp;других магазинах и&nbsp;на&nbsp;6–12&nbsp;месяцев есть наценка, её&nbsp;видно до&nbsp;оплаты.</p><p class="note">Раз в&nbsp;месяц, в&nbsp;день зарплаты, одной суммой за&nbsp;все покупки.</p><p class="note">До&nbsp;2% с&nbsp;покупки в&nbsp;рассрочку. Приходит сразу после оплаты.</p></div>
 <div class="phone" id="phone" aria-hidden="true"><div class="view" id="view"><div class="scr"><img src="assets/app-home.webp" alt="" draggable="false"></div><div class="scr"><img src="assets/app-scan.webp" alt="" draggable="false" decoding=async><i class="beam"></i></div><div class="scr"><img src="assets/app-term.webp" alt="" draggable="false" decoding=async><i class="tap"></i></div><div class="scr"><img src="assets/app-plan.webp" alt="" draggable="false" decoding=async><i class="dot" style="top:601px"></i><i class="dot" style="top:664px"></i><i class="dot" style="top:727px"></i></div><div class="scr"><img src="assets/app-done.webp" alt="" draggable="false" decoding=async><i class="ring"></i></div><i class="isl"></i></div></div>
 </div>
 </section>
@@ -170,7 +167,7 @@ function measure() {
   const more = Math.max(0, H - 900 * u);
   if (small) {
     const hy = 96, ph = hero.offsetHeight, by = hy + ph + 24;
-    g = { hy, k0: .8 * u, y0: by + 56 + 34, y1: 72 + 162 * u, k1: Math.max(.6 * u, (H - 72 - 162 * u - 30) / 800 * 1), cx: W / 2 - 175 * u, cy: 76, big: 146 * u,
+    g = { hy, k0: .8 * u, y0: by + 56 + 34, y1: 72 + 178 * u, k1: Math.max(.6 * u, (H - 72 - 178 * u - 30) / 800 * 1), cx: W / 2 - 175 * u, cy: 76, big: 164 * u,
       a: [Math.min(220, W - 40), 56, 28, by], b: [88, 52, 26, H - 52 - 18], o: [Math.min(330, W - 32), 84, 26] };
     g.k1 = Math.min(g.k1, .8 * u);
   } else {
@@ -212,7 +209,8 @@ function draw() {
       el.style.opacity = come * (1 - shut); el.style.height = g.big + 'px';
       el.style.transform = `translate3d(${g.cx}px,${g.cy + (1 - come) * 70 - shut * 50}px,0)`;
     } else {
-      el.style.opacity = come; el.style.height = mix(g.big, g.low, shut) + 'px'; el.firstElementChild.style.opacity = 1 - seg(shut, 0, .45);
+      el.style.opacity = come; el.style.height = mix(g.big, g.low, shut) + 'px'; el.firstElementChild.style.opacity = 1 - seg(shut, 0, .45); el.lastElementChild.style.transform = `scale(${1 + .2 * shut})`;
+      el.style.backgroundColor = `rgb(255,${mix(138, 255, shut)},${mix(129, 255, shut)})`;   // the current reason is coral, the ones already read turn white
       el.style.transform = `translate3d(${g.cx}px,${g.cy + i * (g.low + 12 * u) + (1 - come) * H * .45}px,0)`;
       const n = notes[i], leave = i < STEPS - 1 ? seg(s, i + .74, i + .92) : 0;
       n.style.opacity = seg(come, .3, 1) * (1 - leave);
